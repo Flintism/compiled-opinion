@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flintism.github.io/compiled-opinion/sitemap.xml
