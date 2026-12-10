@@ -10,7 +10,7 @@
   function load() {
     if (index) return Promise.resolve(index);
     return fetch(BASE + '/assets/search-index.json?v=' + (script.getAttribute('data-v') || ''))
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('Search index unavailable'); return r.json(); })
       .then(function (d) { index = d; return d; });
   }
 
@@ -21,10 +21,10 @@
     dlg.innerHTML =
       '<form method="dialog" class="sd-form" role="search">' +
       '<label class="sd-label" for="sd-q">Search articles and courses</label>' +
-      '<div class="sd-row"><input id="sd-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try: free plan, Python, Mimo, refunds" aria-controls="sd-list" aria-autocomplete="list">' +
-      '<button type="submit" class="sd-close" value="close" aria-label="Close search">Esc</button></div>' +
+      '<div class="sd-row"><input id="sd-q" type="search" role="combobox" autocomplete="off" spellcheck="false" placeholder="Try: free plan, Python, Mimo, refunds" aria-controls="sd-list" aria-autocomplete="list" aria-expanded="false">' +
+      '<button type="submit" class="sd-close" value="close" aria-label="Close search">Close</button></div>' +
       '<p class="sd-status" aria-live="polite"></p>' +
-      '<ul id="sd-list" class="sd-list" role="listbox"></ul>' +
+      '<ul id="sd-list" class="sd-list" role="listbox" aria-label="Search results" hidden></ul>' +
       '<p class="sd-hint"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>' +
       '</form>';
     document.body.appendChild(dlg);
@@ -66,8 +66,10 @@
   }
 
   function render() {
+    if (!index || !dlg.open) return;
     var q = norm(input.value.trim());
     active = -1;
+    input.removeAttribute('aria-activedescendant');
     if (!q) {
       results = index.filter(function (i) { return i.type === 'article'; }).slice(0, 8);
       status.textContent = 'Popular pages';
@@ -84,23 +86,28 @@
         : results.length + (results.length === 1 ? ' result' : ' results');
     }
     list.innerHTML = results.map(function (r, n) {
-      return '<li role="option" id="sd-o' + n + '"><a href="' + BASE + r.u + '">' +
+      return '<li role="presentation"><a role="option" aria-selected="false" tabindex="-1" id="sd-o' + n + '" href="' + BASE + r.u + '">' +
         '<span class="sd-type sd-type--' + (r.type === 'course' ? 'course' : 'article') + '">' + (r.type === 'course' ? 'Course' : 'Article') + '</span>' +
         '<span class="sd-t">' + esc(r.t) + '</span>' + desc(r) + '</a></li>';
     }).join('');
+    list.hidden = !results.length;
+    list.scrollTop = 0;
+    input.setAttribute('aria-expanded', String(!list.hidden));
   }
 
   function move(n) {
-    var items = list.querySelectorAll('li');
+    var items = list.querySelectorAll('[role="option"]');
     if (!items.length) return;
-    active = (active + n + items.length) % items.length;
+    active = active === -1 ? (n > 0 ? 0 : items.length - 1) : (active + n + items.length) % items.length;
     items.forEach(function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
     input.setAttribute('aria-activedescendant', 'sd-o' + active);
     items[active].scrollIntoView({ block: 'nearest' });
   }
 
   function keys(e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    if (e.isComposing) return;
+    if (e.key === 'Escape') { e.preventDefault(); dlg.close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
     else if (e.key === 'Enter') {
       e.preventDefault();
@@ -111,9 +118,11 @@
 
   function open() {
     if (!dlg) build();
-    if (!dlg.open) dlg.showModal();
+    if (dlg.open) { input.focus(); return; }
+    dlg.showModal();
     input.value = '';
     input.focus();
+    if (index) { render(); return; }
     status.textContent = 'Loading…';
     load().then(render).catch(function () { status.textContent = 'Search could not load. Use the menu instead.'; });
   }

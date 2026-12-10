@@ -682,14 +682,12 @@ body > h1 + p {margin-top:0}
   .page-coddy-courses table td:nth-child(3){display:none}
 }
 
-@media (max-width:490px){
-  /* brand + theme toggle on row one, nav on row two. The breakpoint is 490,
-     not 430: between 431 and 480 the three flex items no longer fit on one
-     row and wrap into a three-line tangle instead of the intended two rows. */
+@media (max-width:700px){
+  /* Keep the utility controls above navigation until both fit on one row. */
   header.site{
     display:grid; grid-template-columns:1fr auto;
     grid-template-areas:"brand toggle" "nav nav";
-    align-items:center; gap:8px 12px;
+    align-items:center; gap:8px 12px; position:static;
   }
   .brand{grid-area:brand}
   .themetoggle{grid-area:toggle; justify-self:end; align-self:center}
@@ -1448,6 +1446,7 @@ td.num,td[align="right"]{font-variant-numeric:tabular-nums; font-size:.92em}
 .brand::before{background:var(--ink); border-radius:0; width:10px; height:10px}
 .brand b{color:var(--ink); font-weight:500}
 .brand-mark{background:var(--ink); color:var(--paper); border-radius:2px}
+.brand-mark{flex:none; white-space:nowrap}
 .mark{background:none; color:inherit; font-weight:inherit; text-decoration:underline; text-decoration-color:var(--rule-strong); text-underline-offset:3px}
 .datastamp{font-size:.8rem; line-height:1.6}
 header.site{background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none}
@@ -1473,7 +1472,7 @@ a:hover{color:var(--ink)}
 .verdict h2{color:var(--ink)}
 
 /* cards become sections with a top rule */
-.disclosure,.datastamp,.tocbox,.truststrip,.authorbox,.claim,.slip,.livereceipt,.keynum,.calc,.diagram,
+.disclosure,.datastamp,.tocbox,.truststrip,.authorbox,.claim,.slip,.livereceipt,.calc,.diagram,
 .faqcard,.fitbox,.moneycard,.paycard,.guidecard,a.guidecard,.guidecard--featured,.relatedlinks a,
 .picker a,details.receipt,.statline,.playground-score,.calc-verdict,.pp-answer,.calclink{
   background:transparent !important; border:0 !important; border-top:1px solid var(--rule) !important;
@@ -1526,6 +1525,22 @@ tbody tr:nth-child(even){background:transparent}
 
 /* numbers: mono, tabular; plan-name column stays sans */
 .kn-value,.statline strong,.tablewrap td:nth-child(n+2),.pricegrid b{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:0}
+.keynums{gap:0; margin-block:24px}
+.keynum{
+  gap:6px; padding:clamp(12px,2vw,20px); min-width:0;
+  background:color-mix(in srgb,var(--ink) 5%,var(--paper));
+  border:1px solid var(--rule); border-radius:0; box-shadow:none;
+}
+.kn-value{font-size:clamp(1.35rem,2.8vw,2rem); font-weight:700; overflow-wrap:anywhere}
+.kn-label{color:var(--ink); font-size:.9rem; line-height:1.45; overflow-wrap:anywhere}
+.kn-source{margin:10px 0 0; font-size:.875rem; line-height:1.5; max-width:76ch}
+.keynums + .datastamp{font-family:var(--sans); font-size:.9rem; line-height:1.55}
+.keynums + .datastamp strong{color:var(--ink)}
+@media (min-width:701px){.keynum:not(:first-child){border-inline-start:0}}
+@media (max-width:700px){
+  .keynum:nth-child(even){border-inline-start:0}
+  .keynum:nth-child(n+3){border-block-start:0}
+}
 .tablewrap td:first-child,.tablewrap th{font-family:var(--sans)}
 th{border-bottom:1px solid var(--ink); box-shadow:none}
 
@@ -1676,16 +1691,36 @@ figure.shotframe{width:fit-content !important; max-width:100% !important}
 figure.shotframe img{width:auto !important; max-width:100% !important; height:auto}
 
 /* courses page: visible index of every course (2 Dec 2026) */
-.cidx-filter{margin:12px 0 20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-.cidx-filter label{font-family:var(--mono); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
-.cidx-filter input{flex:1; min-width:200px; padding:10px 12px; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--rule-strong); border-radius:4px}
-.cidx-group{border-top:1px solid var(--rule); padding-top:10px; margin-top:16px}
-.cidx-group h3{margin:0 0 8px; font-size:1rem}
-.cidx-group h3 .num{color:var(--muted); font-family:var(--mono); font-weight:400; font-size:.85rem}
-.cidx{list-style:none; margin:0; padding:0; columns:1; column-gap:28px}
-.cidx li{break-inside:avoid; padding:6px 0; display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--rule)}
-.cidx li .num{font-family:var(--mono); font-size:.8rem; color:var(--muted)}
-.cidx li a{min-height:24px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.cidx-filter{position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:8px; margin:12px 0 10px; padding:0 12px; height:44px; background:var(--paper); border:1px solid var(--rule-strong); border-radius:8px}
+.cidx-filter svg{width:16px; height:16px; flex:none; fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round}
+.cidx-filter input{flex:1; min-width:0; border:0; outline:0; background:none; font:inherit; font-size:1rem; color:var(--ink); padding:0}
+.cidx-filter:focus-within{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent)}
+.cidx-status{margin:0 0 12px; font-size:.875rem; color:var(--muted)}
+.cidx-clear{min-height:44px; padding:0 8px; border:0; background:none; color:var(--accent); font:inherit; font-size:.875rem; text-decoration:underline; cursor:pointer}
+.cidx-clear:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.cidx-chips{display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 12px}
+.cidx-chips a{display:inline-flex; align-items:center; min-height:32px; padding:0 4px; font-size:.875rem; color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+.cidx-chips a:hover{border-color:var(--accent); color:var(--accent)}
+.cidx-head{display:flex; justify-content:space-between; margin:0; padding:0 2px 4px; font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+.cidx-group{border-top:1px solid var(--rule); scroll-margin-top:60px}
+.cidx-group summary{display:flex; align-items:baseline; gap:8px; padding:10px 2px; min-height:44px; box-sizing:border-box; font-weight:600; cursor:pointer; list-style:none}
+.cidx-group summary::-webkit-details-marker{display:none}
+.cidx-group summary::after{content:"+"; margin-left:auto; font-family:var(--mono); color:var(--muted)}
+.cidx-group[open] summary::after{content:"\2212"}
+.cidx-group summary .num{font-family:var(--mono); font-weight:400; font-size:.75rem; color:var(--muted)}
+.cidx{list-style:none; margin:0 0 10px; padding:0; columns:1; column-gap:32px}
+.cidx li{break-inside:avoid; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:5px 2px; border-bottom:1px solid color-mix(in srgb, var(--rule) 55%, transparent)}
+.cidx li a{text-decoration:none; color:var(--ink); line-height:1.35}
+.course-icon{display:block; flex:none; color:var(--muted); fill:currentColor}
+.cidx li a{display:flex; align-items:flex-start; gap:.5rem; min-width:0}
+.cidx li a > span,.course-heading > span{overflow-wrap:anywhere}
+.cidx li .course-icon{width:1rem; height:1rem; margin-top:.09em}
+.cidx li a:hover .course-icon,.cidx li a:focus-visible .course-icon{color:var(--accent)}
+.pagehead .course-heading{display:flex; align-items:flex-start; gap:.55em}
+.course-heading .course-icon{width:1em; height:1em; margin-top:.07em; color:var(--ink)}
+.cidx li a:hover{color:var(--accent); text-decoration:underline}
+.cidx li .num{flex:none; font-family:var(--mono); font-size:.75rem; color:var(--muted); font-variant-numeric:tabular-nums}
 @media (min-width:600px){ .cidx{columns:2} }
 @media (min-width:1024px){ .cidx{columns:3} }
 
@@ -1707,16 +1742,20 @@ figure.shotframe img{width:auto !important; max-width:100% !important; height:au
 .sd-status{font-size:.8rem; color:var(--muted); margin:10px 0 4px}
 .sd-list{list-style:none; margin:0; padding:0; overflow-y:auto; flex:1}
 .sd-list li a{display:grid; grid-template-columns:auto 1fr; column-gap:10px; padding:10px 8px; border-top:1px solid var(--rule); color:var(--ink); text-decoration:none}
-.sd-list li[aria-selected="true"] a, .sd-list li a:hover{background:var(--tint); box-shadow:inset 3px 0 0 var(--ink)}
+.sd-list a[aria-selected="true"], .sd-list li a:hover{background:var(--tint); box-shadow:inset 3px 0 0 var(--ink)}
 .sd-type{grid-row:span 2; align-self:start; font-family:var(--mono); font-size:.65rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding-top:3px; min-width:56px}
 .sd-t{font-weight:600}
 .sd-d{font-size:.82rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .sd-hint{font-size:.75rem; color:var(--muted); margin:10px 0 0}
 .sd-hint kbd{font-family:var(--mono); font-size:.7rem; border:1px solid var(--rule); border-radius:3px; padding:0 4px; margin-right:2px}
 @media (max-width:600px){ .sd-hint{display:none} .searchdlg{margin-top:12px} }
-@media (max-width:490px){
+@media (max-width:700px){
   header.site{grid-template-columns:1fr auto auto; grid-template-areas:"brand search toggle" "nav nav nav"}
   .searchbtn{grid-area:search; margin-left:0}
+}
+@media (max-width:360px){
+  header.site{column-gap:6px}
+  header.site .brand{font-size:1rem; gap:6px}
 }
 
 /* ---- fix pass (2 Dec 2026): tap targets, focus, measure, footer, search badges ---- */
@@ -1770,8 +1809,15 @@ a.guidecard:hover .g-title{color:var(--ink)}
 .sd-list li a .sd-type{display:inline-block; grid-row:auto; margin:0 0 4px; padding:0 6px; font-size:.68rem; line-height:1.5}
 .sd-list li a .sd-t{display:block; font-size:.98rem; line-height:1.35; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden}
 .sd-list li a .sd-d{display:-webkit-box; margin-top:2px; font-size:.8rem; line-height:1.4}
-.sd-list li[aria-selected="true"] a, .sd-list li a:hover{background:var(--tint); box-shadow:none !important; border-left-color:var(--accent)}
+.sd-list a[aria-selected="true"], .sd-list li a:hover{background:var(--tint); box-shadow:none !important; border-left-color:var(--accent)}
 .sd-list li a:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+@media (max-height:440px){
+  .searchdlg{margin:4px auto 0; height:calc(100dvh - 8px); max-height:none; box-sizing:border-box}
+  .sd-form{height:100%; min-height:0; box-sizing:border-box; padding:8px 12px}
+  .sd-label,.sd-hint{display:none}
+  .sd-label{display:block; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+  .sd-status{margin:4px 0}
+}
 
 /* ---- charts (data/chart-*.html): 460-wide viewBox, text ≥12px at 360 ---- */
 .diagram.chart text{font-size:20px}
@@ -1802,9 +1848,99 @@ a.guidecard:hover .g-title{color:var(--ink)}
 /* home: comparison table uses the full content width and body font; prices note sits on the grid */
 .page-index .tablewrap{max-width:none}
 .page-index .tablewrap td, .page-index .tablewrap th{font-family:var(--sans)}
-.page-index .pricenote{text-align:left; margin:12px 0 0}
+.page-index .tablewrap thead th{color:var(--ink); font-weight:700}
+.page-index .tablewrap tbody th{border-bottom:1px solid var(--rule); color:var(--ink)}
+.compare-scroll-note{display:none}
+@media (max-width:640px){
+  .compare-scroll-note{display:block; margin:0 0 8px; font-size:.875rem; color:var(--muted)}
+  .compare-scroll-note + .tablewrap{margin-top:0}
+}
+.home-pricing{margin-block:clamp(36px,6vw,68px)}
+.home-pricing h2{margin:0 0 4px; font-size:clamp(1.7rem,3vw,2.25rem)}
+.home-pricing .pricenote{text-align:left; margin:0}
+.home-pricing .pricegrid{gap:0; margin:14px 0 12px; border:1px solid color-mix(in srgb,var(--ink) 35%,var(--paper)); border-radius:var(--radius); overflow:hidden}
+.home-pricing .pricegrid > div{padding:clamp(14px,2.3vw,24px); gap:0; border:0}
+.home-pricing .pricegrid > div:first-child{background:var(--accent-soft)}
+.home-pricing .pricegrid > div + div{border-inline-start:1px solid var(--rule)}
+.home-pricing h3{margin:0; font-size:1.125rem; color:var(--ink)}
+.home-pricing .pg-price{margin:4px 0 0; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:700; line-height:1.2}
+.home-pricing .pg-price small{font:500 .875rem var(--sans); white-space:nowrap; color:var(--muted)}
+.home-pricing .plan-billing{margin:5px 0 0; font-size:.875rem; color:var(--muted)}
+.home-pricing .plan-feature{margin:14px 0 0; font-size:.94rem; line-height:1.5}
+.pricing-actions{display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; margin:0; max-width:none}
+.pricing-actions a{display:inline-flex; align-items:center; min-height:44px; font-size:.94rem; font-weight:600}
+.pricing-actions .pricing-compare{padding-inline:14px; border:1px solid currentColor; border-radius:var(--radius); text-decoration:none}
+.pricing-actions .pricing-compare:hover{background:var(--accent-soft); color:var(--accent); text-decoration:underline}
+@media (max-width:760px){
+  .home-pricing .pricegrid > div + div{border-inline-start:0; border-block-start:1px solid var(--rule)}
+  .home-pricing .plan-feature{margin-top:10px}
+}
+.page-index .herolink-review,.page-index .disclosure a{color:var(--accent); font-weight:600}
+.page-index .guidecard .g-meta,.page-index .decision-links span{font-size:.9rem}
+.page-index .faqitem summary{min-height:44px}
+.page-index .faqitem summary::before{color:var(--accent); font-size:1.55rem}
 
 /* search results: quiet type label instead of boxed pill; themed clear button (4 Dec 2026) */
 .sd-list li a .sd-type{display:block; margin:0 0 3px; padding:0; border:0; border-radius:0; background:none; font-family:var(--mono); font-size:.66rem; font-weight:500; text-transform:uppercase; letter-spacing:.08em; line-height:1.4; color:var(--muted)}
 .sd-list li a .sd-type--course{color:var(--accent)}
 .sd-row input::-webkit-search-cancel-button{-webkit-appearance:none; appearance:none; width:14px; height:14px; cursor:pointer; background:currentColor; color:var(--muted); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---- Week 1 fixes (8 Dec 2026, improvement plan #2, #5, #6) ---- */
+/* #2 tables scroll sideways in .tablewrap (build.mjs wraps every table);
+   .table-wrap is the same wrapper for hand-written markup. A floor on the
+   table width keeps 4-column comparisons legible instead of crushed. */
+.table-wrap{max-width:44rem; margin:24px 0; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.tablewrap,.table-wrap{max-width:100%}
+@media (max-width:640px){
+  .tablewrap table,.table-wrap table{min-width:34rem}
+  .page-coddy-courses .tablewrap table{min-width:0}
+}
+/* #5 header: one row once the wordmark, nav, and controls all fit */
+@media (700px < width <= 900px){
+  header.site{flex-wrap:nowrap; gap:10px 16px; align-items:center}
+  header.site nav{flex:1 1 auto; min-width:0; display:flex; flex-wrap:nowrap; justify-content:flex-end; gap:0 2px; font-size:.84rem; white-space:nowrap}
+  .brand{white-space:nowrap; flex:none}
+  header.site nav a{padding:0 4px}
+  .searchbtn .sb-label,.searchbtn .sb-kbd{display:none}
+}
+
+/* Long inline identifiers can wrap without widening the reading column. */
+main :not(pre) > code{overflow-wrap:anywhere}
+
+/* Decision guide: compact, ruled rows rather than another set of cards. */
+.decision-index{margin:clamp(24px, 4vw, 40px) 0}
+.decision-index h2{margin:0 0 12px}
+.decision-links{list-style:none; display:grid; gap:0 32px; margin:0; padding:0; max-width:none}
+.decision-links li{max-width:none; margin:0; border-top:1px solid var(--rule)}
+.decision-links a{display:grid; gap:2px; min-height:44px; padding:10px 0; text-decoration:none}
+.decision-links strong{text-decoration:underline; text-underline-offset:3px}
+.decision-links span{font-size:.875rem; color:var(--muted); line-height:1.45}
+.decision-links a:hover strong{text-decoration-thickness:2px}
+@media (min-width:580px){.decision-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.topic-jumps{gap:0 20px; margin:0 0 24px; border-bottom:1px solid var(--rule)}
+.topic-jumps a{display:inline-flex; align-items:center; min-height:44px; padding:0; color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+/* #6 verdict: one style at every width, same column as the stat strip */
+.verdict{max-width:none !important; width:auto; margin-left:0; margin-right:0}
+.verdict:has(.score){display:block}
+
+.fulltable{margin:16px 0; border:1px solid var(--rule); border-radius:8px; padding:0 14px}
+.fulltable summary{padding:12px 0; min-height:44px; box-sizing:border-box; cursor:pointer; font-weight:600}
+
+/* Compact link rows for the catalogue shortcuts and tools directory. */
+.cidx-picks{margin:16px 0}
+.cidx-picks h3{margin:0 0 8px; font-size:1rem}
+.compact-links{list-style:none; padding:0; margin:0; max-width:44rem}
+.compact-links li{border-top:1px solid var(--rule); margin:0; max-width:none}
+.compact-links a{display:flex; align-items:flex-start; gap:.625rem; min-height:44px; box-sizing:border-box; padding:9px 0; text-decoration:none}
+.compact-links strong{text-decoration:underline; text-underline-offset:3px}
+.compact-links .course-icon{margin-top:.2em}
+.compact-meta{display:block; color:var(--muted); font-size:.875rem; line-height:1.4}
+@media (min-width:600px){
+  .cidx-picks .compact-links{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px}
+}
+.tool-links a{padding-block:13px}
+
+/* handoff: one-line pointer to the page that owns a topic (8 Dec 2026) */
+.handoff{margin:14px 0; padding:10px 14px; border-left:3px solid var(--accent); background:color-mix(in srgb, var(--accent) 6%, transparent); border-radius:0 6px 6px 0; font-size:.95rem}
+.handoff a{font-weight:600}
+.handoff a::after{content:"\00a0\2192"}
