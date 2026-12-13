@@ -13,7 +13,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-For OpenCode contributors, `npx skills experimental_install -y` restores the React, interface, and writing skills recorded in `skills-lock.json`. They are not runtime dependencies.
+For OpenCode contributors, `npx skills install --agent opencode -y` restores the React, interface, and writing skills recorded in `skills-lock.json`. They are not runtime dependencies.
 
 ## Build a static export
 
