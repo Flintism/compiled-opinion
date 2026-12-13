@@ -16,4 +16,4 @@ Compiled Opinion is an independent Coddy affiliate site for beginner programmers
 
 ## Capabilities and Constraints
 
-Start with new content. Do not carry over sections from the earlier site. Keep the currently published site separate from the rebuild.
+Keep the original site's appearance, sections, content, and URLs. Use Fumadocs and Next.js underneath. Keep the local rebuild separate from the currently published site.

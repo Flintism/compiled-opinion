@@ -4,7 +4,7 @@ export function AffiliateDisclosure() {
   return (
     <p className="affiliate-disclosure">
       We may earn a commission if you buy through our Coddy links, at no extra cost to you.{' '}
-      <Link href="/docs/disclosure/">Affiliate disclosure</Link>
+      <Link href="/docs/disclosure/" prefetch={false}>Affiliate disclosure</Link>
     </p>
   );
 }

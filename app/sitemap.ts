@@ -1,13 +1,15 @@
 import type { MetadataRoute } from 'next';
 import { canonicalUrl, publicBuild } from '@/lib/site';
 import { source } from '@/lib/source';
+import { originalSource } from '@/lib/original-site';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!publicBuild) return [];
 
-  return ['/', ...source.getPages().map((page) => page.url)].map((route) => ({
-    url: canonicalUrl(route)!,
+  const routes = [...originalSource.getPages(), ...source.getPages()].map(({ url }) => url);
+  return routes.filter((route) => route !== '/404.html').map((route) => ({
+    url: canonicalUrl(route)!.replace(/\.html\/$/, '.html'),
   }));
 }

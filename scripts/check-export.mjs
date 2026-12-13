@@ -27,12 +27,13 @@ function targetExists(urlPath) {
 if (!existsSync(path.join(root, 'index.html'))) throw new Error('Missing out/index.html; run npm run build first');
 if (!existsSync(path.join(root, '.nojekyll'))) errors.push('Missing out/.nojekyll');
 const sitemapUrls = [];
+const originalRoutes = new Set(JSON.parse(readFileSync('content/original/index.json', 'utf8')).map(({ u }) => u));
 
 for (const file of files(root).filter((name) => name.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
   const relative = path.relative(root, file);
   const page = `${base}/${relative.replace(/index\.html$/, '')}`;
-  if (relative === 'index.html' || relative.startsWith('docs/')) {
+  if (relative === 'index.html' || relative.startsWith('docs/') || (relative !== '404.html' && originalRoutes.has(`/${relative}`))) {
     const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || '';
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
     if (isPublic) {
@@ -80,6 +81,15 @@ try {
   }
 } catch (error) {
   errors.push(`search index: ${error.message}`);
+}
+
+try {
+  const originalSearch = JSON.parse(readFileSync(path.join(root, 'assets/search-index.json'), 'utf8'));
+  if (originalSearch.filter(({ type }) => type === 'course').length !== 185) errors.push('Original search index is missing courses');
+  for (const route of originalRoutes) if (!targetExists(route)) errors.push(`Original route missing: ${route}`);
+  for (const { u } of originalSearch) if (!originalRoutes.has(u)) errors.push(`Original search has an unknown route: ${u}`);
+} catch (error) {
+  errors.push(`original search index: ${error.message}`);
 }
 
 if (errors.length) {

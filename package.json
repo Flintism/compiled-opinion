@@ -5,7 +5,8 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/finalize-original-export.mjs",
+    "import:original": "node scripts/import-original.mjs",
     "typecheck": "tsc --noEmit",
     "check:export": "node scripts/check-export.mjs"
   },

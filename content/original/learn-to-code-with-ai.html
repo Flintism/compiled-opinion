@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn to code with AI: what actually works</title>
+<meta name="description" content="AI can explain code or write it for you. What the research says about that difference, and how Coddy's AI tutor behaved when I tested it.">
+<link rel="canonical" href="https://flintism.github.io/compiled-opinion/learn-to-code-with-ai.html">
+<meta property="og:url" content="https://flintism.github.io/compiled-opinion/learn-to-code-with-ai.html">
+<meta property="og:title" content="Learn to code with AI: what actually works">
+<meta property="og:description" content="AI can explain code or write it for you. What the research says about that difference, and how Coddy's AI tutor behaved when I tested it.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Compiled Opinion">
+<meta property="og:image" content="https://flintism.github.io/compiled-opinion/assets/img/og-auto-learn-to-code-with-ai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flintism.github.io/compiled-opinion/assets/img/og-auto-learn-to-code-with-ai.jpg">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/compiled-opinion/assets/favicon.svg?v=hroc65" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/compiled-opinion/assets/apple-touch-icon.png?v=hroc65">
+<script>(function(){try{var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0b1120':'#ffffff'}catch(e){}})();</script>
+<!-- no font preloads: metric-matched fallbacks (Inter-fb, SpaceGrotesk-fb) keep CLS ~0, and preloads delayed first paint by ~0.5s on slow 3G (measured 2 Dec 2026) -->
+<link rel="stylesheet" href="/compiled-opinion/assets/fonts.css?v=hroc65">
+
+<link rel="stylesheet" href="/compiled-opinion/assets/style.css?v=hroc65">
+<script src="/compiled-opinion/assets/metrics.js?v=hroc65" defer></script>
+<script src="/compiled-opinion/assets/search.js?v=hroc65" data-base="/compiled-opinion" data-v="hroc65" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Learn to code with AI without skipping the learning","description":"AI can explain code or write it for you. What the research says about that difference, and how Coddy's AI tutor behaved when I tested it.","mainEntityOfPage":"https://flintism.github.io/compiled-opinion/learn-to-code-with-ai.html","image":"https://flintism.github.io/compiled-opinion/assets/img/og-auto-learn-to-code-with-ai.jpg","publisher":{"@type":"Organization","name":"Compiled Opinion"},"datePublished":"2026-11-24","dateModified":"2026-12-08"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you learn to code with AI?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the AI withholds the answer until you have attempted the problem. In one randomised trial, students with an unrestricted assistant did 17% worse on an unaided exam."}},{"@type":"Question","name":"Is ChatGPT good for learning to code?","acceptedAnswer":{"@type":"Answer","text":"Good for explanations and debugging, poor as a first teacher. It writes the solution if you ask, so use it after an attempt."}},{"@type":"Question","name":"Does Coddy have an AI tutor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bugsy reads the lesson, your code and your last error. Free and Plus get 3 questions a day, Pro gets unlimited up to 200 a day, and the best model is Pro only."}},{"@type":"Question","name":"What is the best way to use AI when learning to code?","acceptedAnswer":{"@type":"Answer","text":"Attempt first, ask for a hint rather than code, ask why your error happened, then close the tab and rewrite the fix from memory."}}]}</script>
+<!-- analytics off: set analytics.provider + analytics.id in site.config.json -->
+</head>
+<body class="page-learn-to-code-with-ai">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/compiled-opinion/"><span class="brand-mark" aria-hidden="true">{ }</span>Compiled <b>Opinion</b></a>
+  <nav aria-label="Sections"><a href="/compiled-opinion/coddy-review.html">Should I pay?</a><a href="/compiled-opinion/guides.html">Guides</a><a href="/compiled-opinion/coddy-courses.html">Courses</a><a href="/compiled-opinion/tools.html">Tools</a><a href="/compiled-opinion/about.html">About</a></nav>
+  <button type="button" class="searchbtn" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K" title="Search (Ctrl+K)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="sb-label">Search</span><kbd class="sb-kbd">Ctrl K</kbd>
+  </button>
+  <button type="button" class="themetoggle" aria-label="Switch color theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<main id="content">
+<header class="pagehead">
+<p class="disclosure">Links to Coddy are affiliate links. <a href="/compiled-opinion/disclosure.html">How that works</a></p><div class="chips"><span class="chip">Hands-on test · 19 Nov 2026</span><span class="chip chip-neutral">Updated <time datetime="2026-12-08">8 Dec 2026</time></span><span class="chip chip-neutral">5 min read</span></div><h1>Learn to code with AI without skipping the learning</h1>
+<p class="lede">Coddy says its AI tutor won't solve a challenge for you. On 19 November 2026 it did, twice.</p>
+</header>
+
+
+<div class="verdict">
+<h2>Short answer</h2>
+<p><strong>AI helps most after you have tried, and hurts when it replaces trying.</strong> After an attempt, it explains errors and quizzes you. Instead of an attempt, it removes the practice that makes the skill stick.</p>
+<p>Coddy's AI tutor, Bugsy, is built to hint rather than solve. In my test it broke that rule twice.</p>
+<a class="cta" href="https://coddy.tech/onboard?sub=ai" rel="sponsored nofollow">Start free, no card</a>
+</div>
+<section class="keynums" aria-label="Key numbers">
+<div class="keynum"><span class="kn-value">3 a day</span><span class="kn-label">Bugsy questions on Free and Plus</span></div>
+<div class="keynum"><span class="kn-value">200 a day</span><span class="kn-label">Bugsy cap on Pro</span></div>
+<div class="keynum"><span class="kn-value">3, not 20</span><span class="kn-label">Bugsy answers in my first session; Coddy says 20</span></div>
+<div class="keynum"><span class="kn-value">Twice</span><span class="kn-label">Bugsy handed me full working code</span></div>
+<p class="kn-source">Plus and Pro limits per Coddy's help centre; the Free cap and Bugsy's answers from my 19 Nov 2026 free-account test.</p>
+</section>
+<p class="datastamp"><strong>Why trust this page.</strong> Coddy's limits come from my free-account test on 19 November 2026 and its help centre, updated 17 October 2026. Every study cited is named so you can read it yourself.<br><a href="/compiled-opinion/about.html#method">The method</a>.</p><details class="tocbox"><summary>On this page</summary><ol><li><a href="#the-two-kinds-of-ai-help">The two kinds of AI help</a></li><li><a href="#how-coddy-39-s-ai-tutor-is-built">How Coddy&#39;s AI tutor is built</a></li><li><a href="#where-it-breaks-its-own-rule">Where it breaks its own rule</a></li><li><a href="#a-workflow-that-keeps-the-learning">A workflow that keeps the learning</a></li><li><a href="#when-ai-is-the-wrong-teacher">When AI is the wrong teacher</a></li><li><a href="#faq">FAQ</a></li><li><a href="#continue-with">Continue with</a></li></ol></details>
+
+<h2 id="the-two-kinds-of-ai-help">The two kinds of AI help<a class="anchor" href="#the-two-kinds-of-ai-help" aria-label="Link to section: The two kinds of AI help">#</a></h2>
+<p>In a randomised trial with roughly 1,000 high-school students in Türkiye, some classes got unrestricted GPT-4 during maths practice. Practice scores went up. Then the exam was taken without it.</p>
+<div class="surprise" role="note"><strong>Surprise:</strong> the students who had unrestricted GPT-4 did <strong>17% worse</strong> on the unaided exam than peers who never had it.</div><p>A guarded version that only nudged students toward the next step caused no such harm. The guardrail mattered more than the model.</p>
+<p>A larger University of Maryland trial (a working paper, not yet peer reviewed) offered about 2,379 undergraduates a GPT-4o study assistant. Across everyone there was no clear effect.</p>
+<p>But in matched sections of the same course, final grades were around <strong>four points lower</strong>. Nearly <strong>74% of requests</strong> asked for information, explanations or solutions; under <strong>1%</strong> asked for comments on the student&#39;s own attempt.</p>
+<p>The lead author is careful, writing that the findings &quot;do not establish that purpose-built AI tutoring tools are not beneficial&quot;. My reading is narrower: an assistant that hands out answers on request doesn&#39;t teach anyone to think.</p>
+<p>Code that runs feels correct, and a beginner can&#39;t tell a good solution from a plausible one.</p>
+<p>In Stack Overflow&#39;s 2026 developer survey, <strong>48%</strong> of developers trust AI output when they can easily verify it. Only <strong>7%</strong> trusted it for important decisions.</p>
+<p>You can&#39;t check code you can&#39;t read yet. So the question for Coddy&#39;s tutor is whether it holds back. (The whole route from zero: <a href="/compiled-opinion/how-to-learn-coding-online.html">how to learn coding online</a>.)</p>
+<h2 id="how-coddy-39-s-ai-tutor-is-built">How Coddy&#39;s AI tutor is built<a class="anchor" href="#how-coddy-39-s-ai-tutor-is-built" aria-label="Link to section: How Coddy&#39;s AI tutor is built">#</a></h2>
+<p>Bugsy sits inside the lesson editor and sees the lesson, your code and your last error. It can explain why a test failed or hint at the next step.</p>
+<p>The solution sits behind a SOLUTION tab, and opening it before you pass costs that challenge&#39;s tokens and some XP. A hint is easy to reach; the answer takes effort.</p>
+<figure class="shotframe">
+<div class="chrome"><span></span><span></span><span></span></div>
+<img src="/compiled-opinion/assets/img/shot-bugsy-promise.webp?v=hroc65" alt="Coddy help centre page on Bugsy: ‘While a challenge is still unsolved, Bugsy won’t write the solution for you’, above a daily limits table" width="780" height="345" loading="lazy">
+<figcaption><span class="badge badge-accent">Captured 21 Nov 2026</span> Coddy's help centre on Bugsy.</figcaption>
+</figure><p>The daily limits are low.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Bugsy limits from Coddy's help centre (Free cap confirmed in my test)."><table>
+<caption>Bugsy limits from Coddy's help centre (Free cap confirmed in my test).</caption>
+<thead><tr><th>Feature</th><th>Free</th><th>Plus</th><th>Pro</th></tr></thead>
+<tbody>
+<tr><td>Bugsy questions</td><td>3 a day</td><td>3 a day</td><td>Unlimited, up to 200 a day</td></tr>
+<tr><td>Debug</td><td>3 a day</td><td>3 a day</td><td>Unlimited</td></tr>
+<tr><td>Best AI model</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Solution analysis</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody>
+</table></div><p>Coddy&#39;s help centre says new accounts get 20 questions on day one (captured 21 Nov 2026); my fresh free account was blocked after three on 19 November 2026 (<a href="/compiled-opinion/coddy-claims.html">that claim, checked</a>).</p>
+<p>After that, Free and Plus share three a day. That&#39;s enough to get unstuck a couple of times, and the hint-only rule should stop you handing it the lesson. It didn&#39;t.</p>
+<h2 id="where-it-breaks-its-own-rule">Where it breaks its own rule<a class="anchor" href="#where-it-breaks-its-own-rule" aria-label="Link to section: Where it breaks its own rule">#</a></h2>
+<p>On 19 November 2026 I asked Bugsy about an unsolved Lua challenge.</p>
+<div class="claims-grid"><article class="claim">
+<p class="claim-says"><span class="claim-who">Coddy says</span> "While a challenge is still unsolved, Bugsy won't write the solution for you."</p>
+<p class="claim-where">Help centre, Bugsy page, captured 21 Nov 2026</p>
+<p class="claim-saw"><span class="claim-who">I saw</span> Complete working code, twice: an iterative and a recursive version of the same function.</p>
+</article></div><p>AI behaviour varies by prompt, model and day, so I don&#39;t think Coddy is lying. I just wouldn&#39;t rely on the guardrail. Here are my own rules.</p>
+<h2 id="a-workflow-that-keeps-the-learning">A workflow that keeps the learning<a class="anchor" href="#a-workflow-that-keeps-the-learning" aria-label="Link to section: A workflow that keeps the learning">#</a></h2>
+<ol>
+<li><strong>Attempt for ten minutes before asking anything.</strong> Read the error, add a print statement, run it again.</li>
+<li><strong>Ask for a hint, not code.</strong> If it writes code anyway, don&#39;t read it.</li>
+<li><strong>Paste the exact error.</strong> &quot;Why did this fail?&quot; gets an explanation. &quot;Fix my code&quot; gets a replacement.</li>
+<li><strong>Ask it to quiz you.</strong> After a lesson, ask for three questions on the concept with no answers shown. That&#39;s retrieval practice.</li>
+<li><strong>Close the tab and rewrite the fix from memory.</strong> If you cannot, you have not learned it yet.</li>
+</ol>
+<h2 id="when-ai-is-the-wrong-teacher">When AI is the wrong teacher<a class="anchor" href="#when-ai-is-the-wrong-teacher" aria-label="Link to section: When AI is the wrong teacher">#</a></h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>Use AI?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Never coded, no structure</td>
+<td><strong>No.</strong> Start with a course and a fixed sequence</td>
+</tr>
+<tr>
+<td>Stuck on syntax or an error message</td>
+<td><strong>Yes.</strong> This is its best use</td>
+</tr>
+<tr>
+<td>Debugging your own attempt</td>
+<td><strong>Yes.</strong> It reads the traceback faster than you can</td>
+</tr>
+<tr>
+<td>Learning a new concept from zero</td>
+<td><strong>No.</strong> Course first, AI for questions after</td>
+</tr>
+<tr>
+<td>Building a portfolio project</td>
+<td><strong>Partly.</strong> Let it review, not author</td>
+</tr>
+<tr>
+<td>Interview or exam practice</td>
+<td><strong>No.</strong> The test is unaided by definition</td>
+</tr>
+</tbody></table></div>
+<p class="cta-mid"><a class="cta" href="https://coddy.tech/onboard?sub=ai" rel="sponsored nofollow">Open free and try the tutor</a><span class="cta-note">No card. Three tutor messages a day, enough to test the workflow above.</span></p><p class="handoff"><strong>Prices:</strong> Pro, the only plan that raises the Bugsy cap, was $14.99 a month on 28 Nov 2026. <a href="/compiled-opinion/coddy-plus-vs-pro.html">Full breakdown</a></p><p class="handoff"><strong>Free plan:</strong> every course and the certificate, with 6 energy at a time and 3 tutor messages a day; energy runs out before the hints do. <a href="/compiled-opinion/is-coddy-free.html">How the free plan works</a></p><p><a class="cta" href="https://coddy.tech/onboard?sub=ai" rel="sponsored nofollow">Start free, no card</a></p>
+<p>I earn a commission if you upgrade later. My advice stays the same: stay free until the daily limits block you.</p><p>I tested on a free account on 19 November 2026: nine graded challenges and four Bugsy messages (the fourth hit the cap). Studies cited: Bastani et al., PNAS 2025 (doi:10.1073/pnas.2422633122); Liu, Sweet et al., EdWorkingPaper 26-1598, October 2026, not peer reviewed; Stack Overflow's 2026 Developer Survey. <a href="/compiled-opinion/about.html#method">The method</a>.</p><h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to section: FAQ">#</a></h2>
+<h3>Can you learn to code with AI?</h3>
+<p>Yes, if the AI withholds the answer until you have attempted the problem. In one randomised trial, students with an unrestricted assistant did 17% worse on an unaided exam.</p>
+<h3>Is ChatGPT good for learning to code?</h3>
+<p>Good for explanations and debugging, poor as a first teacher. It writes the solution if you ask, so use it after an attempt.</p>
+<h3>Does Coddy have an AI tutor?</h3>
+<p>Yes. Bugsy reads the lesson, your code and your last error. Free and Plus get 3 questions a day, Pro gets unlimited up to 200 a day, and the best model is Pro only.</p>
+<h3>What is the best way to use AI when learning to code?</h3>
+<p>Attempt first, ask for a hint rather than code, ask why your error happened, then close the tab and rewrite the fix from memory.</p>
+
+<aside class="slip" aria-label="What this page is based on">
+<p class="rc-head"><span class="rc-title">The receipt</span><span class="stamp-check">UPDATED 8 DEC 2026</span></p>
+<dl>
+<div><dt>Tested</dt><dd>Free Coddy account, 19 Nov 2026</dd></div>
+<div><dt>Paid</dt><dd>$0</dd></div>
+<div><dt>Saw</dt><dd>Bugsy blocked after 3 messages; complete working code for an unsolved challenge, twice</dd></div>
+<div><dt>Read only</dt><dd>Plus and Pro limits from Coddy's help centre; the studies cited</dd></div>
+<div><dt>Not tested</dt><dd>Pro and its best AI model</dd></div>
+</dl>
+</aside>
+<details class="changelog"><summary>What changed on this page</summary><ul>
+<li><time datetime="2026-12-08">8 Dec 2026</time> Restructured: prices and test log moved out, linked to their owner pages; no facts changed. Replaced a screenshot of Coddy's plan cards with my own dated price table; Bugsy 3 a day on Free and Plus per the help centre.</li>
+<li><time datetime="2026-12-02">2 Dec 2026</time> Edited for clarity; no facts changed.</li>
+<li><time datetime="2026-12-02">2 Dec 2026</time> Easier to scan; no facts changed.</li>
+<li><time datetime="2026-12-02">2 Dec 2026</time> Tidied buttons and layout; no facts changed.</li>
+<li><time datetime="2026-11-28">28 Nov 2026</time> Added key numbers and an excerpt of Coddy's Bugsy help page. Corrected: Coddy says new accounts get 20 tutor questions on day one, but my new account was blocked after 3. Rewritten in first person, because one person researches and writes this site; no facts changed. Coddy's prices re-checked against its live price list on 28 Nov 2026: unchanged. Corrected the study details after re-reading the sources: the Maryland trial is an unreviewed working paper from fall 2025 with about 15% usage and no effect across all students; the lead author's words are now quoted; the Stack Overflow figure is 14,304 answers to one question out of 30,903 respondents. Sources now cited in full.</li>
+<li><time datetime="2026-11-24">24 Nov 2026</time> Published</li>
+</ul></details>
+
+<div class="related"><h2 id="continue-with">Continue with<a class="anchor" href="#continue-with" aria-label="Link to section: Continue with">#</a></h2><div class="relatedlinks"><a href="/compiled-opinion/duolingo-for-coding.html"><span class="g-title">Duolingo for coding?</span><span class="g-meta">Which apps work like Duolingo, and which do not</span></a><a href="/compiled-opinion/coddy-alternatives.html"><span class="g-title">Coddy alternatives</span><span class="g-meta">Other options, and who each suits</span></a><a href="/compiled-opinion/coddy-review.html"><span class="g-title">Coddy review</span><span class="g-meta">My full verdict after testing it</span></a><a href="/compiled-opinion/is-coddy-good-for-python.html"><span class="g-title">Is Coddy good for Python?</span><span class="g-meta">The 219-lesson course: strengths and limits</span></a></div></div>
+<p class="updated"><span>Last updated: <time datetime="2026-12-08">8 Dec 2026</time></span><br><a href="/compiled-opinion/about.html#method">How I researched this</a></p>
+</main>
+<footer>
+  <p class="foot-brand"><span class="brand-mark" aria-hidden="true">{ }</span>Compiled <b>Opinion</b><span class="tagline">Coding apps, tested before you pay</span></p>
+  <p class="foot-indep">Independent. Not affiliated with, endorsed by, or operated by Coddy.</p>
+  <div class="foot-cols"><nav class="foot-col" aria-label="Content"><ul><li><a href="/compiled-opinion/coddy-review.html">Should I pay?</a></li><li><a href="/compiled-opinion/guides.html">Compare</a></li><li><a href="/compiled-opinion/coddy-courses.html">Courses</a></li><li><a href="/compiled-opinion/tools.html">Tools</a></li><li><a href="/compiled-opinion/coddy-price-history.html">Price history</a></li></ul></nav><nav class="foot-col" aria-label="About this site"><ul><li><a href="/compiled-opinion/about.html">About</a></li><li><a href="/compiled-opinion/about.html#method">How I test</a></li><li><a href="/compiled-opinion/disclosure.html">Affiliate disclosure</a></li><li><a href="/compiled-opinion/privacy.html">Privacy</a></li><li><a href="/compiled-opinion/terms.html">Terms</a></li></ul></nav></div>
+</footer>
+<div class="mobilecta" data-mobilecta hidden>
+  <p class="mc-copy"><strong>Coddy's free plan</strong><span>No card · every course open</span></p>
+  <a class="cta" href="https://coddy.tech/onboard?sub=ai" rel="sponsored nofollow">Start free</a>
+  <button type="button" class="mc-close" aria-label="Dismiss the free-plan bar">✕</button>
+</div>
+</body>
+</html>

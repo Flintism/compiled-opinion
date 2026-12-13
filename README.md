@@ -1,6 +1,6 @@
 # Compiled Opinion
 
-An independent Coddy affiliate site built with Fumadocs. Edit guides in `content/docs/`; sidebar order lives in `content/docs/meta.json`.
+An independent Coddy affiliate site built with Fumadocs. `content/original/` contains the original templates, and `public/assets/` contains their styles and tools. Fumadocs registers the original URLs and supplies their search listings. `npm run import:original` restores the pinned original snapshot. The separate `/docs/` section uses MDX in `content/docs/`.
 
 ## Run locally
 
