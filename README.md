@@ -27,13 +27,22 @@ Serve `out/` over HTTP. No Node.js server is needed in production. For the GitHu
 
 ## Prepare a release
 
-GitHub Actions verifies root and project-path builds. A push to `fumadocs-rebuild` prepares a non-indexable preview artifact; it does not deploy. You can also build a release locally (or run **Verify static site** with `public_build` once the workflow is on GitHub’s default branch):
+GitHub Actions verifies preview and public build modes. A push to `fumadocs-rebuild` uploads `github-pages-preview`, which search engines should not index. Never publish that artifact. To prepare `github-pages-public-export`, run **Verify static site** with `public_build` once the workflow is on GitHub’s default branch. Neither build deploys.
+
+To build and check a public export locally:
 
 ```bash
 SITE_PUBLIC=1 SITE_BASE_PATH=/compiled-opinion npm run build
-SITE_BASE_PATH=/compiled-opinion npm run check:export
+SITE_PUBLIC=1 SITE_BASE_PATH=/compiled-opinion npm run check:export
 ```
 
-After confirming that Coddy approves this site for the affiliate program, set `CODDY_AFFILIATE_REF` at build time. For the manual Actions build, use a repository variable of the same name. This identifier is public in the generated links; do not enter an account credential. If it is absent, the site links directly to Coddy without referral tracking.
+The default public origin is `https://flintism.github.io`. If the host changes, pass `SITE_ORIGIN` to both commands. The checker verifies page canonicals, sitemap URLs, and indexing rules.
 
-When publication is approved, publish the checked `out/` contents to the existing Pages source (`gh-pages`, repository root), including `.nojekyll`. The workflow never writes to the publishing branch. Review redirects or retirements for old URLs first, and keep the previous Pages commit for rollback. Smoke-test the homepage, guides, search, and the Coddy destination after publishing.
+All Actions artifacts use direct, untracked Coddy links. Before enabling tracking, confirm program approval and verify the dashboard-issued link. Only then set the public `CODDY_AFFILIATE_REF` at build time if it matches that link format. Never enter an account credential.
+
+## Launch checklist
+
+1. Review the [legacy URL inventory](research/legacy-url-inventory-2026-12-13.csv). Use Search Console clicks and backlinks to rank paths. Keep useful URLs when possible. Redirect only to pages that answer the same question. Get approval before retiring unmatched paths.
+2. Confirm the production host supports the redirect plan and permits the editorial affiliate site. Test priority redirects and retired URLs on a staging host. Keep a record of the checked export and the last good production commit.
+3. After approval, replace the old published tree with the checked public export and approved redirects. Don't copy over the old tree. If using the current GitHub Pages source (`gh-pages`, repository root), include `.nojekyll`.
+4. Smoke-test the homepage, guides, search, sitemap, and Coddy destination after cutover. If a launch check fails, restore the last good publication and recheck key URLs.

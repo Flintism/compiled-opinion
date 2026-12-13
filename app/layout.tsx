@@ -2,13 +2,13 @@ import './global.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Provider } from '@/components/provider';
-import { siteDescription, siteName } from '@/lib/site';
+import { publicBuild, siteDescription, siteName } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { default: siteName, template: `%s | ${siteName}` },
   description: siteDescription,
   openGraph: { siteName, description: siteDescription, type: 'website' },
-  robots: process.env.SITE_PUBLIC === '1' ? undefined : { index: false, follow: false },
+  robots: publicBuild ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

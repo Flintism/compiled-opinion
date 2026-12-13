@@ -24,7 +24,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        base_path: ['', '/compiled-opinion']
+        include:
+          - base_path: ''
+            site_public: '0'
+          - base_path: '/compiled-opinion'
+            site_public: '0'
+          - base_path: '/compiled-opinion'
+            site_public: '1'
+    env:
+      SITE_BASE_PATH: ${{ matrix.base_path }}
+      SITE_PUBLIC: ${{ matrix.site_public }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,11 +45,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-        env:
-          SITE_BASE_PATH: ${{ matrix.base_path }}
       - run: npm run check:export
-        env:
-          SITE_BASE_PATH: ${{ matrix.base_path }}
 
   prepare:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'fumadocs-rebuild')
@@ -71,12 +76,10 @@ jobs:
           fi
           echo "SITE_BASE_PATH=$SITE_BASE_PATH" >> "$GITHUB_ENV"
       - run: npm run build
-        env:
-          CODDY_AFFILIATE_REF: ${{ inputs.public_build && vars.CODDY_AFFILIATE_REF || '' }}
       - run: npm run check:export
       - uses: actions/upload-artifact@v4
         with:
-          name: github-pages-prepared
+          name: ${{ inputs.public_build && 'github-pages-public-export' || 'github-pages-preview' }}
           path: out/
           include-hidden-files: true
           if-no-files-found: error

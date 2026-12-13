@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const root = path.resolve('out');
 const base = process.env.SITE_BASE_PATH || '';
+const isPublic = process.env.SITE_PUBLIC === '1';
+const origin = new URL(process.env.SITE_ORIGIN || 'https://flintism.github.io').origin;
 if (base && (!/^\/(?:[A-Za-z0-9._~-]+)(?:\/[A-Za-z0-9._~-]+)*$/.test(base) || base.split('/').some((part) => part === '.' || part === '..'))) {
   throw new Error('SITE_BASE_PATH must be empty or a leading-slash path without a trailing slash');
 }
@@ -24,10 +26,24 @@ function targetExists(urlPath) {
 
 if (!existsSync(path.join(root, 'index.html'))) throw new Error('Missing out/index.html; run npm run build first');
 if (!existsSync(path.join(root, '.nojekyll'))) errors.push('Missing out/.nojekyll');
+const sitemapUrls = [];
 
 for (const file of files(root).filter((name) => name.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
-  const page = `${base}/${path.relative(root, file).replace(/index\.html$/, '')}`;
+  const relative = path.relative(root, file);
+  const page = `${base}/${relative.replace(/index\.html$/, '')}`;
+  if (relative === 'index.html' || relative.startsWith('docs/')) {
+    const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || '';
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    if (isPublic) {
+      if (/\b(?:noindex|none)\b/i.test(robots)) errors.push(`${relative}: public page is noindex`);
+      if (canonical !== `${origin}${page}`) errors.push(`${relative}: missing or incorrect canonical`);
+      sitemapUrls.push(`${origin}${page}`);
+    } else {
+      if (!/\bnoindex\b/i.test(robots)) errors.push(`${relative}: preview must be noindex`);
+      if (canonical) errors.push(`${relative}: preview must not declare a canonical`);
+    }
+  }
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
     const value = match[1].replaceAll('&amp;', '&');
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) continue;
@@ -39,6 +55,16 @@ for (const file of files(root).filter((name) => name.endsWith('.html'))) {
     const local = url.pathname.slice(base.length) || '/';
     if (!targetExists(local)) errors.push(`${path.relative(root, file)}: missing ${value}`);
   }
+}
+
+try {
+  const sitemap = readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
+  if (JSON.stringify(locations.sort()) !== JSON.stringify(sitemapUrls.sort())) {
+    errors.push('Sitemap URLs do not match the expected pages for this build mode');
+  }
+} catch (error) {
+  errors.push(`sitemap: ${error.message}`);
 }
 
 try {
@@ -60,5 +86,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Export links and search index verified for ${base || '/'} (${root})`);
+  console.log(`${isPublic ? 'Public' : 'Preview'} export: links, search, and indexing checks passed for ${base || '/'}`);
 }

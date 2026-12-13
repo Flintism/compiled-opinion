@@ -118,24 +118,18 @@
     margin-top: 1.125rem;
   }
 
-  .decision-actions span { color: var(--color-fd-muted-foreground); font-size: .8125rem; }
-
-  a.affiliate-cta {
+  .decision-compare {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    padding: .65rem 1.05rem;
-    border-radius: 4px;
-    background: var(--color-fd-primary);
-    color: var(--color-fd-primary-foreground);
     font-size: .9375rem;
     font-weight: 650;
-    text-decoration: none;
+    color: var(--color-fd-primary);
+    text-decoration: underline;
+    text-underline-offset: .18em;
   }
 
-  a.affiliate-cta:hover {
-    background: color-mix(in srgb, var(--color-fd-primary) 88%, var(--color-fd-foreground));
-  }
+  .decision-compare:hover { text-decoration-thickness: 2px; }
 
   .trial-sheet {
     padding: clamp(1.1rem, 3vw, 2rem);
@@ -225,4 +219,28 @@
     .guide-description { grid-column: 2; }
     .decision-guides svg { grid-column: 3; grid-row: 1; }
   }
+}
+
+/* Fumadocs' unlayered prose link rules must not override the CTA's colours. */
+a.affiliate-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .65rem 1.05rem;
+  border-radius: 4px;
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+a.affiliate-cta:hover {
+  background: color-mix(in srgb, var(--color-fd-primary) 88%, var(--color-fd-foreground));
+}
+
+.plan-comparison caption {
+  text-align: start;
+  font-weight: 650;
+  padding: .6rem .8rem;
 }

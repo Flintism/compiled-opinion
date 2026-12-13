@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AffiliateCta, AffiliateDisclosure } from '@/components/affiliate';
+import { canonicalUrl } from '@/lib/site';
 import { source } from '@/lib/source';
 
-export const metadata: Metadata = { title: 'Is Coddy worth it for beginners?' };
+export const metadata: Metadata = {
+  title: 'Is Coddy worth it for beginners?',
+  alternates: { canonical: canonicalUrl('/') },
+};
 
 export default function Home() {
   const guides = source.getPages().filter((page) => page.slugs[0] !== 'disclosure');
@@ -15,11 +19,11 @@ export default function Home() {
       <section className="decision-hero" aria-labelledby="home-title">
         <div>
           <h1 id="home-title">Try Coddy before you pay.</h1>
-          <p className="decision-lede">Practise coding in your browser before paying for a plan. Use the guided exercises to get started, then try building something on your own.</p>
+          <p className="decision-lede">Practise coding in your browser. Start free and pay only if the limits get in your way.</p>
           <AffiliateDisclosure />
           <div className="decision-actions">
             <AffiliateCta source="home-hero" />
-            <span>Opens Coddy’s sign-up flow.</span>
+            <Link className="decision-compare" href="/docs/free-vs-paid/">Compare free and paid</Link>
           </div>
         </div>
         <aside className="trial-sheet" aria-labelledby="trial-title">

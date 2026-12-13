@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { source } from '@/lib/source';
+import { canonicalUrl } from '@/lib/site';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -32,6 +33,6 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { data: { title, description } } = await getPage(params);
-  return { title, description };
+  const { url, data: { title, description } } = await getPage(params);
+  return { title, description, alternates: { canonical: canonicalUrl(url) } };
 }
