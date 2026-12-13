@@ -8,11 +8,11 @@ web
 
 ## Stack
 
-Fumadocs on Next.js, with MDX for the starter guide.
+Fumadocs on Next.js, with MDX for the guides.
 
 ## Product Purpose
 
-Compiled Opinion is a test site. Its starter guide helps someone learn where to edit pages, preview changes, and build the static site.
+Compiled Opinion is an independent Coddy affiliate site for beginner programmers deciding whether to try Coddy or pay for a plan. The guide makes the trade-offs and affiliate relationship visible before readers leave for Coddy.
 
 ## Capabilities and Constraints
 

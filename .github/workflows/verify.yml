@@ -1,0 +1,83 @@
+name: Verify static site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: 'Published URL path, empty for domain root (e.g. /compiled-opinion)'
+        required: false
+        default: '/compiled-opinion'
+        type: string
+      public_build:
+        description: 'Prepare an indexable export (does not deploy)'
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        base_path: ['', '/compiled-opinion']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          SITE_BASE_PATH: ${{ matrix.base_path }}
+      - run: npm run check:export
+        env:
+          SITE_BASE_PATH: ${{ matrix.base_path }}
+
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'fumadocs-rebuild')
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.base_path || '/compiled-opinion' }}
+      SITE_PUBLIC: ${{ inputs.public_build && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Validate base path
+        env:
+          REQUESTED_BASE_PATH: ${{ inputs.base_path }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' ]]; then
+            SITE_BASE_PATH="$REQUESTED_BASE_PATH"
+          fi
+          if [[ -n "$SITE_BASE_PATH" && ( ! "$SITE_BASE_PATH" =~ ^/[A-Za-z0-9._~-]+(/[A-Za-z0-9._~-]+)*$ || "/$SITE_BASE_PATH/" =~ /\.\.?/ ) ]]; then
+            echo 'Invalid base path' >&2
+            exit 1
+          fi
+          echo "SITE_BASE_PATH=$SITE_BASE_PATH" >> "$GITHUB_ENV"
+      - run: npm run build
+        env:
+          CODDY_AFFILIATE_REF: ${{ inputs.public_build && vars.CODDY_AFFILIATE_REF || '' }}
+      - run: npm run check:export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages-prepared
+          path: out/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

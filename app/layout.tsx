@@ -1,13 +1,21 @@
 import './global.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Provider } from '@/components/provider';
-import { siteName } from '@/lib/site';
+import { siteDescription, siteName } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { default: siteName, template: `%s | ${siteName}` },
-  description: 'A Fumadocs test site with a starter guide for editing, previewing, and building the site.',
-  robots: { index: false, follow: false },
+  description: siteDescription,
+  openGraph: { siteName, description: siteDescription, type: 'website' },
+  robots: process.env.SITE_PUBLIC === '1' ? undefined : { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f5f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#121417' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

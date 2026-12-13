@@ -1,19 +1,55 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteName } from '@/lib/site';
+import { AffiliateCta, AffiliateDisclosure } from '@/components/affiliate';
+import { source } from '@/lib/source';
+
+export const metadata: Metadata = { title: 'Is Coddy worth it for beginners?' };
 
 export default function Home() {
+  const guides = source.getPages().filter((page) => page.slugs[0] !== 'disclosure');
+  const overview = guides.find((page) => page.slugs.length === 0);
+  const orderedGuides = overview ? [overview, ...guides.filter((page) => page !== overview)] : guides;
+
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-20 sm:py-28">
-      <h1 className="text-balance text-5xl font-semibold tracking-tight sm:text-7xl">{siteName}</h1>
-      <p className="mt-6 max-w-md text-lg leading-relaxed text-fd-muted-foreground">
-        A Fumadocs test site. Use the starter guide to edit your first page, preview it locally, and build a static copy.
-      </p>
-      <Link
-        href="/docs/"
-        className="mt-8 inline-flex min-h-11 items-center rounded-md bg-fd-primary px-5 text-sm font-semibold text-fd-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fd-ring"
-      >
-        Read the starter guide
-      </Link>
+    <div id="nd-main" className="decision-home" tabIndex={-1}>
+      <section className="decision-hero" aria-labelledby="home-title">
+        <div>
+          <h1 id="home-title">Try Coddy before you pay.</h1>
+          <p className="decision-lede">Practise coding in your browser before paying for a plan. Use the guided exercises to get started, then try building something on your own.</p>
+          <AffiliateDisclosure />
+          <div className="decision-actions">
+            <AffiliateCta source="home-hero" />
+            <span>Opens Coddy’s sign-up flow.</span>
+          </div>
+        </div>
+        <aside className="trial-sheet" aria-labelledby="trial-title">
+          <h2 id="trial-title">Your free-plan test</h2>
+          <ol>
+            <li><strong>Pick one course.</strong><span>Start with Python if you don’t already have a language in mind.</span></li>
+            <li><strong>Write and run some code.</strong><span>Try a second exercise before deciding whether the format suits you.</span></li>
+            <li><strong>Come back another day.</strong><span>Pay only if you want to keep practising and the free limit gets in your way.</span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <section className="decision-guides" aria-labelledby="guides-title">
+        <h2 id="guides-title">Coddy guides</h2>
+        <ul>
+          {orderedGuides.map((page) => (
+            <li key={page.url}>
+              <Link href={page.url}>
+                <span className="guide-title">{page.data.title}</span>
+                <span className="guide-description">{page.data.description}</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" /></svg>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <footer className="decision-footer">
+        <span>Compiled Opinion is independent of Coddy.</span>
+        <Link href="/docs/disclosure/">Affiliate disclosure</Link>
+      </footer>
     </div>
   );
 }
