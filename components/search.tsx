@@ -14,7 +14,7 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 
 export default function StaticSearchDialog(props: SharedProps) {
-  const search = useStaticSearch({ from: `${process.env.NEXT_PUBLIC_SITE_BASE_PATH}/search-index.json` });
+  const search = useStaticSearch({ from: '/search-index.json' });
 
   return (
     <SearchDialog {...search} {...props}>

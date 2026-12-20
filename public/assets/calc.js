@@ -1,14 +1,11 @@
-/* Compiled Opinion — "When will I finish?" calculator.
-   Model (from the 19 Nov 2026 free-account test and Coddy's help centre):
-   - catalogue lesson counts approximate the workload; the model assigns one energy per page
-   - Free model: one session per study day, starting with 6 energy and no in-session refill
-   - Plus: no energy cap, so your own pace is the limit
-   Data: courses.json, written by the build from the 18 Nov 2026 catalogue crawl. */
+/* "When will I finish?" calculator. Model: one energy per lesson page; Free starts each study day with 6 energy
+   and no refill; Plus has no cap. Data: courses.json, a static file from the 18 Nov 2026 catalogue crawl. */
 (() => {
   const root = document.querySelector('[data-calc]');
   if (!root) return;
   const FREE_PER_SESSION = 6;
-  const PLUS_MONTHLY = 9.99; // USD, Coddy web checkout, seen 19 Nov 2026
+  const PLUS_MONTHLY = 9.99; // USD
+  const PRICE_DATE = '28 Nov 2026';
   const PATTERNS = { 1: [6], 2: [2, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6], 7: [0, 1, 2, 3, 4, 5, 6] };
   const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -27,9 +24,11 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-  // walk the calendar from today, counting only the chosen study weekdays
+  const daysFor = (perWeek) => PATTERNS[perWeek] || PATTERNS[5];
+  const whole = (v, lo, hi, fallback) => { const n = Math.round(parseFloat(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback; };
+
   function finishDate(studyDays, perWeek) {
-    const days = PATTERNS[perWeek] || PATTERNS[5];
+    const days = daysFor(perWeek);
     const d = new Date(); d.setHours(12, 0, 0, 0);
     let left = studyDays;
     let guard = 0;
@@ -67,7 +66,7 @@
     if (saved <= 0) {
       verdict = `<strong>Free and Plus both take ${plural(freeStudy, 'session')} in this estimate.</strong>`;
     } else {
-      verdict = `<strong>Plus could finish ${plural(saved, 'day')} sooner in this model.</strong> Rough Plus cost: US$${cost}, using ${plural(months, 'month')} at the web price checked on 28 November 2026. Check your actual price and renewal date before paying.`;
+      verdict = `<strong>Plus could finish ${plural(saved, 'day')} sooner in this model.</strong> Rough Plus cost: US$${cost}, using ${plural(months, 'month')} at the web price checked on ${PRICE_DATE}. Check your actual price and renewal date before paying.`;
     }
     const max = Math.max(freeSpan, plusSpan);
     const bar = (label, span, end, cls) => `<div class="cbar ${cls}">
@@ -76,13 +75,13 @@
 <span class="cbar-value">${fmt(end)} <small>${plural(span, 'day')}</small></span></div>`;
 
     out.innerHTML = `<p class="calc-course"><strong>${esc(c[1])}</strong>: ${plural(lessons, 'lesson page')} in the November 2026 catalogue.</p>
-<p>Assumed study days: ${perWeek === 7 ? 'every day' : PATTERNS[perWeek].map((day) => WEEKDAYS[day]).join(', ')}. The estimate uses one energy per lesson page and six starting energy per Free session. Actual use varies.</p>
+<p>Assumed study days: ${perWeek === 7 ? 'every day' : daysFor(perWeek).map((day) => WEEKDAYS[day]).join(', ')}. The estimate uses one energy per lesson page and six starting energy per Free session. Actual use varies.</p>
 <div class="cbars" role="img" aria-label="Free plan finishes ${fmt(freeEnd)}; Plus finishes ${fmt(plusEnd)}">
 ${bar('Free plan', freeSpan, freeEnd, 'is-free')}
 ${bar('Plus', plusSpan, plusEnd, 'is-plus')}
 </div>
 <p class="calc-verdict">${verdict}</p>
-<p class="calc-go"><a href="${esc(c[4] || 'https://coddy.tech/onboard')}" rel="nofollow">Open ${esc(c[1])} on Coddy</a></p>`;
+<p class="calc-go"><a href="${esc(c[4] || 'https://coddy.tech/onboard')}" rel="sponsored nofollow">Open ${esc(c[1])} on Coddy</a></p>`;
 
     const q = new URLSearchParams({ course: c[0], days: perWeek, pace });
     history.replaceState(null, '', '?' + q.toString());
@@ -106,8 +105,8 @@ ${bar('Plus', plusSpan, plusEnd, 'is-plus')}
     const q = new URLSearchParams(location.search);
     const want = q.get('course');
     courseSel.value = courses.some((c) => c[0] === want) ? want : (courses.find((c) => c[0] === 'python') || courses[0])[0];
-    if (q.get('days')) daysIn.value = Math.min(7, Math.max(1, +q.get('days') || 5));
-    if (q.get('pace')) paceIn.value = Math.min(30, Math.max(1, +q.get('pace') || 8));
+    if (q.has('days')) daysIn.value = whole(q.get('days'), 1, 7, 5);
+    if (q.has('pace')) paceIn.value = whole(q.get('pace'), 1, 30, 8);
     root.hidden = false;
     render();
   }).catch(() => { out.textContent = 'The course list did not load. Refresh the page to try again.'; root.hidden = false; });

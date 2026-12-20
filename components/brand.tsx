@@ -2,10 +2,9 @@
 
 import type { ComponentProps } from 'react';
 
-// The original homepage is an HTML route handler, not a Next.js page.
-// Use a document navigation rather than requesting a Flight prefetch.
-export function DocsHomeLink({ href: _href, ...props }: ComponentProps<'a'>) {
-  return <a {...props} href={`${process.env.NEXT_PUBLIC_SITE_BASE_PATH || ''}/`}><Brand /></a>;
+// The homepage is a static HTML route, so link with a plain <a>, not the Next router.
+export function DocsHomeLink(props: ComponentProps<'a'>) {
+  return <a {...props} href="/"><Brand /></a>;
 }
 
 export function Brand() {

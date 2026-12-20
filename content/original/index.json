@@ -50,7 +50,7 @@
   },
   {
     "type": "article",
-    "t": "Every Coddy course, by size",
+    "t": "Every Coddy course, counted: 185 courses and 10,818 lessons",
     "d": "I counted every lesson in Coddy's public catalogue: 185 course series, 10,818 lessons, and how long each one takes on the free plan.",
     "u": "/coddy-courses.html",
     "k": "Every Coddy course, counted: 185 courses, 10,818 lessons"
@@ -58,7 +58,7 @@
   {
     "type": "article",
     "t": "About this site",
-    "d": "How Compiled Opinion researches Coddy, checks prices, and separates hands-on tests from vendor claims.",
+    "d": "Who runs Compiled Opinion, how I research and date my claims, how the site is funded, and where to send a correction.",
     "u": "/about.html",
     "k": "About this site: who writes it and how I research"
   },
@@ -78,7 +78,7 @@
   },
   {
     "type": "article",
-    "t": "Coddy says, I saw: every claim, checked",
+    "t": "Coddy's claims, checked: what holds up and what doesn't",
     "d": "Eleven things Coddy says about itself, each checked against my own test, its own help centre or the app stores. Dated verdicts, holds up or not.",
     "u": "/coddy-claims.html",
     "k": "Coddy's claims, checked: what holds up and what doesn't"
@@ -93,14 +93,14 @@
   {
     "type": "article",
     "t": "Affiliate disclosure",
-    "d": "How Compiled Opinion links to Coddy and keeps its recommendations independent.",
+    "d": "Whether I earn anything from links to Coddy, what that does not change, and what I will never do.",
     "u": "/disclosure.html",
     "k": "Affiliate disclosure: links and editorial independence"
   },
   {
     "type": "article",
     "t": "Duolingo for coding: what the comparison gets right",
-    "d": "Duolingo has no coding course. Coddy copies its model: short units, streaks, a daily cap. What that helps with, and where it stops.",
+    "d": "Duolingo has no coding course I could find. Coddy copies its model: short units, streaks, an energy cap. What that helps with, and where it stops.",
     "u": "/duolingo-for-coding.html",
     "k": "Duolingo for coding: does the model work?"
   },
@@ -149,7 +149,7 @@
   {
     "type": "article",
     "t": "Privacy",
-    "d": "No cookies, ads, trackers, or for now any visitor counts. What is counted, what stays in your own browser, and what happens when you click to Coddy.",
+    "d": "No cookies, no ads and no analytics. The only things stored are your theme choice and whether you closed the phone Coddy bar, both in your own browser.",
     "u": "/privacy.html",
     "k": "Privacy: what this site collects, and what it doesn't"
   },

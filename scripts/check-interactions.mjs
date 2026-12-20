@@ -3,14 +3,13 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { serveExport } from './serve-export.mjs';
 
-const base = process.env.SITE_BASE_PATH || '';
-const { server, origin } = await serveExport({ base, directory: process.env.A11Y_EXPORT || 'out' });
+const { server, origin } = await serveExport();
 let browser;
 const failures = [];
 let tested = 0;
 
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+  browser = await chromium.launch({ channel: 'chrome' });
   for (const width of [320, 768, 1440]) for (const theme of ['light', 'dark']) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: width < 1100, isMobile: width < 1100 });
     const page = await context.newPage();
@@ -19,7 +18,7 @@ try {
       tested++;
       try { await run(); } catch (error) { failures.push(`${name} ${width}px ${theme}: ${error.message}`); }
     };
-    const visit = (path) => page.goto(`${origin}${base}${path}`);
+    const visit = (path) => page.goto(origin + path);
     const scan = async () => {
       await page.addScriptTag({ content: axe.source });
       const issues = await page.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`));
@@ -37,24 +36,66 @@ try {
       }
       await visit('/docs/');
       await page.getByRole('link', { name: 'Compiled Opinion', exact: true }).filter({ visible: true }).first().click();
-      await page.waitForURL(`${origin}${base}/`);
+      await page.waitForURL(`${origin}/`);
     });
-    await check('Original search: empty, results, option navigation and focus return', async () => {
+    await check('Original search: groups, show all, close matches, no result, focus return', async () => {
+      const loaded = [];
+      page.on('request', (request) => { if (/\/assets\/(minisearch\.js|search-index\.json)/.test(request.url())) loaded.push(request.url()); });
       await visit('/');
+      assert.deepEqual(loaded, [], 'search code must not load before the dialog opens');
       const button = page.locator('.searchbtn');
       const query = page.getByRole('combobox');
+      const options = page.getByRole('option');
       await button.press('Enter');
       await page.locator('dialog[open]').waitFor();
-      await query.fill('zqxvmfakequery');
-      await page.getByText(/No match/).waitFor();
+      await page.getByText('Start here', { exact: true }).waitFor();
+      assert.equal(await options.count(), 4);
       await scan();
       await query.fill('python');
-      await page.getByRole('option').first().waitFor();
+      await page.getByRole('group', { name: /^Guides/ }).waitFor();
+      const courses = page.getByRole('group', { name: /^Courses/ });
+      assert.match(await courses.innerText(), /^courses\s+\d+/i);
+      assert.equal(await courses.getByRole('option').count(), 4, '3 courses plus the Show all control');
+      assert.ok(await page.getByRole('group', { name: /^Guides/ }).getByRole('option').first().evaluate((el) => el.getBoundingClientRect().bottom <= el.closest('.sd-list').getBoundingClientRect().bottom), 'the first guide shows without scrolling the results');
+      assert.ok(await page.locator('.sd-list mark').count(), 'matches are highlighted');
+      assert.ok(await page.locator('.sd-g a[href*="#"]').count(), 'a guide result links to its section');
       await query.press('ArrowDown');
       assert.ok(await query.getAttribute('aria-activedescendant'));
       await scan();
+      await page.getByRole('option', { name: /^Show all \d+ courses/ }).click();
+      assert.ok(await courses.getByRole('option').count() > 4);
+      assert.ok(await query.evaluate((el) => el === document.activeElement), 'focus stays in the search box');
+      assert.ok(await courses.getByRole('option').nth(3).getAttribute('aria-selected') === 'true', 'selection moves to the first revealed course');
+      await scan();
+      await query.fill('java');
+      assert.equal(await page.locator('.sd-h').first().innerText().then((t) => t.split(/\s/)[0].toLowerCase()), 'courses');
+      await query.fill('pyhton');
+      await page.getByText('No exact match for "pyhton". Showing close matches.').waitFor();
+      await page.getByRole('option', { name: /^Python/ }).first().waitFor();
+      await query.fill('xqzzy');
+      await page.getByText(/^Nothing matches/).waitFor();
+      assert.equal(await options.count(), 4);
+      await page.getByRole('option', { name: 'Is Coddy free?' }).waitFor();
+      for (const name of ['Coddy Plus vs Pro', 'Course directory', 'All guides']) await page.getByRole('option', { name }).waitFor();
+      await scan();
+      await query.fill('refund');
+      await options.first().waitFor();
+      await query.press('Enter');
+      await page.waitForURL((url) => url.pathname.endsWith('.html'));
+      await visit('/');
+      await button.press('Enter');
+      await query.fill('python');
       await query.press('Escape');
       await page.locator('.searchbtn:focus').waitFor();
+    });
+    await check('Original search: load failure and retry', async () => {
+      await page.route(/search-index\.json/, (route) => route.abort());
+      await visit('/');
+      await page.locator('.searchbtn').press('Enter');
+      await page.getByText(/Search could not load/).waitFor();
+      await page.unroute(/search-index\.json/);
+      await page.getByRole('button', { name: 'Try again' }).click();
+      await page.getByRole('option').first().waitFor();
     });
     await check('Fumadocs sidebar and search dialog', async () => {
       await visit('/docs/');

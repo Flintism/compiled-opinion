@@ -1,0 +1,14 @@
+{
+  "name": "compiled-opinion",
+  "compatibility_date": "2026-12-19",
+  // compiledopinion.com is the only public address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "compiledopinion.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./out",
+    // Any other value redirects /page.html to /page, against the canonical URLs. out/_redirects serves the folder pages.
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

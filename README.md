@@ -1,10 +1,10 @@
 # Compiled Opinion
 
-An independent Coddy affiliate site built with Fumadocs. `content/original/` contains the original templates, and `public/assets/` contains their styles and tools. Fumadocs registers the original URLs and supplies their search listings. `npm run import:original` restores the pinned original snapshot. The separate `/docs/` section uses MDX in `content/docs/`.
+Independent guides to Coddy for beginners, published at <https://compiledopinion.com>. The guides are hand-edited HTML in `content/original/`, with styles and scripts in `public/assets/`. Next.js and Fumadocs export them as a static site, together with a small MDX section in `content/docs/` (`noindex`, not in the sitemap).
 
-## Run locally
+## Run
 
-Use Node.js 22 or newer:
+Requires Node.js 22 or newer.
 
 ```bash
 npm ci
@@ -13,52 +13,32 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-For OpenCode contributors, `npx skills install --agent opencode -y` restores the React, interface, and writing skills recorded in `skills-lock.json`. They are not runtime dependencies.
-
-## Build a static export
+## Check
 
 ```bash
-npm run typecheck
-npm run build
-npm run check:export
+npm run check          # types, render and search tests, build, export checks
+npm run check:browser  # interactions and accessibility in Chrome, against out/
 ```
 
-Serve `out/` over HTTP. No Node.js server is needed in production. For the GitHub Pages project URL, use `SITE_BASE_PATH=/compiled-opinion` for both `npm run build` and `npm run check:export`, and mount `out/` at that URL path.
+`check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand.
 
-## Accessibility release checks
+`npm run preview` serves `out/` with Cloudflare's real routing at <http://localhost:8787>.
 
-Run these against a freshly built preview export, not the development server:
+## Deploy
 
-```bash
-npx playwright install chromium
-npm run check:a11y
-npm run check:interactions
-```
+Merging to `main` deploys. `.github/workflows/ci.yml` runs both checks on every pull request and push, and on a push to `main` it then runs `npm run deploy` (`wrangler deploy` with `wrangler.jsonc`) to publish `out/` to Cloudflare Workers at the root of `compiledopinion.com`.
 
-`check:a11y` runs axe against original pages, docs, and the custom HTTP 404 in light and dark mode at six widths (320, 390, 768, 1024, 1280, and 1440 CSS pixels). It records each scan and items requiring manual review in `a11y-report.json`. Use `A11Y_ROUTES=/,/docs/ A11Y_WIDTHS=320,1440` for a quick rerun, `A11Y_EXPORT` for a saved export, `A11Y_REPORT` to name the report, or `CHROME_PATH` to use an installed Chromium. Repeat with `SITE_BASE_PATH=/compiled-opinion` when checking an export built with that base path.
+- Repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- Repository variable: `CODDY_AFFILIATE_REF` (optional, see below).
+- The build writes `robots.txt`, `llms.txt`, a `.md` copy of each indexable page, and Cloudflare's `_redirects` and `_headers`. The key facts at the top of `llms.txt` come from `content/llms-intro.md`; update that file when prices or test dates change.
+- After release, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-`check:interactions` tests keyboard skip links, docs navigation, both search interfaces, the mobile docs sidebar, theme persistence, and calculator result and failure states. `npm run serve:export` opens a loopback-only preview with a real custom 404; set `PORT` if port 3000 is occupied. This test server is not intended for public hosting.
+## Editing content
 
-An automated pass does not establish WCAG 2.2 AA conformance. Review contrast items flagged for manual inspection, test keyboard and screen-reader flows, and check reflow and touch on actual devices. Keep Lighthouse lab reports separate from PageSpeed Insights/CrUX field results. Do not publish until the coverage and remaining issues have been reviewed.
+Edit the HTML in `content/original/` in place. Course pages in `content/original/courses/` are generated; change the template copy with a script, not by hand. Keep `content/original/index.json` (the site search list) in step with each page's H1 and meta description. Date every price and set the visible Updated date and `dateModified` together when a page changes in substance.
 
-## Prepare a release
+After changing a file in `public/assets/`, change the `?v=` value in the pages that load it.
 
-GitHub Actions verifies preview and public build modes. A push to `fumadocs-rebuild` uploads `github-pages-preview`, which search engines should not index. Never publish that artifact. To prepare `github-pages-public-export`, run **Verify static site** with `public_build` once the workflow is on GitHub’s default branch. Neither build deploys.
+## Affiliate code
 
-To build and check a public export locally:
-
-```bash
-SITE_PUBLIC=1 SITE_BASE_PATH=/compiled-opinion npm run build
-SITE_PUBLIC=1 SITE_BASE_PATH=/compiled-opinion npm run check:export
-```
-
-The default public origin is `https://flintism.github.io`. If the host changes, pass `SITE_ORIGIN` to both commands. The checker verifies page canonicals, sitemap URLs, and indexing rules.
-
-All Actions artifacts use direct, untracked Coddy links. Before enabling tracking, confirm program approval and verify the dashboard-issued link. Only then set the public `CODDY_AFFILIATE_REF` at build time if it matches that link format. Never enter an account credential.
-
-## Launch checklist
-
-1. The [13 December legacy URL inventory](research/legacy-url-inventory-2026-12-13.csv) is historical; do not apply its proposed redirects. The current export retains those routes. Verify them against the current production property before cutover. Course detail pages stay reachable and in site search, but have `noindex,follow` and stay out of the public sitemap. Do not retire or move a URL without approval.
-2. Confirm the production host supports the redirect plan and permits the editorial affiliate site. Test priority redirects and retired URLs on a staging host. Keep a record of the checked export and the last good production commit.
-3. After approval, replace the old published tree with the checked public export and approved redirects. Don't copy over the old tree. If using the current GitHub Pages source (`gh-pages`, repository root), include `.nojekyll`.
-4. Smoke-test the homepage, guides, search, sitemap, and Coddy destination after cutover. If a launch check fails, restore the last good publication and recheck key URLs.
+Links to Coddy carry no code by default, and every page says so. Set `CODDY_AFFILIATE_REF` at build time (locally, or as the repository variable) to add `ref=<code>` to every `https://coddy.tech/onboard` link. An empty value counts as unset. The variable also switches the disclosure on every page to "affiliate links". Confirm the link format in Coddy's dashboard first, and never put an account credential in the variable.

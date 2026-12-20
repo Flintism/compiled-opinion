@@ -7,23 +7,23 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/finalize-original-export.mjs",
-    "import:original": "node scripts/import-original.mjs",
-    "typecheck": "tsc --noEmit",
-    "check:export": "node scripts/check-export.mjs",
-    "check:a11y": "node scripts/check-a11y.mjs",
-    "check:interactions": "node scripts/check-interactions.mjs",
-    "serve:export": "node scripts/serve-export.mjs"
+    "build": "next build && node scripts/postbuild.mjs",
+    "check": "tsc --noEmit && node scripts/check-render.mjs && node scripts/check-search.mjs && npm run build && node scripts/check-export.mjs",
+    "check:browser": "node scripts/check-interactions.mjs && node scripts/check-a11y.mjs",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "fumadocs-core": "16.20.5",
     "fumadocs-mdx": "16.1.2",
     "fumadocs-ui": "16.20.5",
+    "minisearch": "7.2.0",
     "next": "16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@joplin/turndown-plugin-gfm": "1.0.71",
     "@tailwindcss/postcss": "^4.2.0",
     "@types/mdx": "^2.0.13",
     "@types/node": "^22.0.0",
@@ -32,6 +32,8 @@
     "axe-core": "4.14.1",
     "playwright": "1.66.1",
     "tailwindcss": "^4.2.0",
-    "typescript": "^5.9.0"
+    "turndown": "7.2.5",
+    "typescript": "^5.9.0",
+    "wrangler": "4.176.0"
   }
 }

@@ -14,19 +14,17 @@ const cards = [
 
 export function LearningCards() {
   return (
-    <>
-      <ul className="home-link-grid learning-cards not-prose">
-        {cards.map((card) => {
-          if ('archive' in card) {
-            const [title, detail] = card.archive;
-            return <li key={card.slug}><ArticleLink href={`/${card.slug}.html`}><strong>{title}</strong><span>{detail}</span></ArticleLink></li>;
-          }
+    <ul className="home-link-grid learning-cards not-prose">
+      {cards.map((card) => {
+        if ('archive' in card) {
+          const [title, detail] = card.archive;
+          return <li key={card.slug}><ArticleLink href={`/${card.slug}.html`}><strong>{title}</strong><span>{detail}</span></ArticleLink></li>;
+        }
 
-          const page = source.getPage([card.slug]);
-          if (!page) throw new Error(`Missing learning guide: ${card.slug}`);
-          return <li key={card.slug}><Link href={page.url}><strong>{page.data.title}</strong><span>{page.data.description}</span></Link></li>;
-        })}
-      </ul>
-    </>
+        const page = source.getPage([card.slug]);
+        if (!page) throw new Error(`Missing learning guide: ${card.slug}`);
+        return <li key={card.slug}><Link href={page.url}><strong>{page.data.title}</strong><span>{page.data.description}</span></Link></li>;
+      })}
+    </ul>
   );
 }

@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 export function ReferralStatus() {
   return process.env.CODDY_AFFILIATE_REF?.trim()
-    ? 'We may earn a commission if you buy through a Coddy referral link.'
-    : 'The Coddy links in these guides do not use an affiliate referral code.';
+    ? 'Links to Coddy are affiliate links. I may earn a commission if you subscribe.'
+    : 'Links to Coddy carry no affiliate code, so I earn nothing from them.';
 }
 
 export function AffiliateDisclosure() {

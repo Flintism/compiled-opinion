@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { source } from '@/lib/source';
-import { canonicalUrl, siteName, siteUrl } from '@/lib/site';
+import { siteName, siteUrl } from '@/lib/site';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: canonicalUrl(url) },
+    alternates: { canonical: siteUrl(url) },
     openGraph: { title, description, type: 'website', siteName, url: siteUrl(url), images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
