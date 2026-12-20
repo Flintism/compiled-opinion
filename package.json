@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "next build && node scripts/postbuild.mjs",
     "test": "node --test worker/index.test.ts",
-    "check": "tsc --noEmit && npm test && npm run build && node scripts/check-affiliates.mjs && node scripts/check-export.mjs && node scripts/check-links.mjs",
+    "check": "tsc --noEmit && npm test && npm run build && node scripts/check-affiliates.mjs && node scripts/check-export.mjs && node scripts/check-labels.mjs && node scripts/check-links.mjs",
     "check:browser": "node scripts/check-interactions.mjs && node scripts/check-a11y.mjs",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
