@@ -2,6 +2,7 @@
 
 import { useDocsSearch } from 'fumadocs-core/search/client';
 import { useEffect, useRef, useState } from 'react';
+import { rankHits } from '../../lib/search-rank';
 
 type Result = { id: string; url: string; type: string; content: string; breadcrumbs?: string[] };
 
@@ -33,12 +34,17 @@ export function SearchButton() {
   );
 }
 
+/** A second way into the header's search dialog, for pages like the 404. */
+export const OpenSearch = () => (
+  <button type="button" className="cta" onClick={() => document.querySelector<HTMLButtonElement>('header.site .searchbtn')?.click()}>Search the site</button>
+);
+
 function SearchForm() {
   const { search, onSearchChange, data, error, isLoading } = useDocsSearch({ type: 'static', from: '/search.json' });
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   // Page and heading hits are enough; the text hits repeat them.
-  const hits = ((data?.items ?? []) as Result[]).filter((r) => r.type !== 'text' && r.url).slice(0, 12);
+  const hits = rankHits((data?.items ?? []) as Result[], search);
   useEffect(() => { input.current?.focus(); }, []);
   useEffect(() => setActive(-1), [search]);
   const keys = (e: React.KeyboardEvent) => {

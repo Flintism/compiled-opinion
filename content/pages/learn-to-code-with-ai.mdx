@@ -8,6 +8,8 @@ datePublished: "2026-11-24"
 dateModified: "2026-12-20"
 changelog:
   - date: "2026-12-20"
+    text: "The answer and FAQ now say the 17% trial was in maths practice, and that a hint-only version did not cause the drop. Removed an unsupported line that energy runs out before tutor questions. Pro's price now links to the plan comparison."
+  - date: "2026-12-20"
     text: "Answer moved to the top. The Bugsy limits table now lives on Plus vs Pro and is linked; the Bugsy FAQ moved there too. Linked the Learn to code hub, first person changed to we, one Coddy button."
   - date: "2026-12-20"
     text: "Checked every study figure against the Maryland paper and the Stack Overflow page. Replaced \"around four points\" with the paper's 4.12 points (0.37 standard deviations), \"nearly 74%\" and \"under 1%\" with 73.8% and 0.7%, and the quote from the lead author with the paper's own wording. Dropped the \"7%\" Stack Overflow figure, which is not on its page. Pro's Bugsy limit is now quoted from the help centre. Removed the \"nine graded challenges\" test figure, which the energy cap does not explain. Linked the sources."
@@ -28,22 +30,22 @@ products: [coddy]
 primaryProduct: coddy
 faq:
   - q: "Can you learn to code with AI?"
-    a: "Yes, if the AI withholds the answer until you have attempted the problem. In one randomised trial, students with an unrestricted assistant did 17% worse on an unaided exam."
+    a: "Yes, if you attempt each problem first and ask for hints rather than answers. In a randomised maths trial, students with unrestricted GPT-4 scored 17% worse on an unaided exam; a version limited to hints did not cause that drop."
   - q: "Is ChatGPT good for learning to code?"
     a: "Good for explanations and debugging, poor as a first teacher. It writes the solution if you ask, so use it after an attempt."
   - q: "What is the best way to use AI when learning to code?"
     a: "Attempt first, ask for a hint rather than code, ask why your error happened, then close the tab and rewrite the fix from memory."
-ogKicker: "AI tutors, tested"
+ogKicker: "Two studies and one AI tutor test"
 ---
 
-<Answer>AI helps you learn to code after you have tried a problem, and hurts when it replaces trying. In a randomised trial, students with unrestricted GPT-4 scored 17% worse on an unaided exam. Coddy says its AI tutor won't solve an unsolved challenge. In our test on 19 November 2026 it did, twice.</Answer>
+<Answer>AI helps you learn to code after you have tried a problem, and hurts when it replaces trying. In a randomised maths trial, students given unrestricted GPT-4 scored 17% worse on an unaided exam. Coddy says its AI tutor won't solve an unsolved challenge. In our test on 19 November 2026 it did, twice.</Answer>
 
 <KeyNums>
 <KeyNum value="17% worse">unaided exam score with unrestricted GPT-4 (PNAS 2025)</KeyNum>
 <KeyNum value="3 a day">Bugsy questions on Free and Plus</KeyNum>
 <KeyNum value="3, not 20">Bugsy answers in our first session; Coddy says 20</KeyNum>
 <KeyNum value="Twice">Bugsy handed us full working code</KeyNum>
-<p className="kn-source">Plus limits per Coddy's <Source href="https://coddy.tech/help/bugsy-ai-tutor">Bugsy help page</Source>, updated 17 Oct 2026. The Free cap and Bugsy's answers are from our free-account test, 19 Nov 2026 {/* TODO(owner): which author ran the 19 Nov 2026 test */}. Part of the <a href="/how-to-learn-coding-online/">Learn to code</a> guides.</p>
+<p className="kn-source">Plus limits per Coddy's <Source href="https://coddy.tech/help/bugsy-ai-tutor">Bugsy help page</Source>, updated 17 Oct 2026. The Free cap and Bugsy's answers are from our free-account test, 19 Nov 2026 {/* TODO(owner): which author ran the 19 Nov 2026 test */}. One of <a href="/how-to-learn-coding-online/">the guides to learning to code</a>.</p>
 </KeyNums>
 
 ## Does AI help you learn to code, or hurt?
@@ -60,13 +62,13 @@ A guarded version that only nudged students toward the next step caused no such 
 
 A larger [University of Maryland trial](https://edworkingpapers.com/ai26-1598) (a working paper, October 2026, not peer reviewed) gave 2,379 undergraduates a GPT-4o study assistant in fall 2025. In the full sample it found no significant effect on grades.
 
-In sections of the same course that were matched, final grades were **4.12 points lower**, which the paper puts at **0.37 standard deviations**. Only about 15% of students offered the tutor used it. Of 3,460 requests, **73.8%** sought information, explanations or solutions, and **0.7%** asked for feedback on the student's own attempt.
+In matched sections of the same course, final grades were **4.12 points lower**, which the paper puts at **0.37 standard deviations**. Only about 15% of students offered the tutor used it. Of 3,460 requests, **73.8%** sought information, explanations or solutions, and **0.7%** asked for feedback on the student's own attempt.
 
-The authors are careful: their findings "concern the VSA as configured and introduced in this study, rather than establishing the effects of more scaffolded AI tutoring". Our reading is narrower: an assistant that hands out answers on request doesn't teach anyone to think.
+The authors are careful: their findings "concern the VSA as configured and introduced in this study, rather than establishing the effects of more scaffolded AI tutoring". Our reading: an assistant that hands out answers on request makes it easy to skip the thinking an exam later tests.
 
 Code that runs feels correct, and a beginner can't tell a good solution from a plausible one. In [Stack Overflow's 2026 developer survey](https://survey.stackoverflow.co/2026/ai), **48%** of developers said they trust AI when they can easily validate the answers.
 
-You can't check code you can't read yet. So the question for any tutor is whether it holds back. (The whole route from zero: [how to learn coding online](/how-to-learn-coding-online/).)
+You can't check code you can't read yet. So the question for any tutor is whether it holds back. (The full route from zero, free first: [learning to code online](/how-to-learn-coding-online/).)
 
 ## How is Coddy's AI tutor built? [#how-coddy-39-s-ai-tutor-is-built]
 
@@ -74,7 +76,7 @@ Bugsy sits inside the lesson editor and sees the lesson, your code and your last
 
 The solution sits behind a SOLUTION tab, and opening it before you pass costs that challenge's tokens and some XP. A hint is easy to reach; the answer takes effort.
 
-The daily limits are low. Free and Plus get 3 Bugsy questions a day, and Pro gets "Unlimited, up to 200 a day" (Coddy's help centre, checked 20 Dec 2026). [Plus vs Pro](/coddy-plus-vs-pro/) has the full plan comparison.
+The daily limits are low. Free and Plus get 3 Bugsy questions a day, and Pro gets "Unlimited, up to 200 a day" (Coddy's help centre, checked 20 Dec 2026). [Coddy's plans, compared](/coddy-plus-vs-pro/) has the rest.
 
 Coddy's help centre says new accounts get 20 questions on day one (captured 21 Nov 2026). Our fresh free account was blocked after three on 19 November 2026 {/* TODO(owner): which author ran the 19 Nov 2026 test */} ([that claim, checked](/coddy-claims/)).
 
@@ -116,7 +118,7 @@ We don't think Coddy is lying, but we wouldn't rely on the guardrail. Here are o
 
 ## Do you need to pay for more tutor questions?
 
-Stay on the free plan until its limits block you. Three tutor questions a day are enough to test the workflow above, and energy runs out before the hints do ([what the free energy limit means](/is-coddy-free/)). Pro is the only plan that raises the Bugsy cap, at <Price plan="pro" period="monthly" /> a month (US web price, checked 28 Nov 2026).
+Stay on the free plan until its limits block you. Three tutor questions a day are enough to test the workflow above. On the free plan, energy also caps how many challenges you pass in a sitting ([what the free energy limit means](/is-coddy-free/)). Pro is the only plan that raises the Bugsy cap, at <Price plan="pro" period="monthly" /> a month (US web price, checked 28 Nov 2026; [what Pro adds over Plus](/coddy-plus-vs-pro/)).
 
 <CtaCard product="coddy" placement="learn-to-code-with-ai-cta" href="/onboard" title="Start Coddy's free plan">
 Try Bugsy's 3 free questions a day on a lesson you have already attempted. No card. Free has a daily energy limit.

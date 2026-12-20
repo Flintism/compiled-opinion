@@ -26,7 +26,7 @@ export function Shell({ path, section, children }: { path: string; section?: str
       <main id="content">{children}</main>
       <footer>
         <p className="foot-brand"><Brand /><span className="tagline">{site.tagline}</span></p>
-        <p className="foot-indep">Independent. Not affiliated with, endorsed by, or operated by Coddy.</p>
+        <p className="foot-indep">Independent. Not affiliated with, endorsed by, or operated by Coddy, Scrimba or any product we cover.</p>
         <div className="foot-cols">
           {site.footer.map(({ label, slugs }) => (
             <nav className="foot-col" aria-label={label} key={label}>

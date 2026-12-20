@@ -8,6 +8,8 @@ datePublished: "2026-11-24"
 dateModified: "2026-12-20"
 changelog:
   - date: "2026-12-20"
+    text: "Reviewed: the answer now names Coddy's daily energy limit, the key numbers compare prices instead of lesson counts that do not match, and Mimo's pricing page is linked. Dropped an unchecked claim that Mimo uses streaks."
+  - date: "2026-12-20"
     text: "Mimo's pricing page shows its prices again; its yearly prices (Pro €9.99, Max €24.99) were re-read on 20 Dec 2026 and the old \"lists no prices\" note was removed. Added a fair \"pick it if\" for each app and moved the plan-price detail to Plus vs Pro. Removed duplicate FAQ entries."
   - date: "2026-12-20"
     text: "Mimo's pricing page now lists the 7-day trial on yearly Max, so it is no longer marked unconfirmed. Removed the claim that Mimo has no offline mode (not checked) and the claim that Coddy's projects do not match Mimo's."
@@ -39,38 +41,38 @@ faq:
     a: "Partly. The mobile app has limited free access to courses and career paths, and the web version shows only intro sections. Full courses need Pro on mobile or Max on web."
   - q: "Which is better for a beginner, Coddy or Mimo?"
     a: "Coddy's free plan if you want the whole catalogue and a laptop option. Mimo if you only ever use a phone and are happy to pay for full courses."
-ogKicker: "Two coding apps compared"
+ogKicker: "Phone-first, or free on web too"
 ---
 
-<Answer>Coddy is free on web and phone. Mimo puts full web access on its top plan, Max, at €24.99 a month billed yearly (read 20 December 2026). Pick Coddy for a free tier that covers everything, Mimo if you only use a phone and will pay.</Answer>
+<Answer>Coddy is free on web and phone, with a daily energy limit. Mimo is built for the phone: its free plan has limited courses, and full web access needs its top plan, Max (€24.99 a month billed yearly, read 20 Dec 2026). Pick Coddy for a free plan that opens every course, Mimo if you only use a phone and will pay.</Answer>
 
 <Verdict>
 
-**Pick Coddy if you want the free tier to be the whole course.** Every course, every lesson and the certificate are free, on web and phone. You pay only to lift the energy limit.
+**Pick Coddy if you want the free tier to be the whole course.** Every course, every lesson and the certificate are free, on web and phone. Paying lifts the energy and quiz caps.
 
 **Pick Mimo if you only use a phone and will pay for it.** Its free tier has limited courses, and full web access sits behind the top plan.
 
 </Verdict>
 
 <KeyNums>
-<KeyNum value="10,818">Coddy lesson pages we counted, all free</KeyNum>
-<KeyNum value="1,000+">lessons Mimo advertises on mobile</KeyNum>
 <KeyNum value={<Price plan="plus" period="monthly" />}>Coddy Plus a month (US web price)</KeyNum>
-<KeyNum value="€24.99">Mimo Max a month, billed yearly</KeyNum>
-<p className="kn-source">Coddy lessons counted 18 Nov 2026; Coddy price checked 28 Nov 2026; Mimo price read 20 Dec 2026. Mimo is geo-priced, so yours may differ.</p>
+<KeyNum value="€9.99">Mimo Pro a month, billed yearly, mobile only</KeyNum>
+<KeyNum value="€24.99">Mimo Max a month, billed yearly, web and mobile</KeyNum>
+<KeyNum value="6">Coddy energy at a time on the free plan</KeyNum>
+<p className="kn-source">Coddy price checked 28 Nov 2026; Coddy energy measured on a free account, 19 Nov 2026; Mimo prices read 20 Dec 2026. Mimo is geo-priced, so yours may differ.</p>
 </KeyNums>
 
 ## What are Coddy and Mimo?
 
-Coddy runs on the web and on phones, free on both. The catalogue we counted on 18 November 2026 holds 185 course series and 10,818 lesson pages, spanning programming, maths, chess and more ([the catalogue](/coddy-courses/)). Coddy states 141 interactive courses, so our count includes the maths and science series.
+Coddy runs on the web and on phones, free on both. The catalogue we counted on 18 November 2026 holds 185 course series and 10,818 lesson pages, spanning programming, maths, chess and more ([our catalogue count](/coddy-courses/)). Coddy itself states 141 interactive courses; our count is higher because we count small challenge packs and projects as series.
 
 Mimo is a mobile-first coding app with a web platform. Its paid plans say "1,000+ interactive lessons" on mobile.
 
-Both are built around [streaks and small units](/duolingo-for-coding/). Neither replaces building a project on a laptop. For other options, see [Coddy alternatives](/coddy-alternatives/).
+Both teach in short interactive lessons, the model people call [Duolingo for coding](/duolingo-for-coding/). Neither replaces building a project on a laptop. For other options, see [apps to try instead of Coddy](/coddy-alternatives/).
 
 ## How do the plans compare?
 
-<Table caption="Plan terms as published. Coddy: US web prices, checked 28 Nov 2026. Mimo: yearly prices read 20 Dec 2026, monthly prices seen 28 Nov 2026 and not re-checked.">
+<Table caption="Plan terms as published. Coddy: US web prices, checked 28 Nov 2026; energy from our free-account test, 19 Nov 2026. Mimo: yearly prices read 20 Dec 2026, monthly prices seen 28 Nov 2026 and not re-checked.">
 <thead>
 <tr><th></th><th>Coddy</th><th>Mimo</th></tr>
 </thead>
@@ -87,11 +89,11 @@ Both are built around [streaks and small units](/duolingo-for-coding/). Neither 
 </tbody>
 </Table>
 
-Lesson counts do not compare directly, since Coddy's include maths and chess. Coddy's yearly, app-store and Lifetime prices are on [Plus vs Pro](/coddy-plus-vs-pro/). We do not convert Mimo's euros.
+Lesson counts do not compare directly, since Coddy's include maths and chess. Coddy's yearly, app-store and Lifetime prices sit with [the Plus and Pro comparison](/coddy-plus-vs-pro/). We do not convert Mimo's euros.
 
 ## Where is Mimo better?
 
-**It was built for the phone.** Its Pro plan is labelled "Mobile only". We did not use the app, so we cannot say how the lessons feel.
+**It was built for the phone.** Its Pro plan is labelled "Mobile only" on [Mimo's pricing page](https://mimo.org/pricing). We did not use the app, so we cannot say how the lessons feel.
 
 **Desktop projects on Max.** Mimo lists guided desktop projects on its top tier. We did not compare them with Coddy's projects.
 
@@ -125,7 +127,7 @@ Lesson counts do not compare directly, since Coddy's include maths and chess. Co
 -   You want to start without a card and keep the whole catalogue free
 -   You study at a desk as well as on a phone
 -   You want a free completion certificate
--   You want to pay month by month: Coddy Plus is <Price plan="plus" period="monthly" /> a month against Mimo Pro's €14.99 (different currencies, different dates)
+-   You want to pay month by month: Coddy Plus is <Price plan="plus" period="monthly" /> a month against Mimo Pro's €14.99 (Mimo's monthly price as seen on 28 Nov 2026)
 
 </PickIf>
 
@@ -156,6 +158,8 @@ Try one lesson on Coddy before you pay either company. The free plan has a daily
 ## FAQ
 
 <Faq />
+
+{/* TODO(owner): the 19 Nov 2026 free-account test in the Receipt is written as "we". Say which author ran it. */}
 
 <Receipt rows={[
   ["Tested", "Coddy, on a free account, 19 Nov 2026"],

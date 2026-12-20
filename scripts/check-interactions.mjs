@@ -137,7 +137,7 @@ try {
       await page.locator('.cbars').waitFor();
       await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); });
       const verdict = page.locator('.calc-verdict');
-      assert.match(await verdict.innerText(), /Free and Plus both take 73 sessions/);
+      assert.match(await verdict.innerText(), /Free and Plus both take 73 sittings/);
       const label = await page.locator('.cbars').getAttribute('aria-label');
       await page.locator('#calc-pace').fill('20');
       await page.getByText(/Plus could finish \d+ days? sooner/).waitFor();

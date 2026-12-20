@@ -110,8 +110,8 @@
     {
       "label": "Refund rule",
       "value": "Monthly and yearly subscriptions refundable within 14 days if unused; Lifetime and other one-time payments are not refunded; in-app purchases are refunded by Apple or Google",
-      "source": "https://coddy.tech/help/refund-policy",
-      "checkedAt": "2026-11-18"
+      "source": "https://coddy.tech/help",
+      "checkedAt": "2026-12-20"
     },
     {
       "label": "Course count, Coddy's statement",
@@ -127,7 +127,7 @@
     },
     {
       "label": "Platforms",
-      "value": "Web, iPhone (requires iOS 16) and Android",
+      "value": "Web, iPhone (requires iOS 16, per the App Store listing) and Android (Google Play link on Coddy's homepage)",
       "source": "https://apps.apple.com/us/app/coddy-learn-coding-python/id6755648162",
       "checkedAt": "2026-12-20"
     }

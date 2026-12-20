@@ -99,7 +99,7 @@ export default async function Page({ params }: Props) {
   const names = fm.products?.map((p) => productName[p]);
   const mobile = fm.primaryProduct && !['comparison', 'alternatives'].includes(fm.type) ? fm.primaryProduct : undefined;
   // /guides/ lists every guide; other hubs list their own spokes.
-  const listed = (p: Page) => (slug === 'guides' ? !['home', 'legal', 'hub'].includes(frontmatter(p).type) && !frontmatter(p).noindex : frontmatter(p).hub === slug);
+  const listed = (p: Page) => (slug === 'guides' ? !['home', 'legal'].includes(frontmatter(p).type) && slugOf(p) !== 'guides' && !frontmatter(p).noindex : frontmatter(p).hub === slug);
   const hubPages = fm.type === 'hub' ? allPages().filter(listed) : [];
 
   return (

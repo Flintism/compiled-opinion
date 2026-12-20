@@ -60,18 +60,18 @@ export function FinishDateCalculator() {
       <div className="calc-result" aria-live="polite">
         {r ? (
           <>
-            <p className="calc-course"><strong>{course.title}</strong>: {plural(course.lessons, 'lesson page')} in the November 2026 catalogue.</p>
-            <p>Assumed study days: {perWeek === 7 ? 'every day' : daysFor(perWeek).map((d) => WEEKDAYS[d]).join(', ')}. The estimate treats every lesson page as one energy and starts each Free sitting with six. Coddy spends energy on passed challenges and finished quizzes, so this overstates use on reading-only pages. Actual use varies.</p>
+            <p className="calc-course"><strong>{course.title}</strong>: {plural(course.lessons, 'lesson page')} in our 18 Nov 2026 catalogue count.</p>
+            <p>Assumed study days: {perWeek === 7 ? 'every day' : daysFor(perWeek).map((d) => WEEKDAYS[d]).join(', ')}. The estimate treats every lesson page as one energy and caps each Free sitting at six, the most energy our free account held on 19 Nov 2026. Coddy spends energy on passed challenges and finished quizzes, so this overstates use on reading-only pages. Actual use varies.</p>
             <div className="cbars" role="img" aria-label={`Free plan finishes ${fmt(r.freeEnd)}; Plus finishes ${fmt(r.plusEnd)}`}>
               {bar('Free plan', r.freeSpan, r.freeEnd, 'is-free')}
               {bar('Plus', r.plusSpan, r.plusEnd, 'is-plus')}
             </div>
             <p className="calc-verdict">
               {r.saved <= 0
-                ? <strong>Free and Plus both take {plural(r.freeStudy, 'session')} in this estimate.</strong>
+                ? <strong>Free and Plus both take {plural(r.freeStudy, 'sitting')} in this estimate.</strong>
                 : <><strong>Plus could finish {plural(r.saved, 'day')} sooner in this model.</strong> Rough Plus cost: US${cost}, using {plural(r.months, 'month')} at the US web price checked on {formatDate(coddy.checkedAt)}. Check your actual price and renewal date before paying.</>}
             </p>
-            <p className="calc-go"><AffiliateLink product="coddy" placement="calculator" href={course.path}>Open {course.title} on Coddy</AffiliateLink></p>
+            <p className="calc-go"><AffiliateLink product="coddy" placement="calculator" href={course.path}>Open {course.title} on Coddy</AffiliateLink> (free, with a daily energy limit)</p>
           </>
         ) : <p className="calc-wait">Working out your dates…</p>}
       </div>

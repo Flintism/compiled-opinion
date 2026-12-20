@@ -56,3 +56,16 @@ test('worker: hostile u, bad product and bad placement land on the merchant home
 test('UdemyPick has nothing to render for an unlisted course', () => {
   assert.equal(listedCourse('nope'), undefined);
 });
+
+test('search: the page named for the query outranks a short page that mentions it', async () => {
+  const { rankHits } = await import('../lib/search-rank.ts');
+  const hit = (url: string, type: string, content: string, short = '') => ({ url, type, content, breadcrumbs: [short] });
+  const items = [
+    hit('/advertise/', 'page', 'Advertise on Compiled Opinion', 'Advertise'), hit('/advertise/', 'text', 'Free Python apps'),
+    hit('/best-free-python-apps/', 'page', 'The best app to learn Python free', 'Python apps'),
+    hit('/best-free-python-apps/#a', 'heading', 'A'), hit('/best-free-python-apps/#b', 'heading', 'B'), hit('/best-free-python-apps/#c', 'heading', 'C'),
+  ];
+  assert.deepEqual(rankHits(items, 'python apps').map((h) => h.url),
+    ['/best-free-python-apps/', '/best-free-python-apps/#a', '/best-free-python-apps/#b', '/advertise/']);
+  assert.equal(rankHits(items, 'Advertise')[0].url, '/advertise/');
+});

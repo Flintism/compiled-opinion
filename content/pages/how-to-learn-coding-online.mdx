@@ -8,6 +8,8 @@ datePublished: "2026-12-05"
 dateModified: "2026-12-20"
 changelog:
   - date: "2026-12-20"
+    text: "The guide list now follows the seven steps instead of coming first. The 17% AI figure now says it came from a maths trial. The free-plan FAQ answer names Coddy's daily energy limit. Removed a line that called freeCodeCamp \"just as good\", since we have not tested it."
+  - date: "2026-12-20"
     text: "Added the web development route: a spoke on learning web development free (with Scrimba's free HTML, JavaScript and React courses) and one on learning Python. Scrimba facts were read from its public pages on 20 Dec 2026."
   - date: "2026-12-20"
     text: "Now the Learn to code hub: every guide on learning to code is linked with a reason. Answer moved to the top, first person changed to we, certificate and price lines point to their guides, one Coddy button instead of two."
@@ -26,7 +28,7 @@ related:
 products: [coddy, scrimba]
 faq:
   - q: "Can I learn coding online for free?"
-    a: "Yes. freeCodeCamp is free with no paid tier, and Coddy's free plan opens every course and certificate with no card. Free resources cover the basics of a first language."
+    a: "Yes. freeCodeCamp is free with no paid tier, and Coddy's free plan opens every course and certificate with no card, with a daily energy limit. Free resources cover the basics of a first language."
   - q: "What is the best way to learn to code for beginners?"
     a: "Pick one language, use one free resource, practise a little every day, and build a small project as soon as you can. Switching tools is the usual way people stall."
   - q: "How much time a day do I need to learn coding?"
@@ -36,7 +38,7 @@ faq:
 ogKicker: "Learn to code, free first"
 ---
 
-<Answer>Learn to code online by picking one language, starting on a free resource and practising 45 to 60 minutes a day. Build a small project once the basics click. Pay for an app only when the free plan's limits slow you down, and treat a certificate as a bonus, not a qualification.</Answer>
+<Answer>Learn to code online by picking one language, starting on a free resource and practising 45 to 60 minutes a day. Build a small project once the basics click. Pay for an app only when the free plan's limits slow you down, and don't pay for a certificate on its own.</Answer>
 
 <KeyNums>
 <KeyNum value="$0">to cover the basics of a first language</KeyNum>
@@ -45,17 +47,6 @@ ogKicker: "Learn to code, free first"
 <KeyNum value="6">energy at a time on Coddy's free plan</KeyNum>
 <p className="kn-source">freeCodeCamp and Codecademy facts from their public pages, read 20 Dec 2026. Coddy's energy figure is from our free-account test on 19 Nov 2026 {/* TODO(owner): which author ran the 19 Nov 2026 test */}. We have not tested freeCodeCamp's curriculum.</p>
 </KeyNums>
-
-## Where do you go next? Guides by question
-
-This is the hub for learning to code. Each guide answers one question.
-
-- **[Learn Python online for free](/learn-python/)** Read this to pick a Python route: Coddy, a free Scrimba course or the official tutorial.
-- **[Learn web development free](/learn-web-development-free/)** Read this if you want websites: five milestones from HTML and CSS to a deployed portfolio, with free resources first.
-- **[How long does it take to learn Python?](/how-long-to-learn-python/)** Read this to pick a realistic goal: weeks for the basics, months for a project, about a year for a junior job.
-- **[The best free Python apps](/best-free-python-apps/)** Read this to choose where to practise without paying, with each app's limit.
-- **[Learning to code with AI](/learn-to-code-with-ai/)** Read this before you lean on ChatGPT or an AI tutor: what the research found and how Coddy's tutor behaved in our test.
-- **[Are coding certificates worth it?](/are-coding-certificates-worth-it/)** Read this before you pay for a certificate: what one proves and what it doesn't.
 
 ## How do you learn coding online?
 
@@ -66,6 +57,15 @@ This is the hub for learning to code. Each guide answers one question.
 5.  Build one small project as soon as the basics click.
 6.  Use AI for hints after you try, never instead of trying.
 7.  Pay for an app only when the free plan slows you down.
+
+## Which guide answers your next question?
+
+- **[Pick a free Python course](/learn-python/):** Coddy, Scrimba's free course or the official tutorial, and where each free part stops.
+- **[Learn web development free](/learn-web-development-free/):** five milestones from HTML and CSS to a deployed portfolio, free resources first.
+- **[How long Python takes, by goal](/how-long-to-learn-python/):** weeks for the basics, months for a project, about a year for a junior job.
+- **[Free Python apps and their limits](/best-free-python-apps/):** where to practise without paying, and where each free plan stops.
+- **[Using AI without skipping the practice](/learn-to-code-with-ai/):** what two studies found, and how Coddy's tutor behaved in our test.
+- **[Whether a certificate is worth it](/are-coding-certificates-worth-it/):** what one proves and what it doesn't, before you pay for one.
 
 ## Step 1: which language should you pick first?
 
@@ -100,7 +100,7 @@ You don't need to pay to learn the basics. Two free options to look at first:
 
 **Coddy** suits people who need a daily habit more than a long curriculum. Every course is open for free, and the catch is speed: see [what Coddy's free energy limit means](/is-coddy-free/) before you start.
 
-Codecademy has a free tier too, but [its own pricing page](https://www.codecademy.com/pricing) says courses are "Limited under Basic" (read 20 December 2026). For more options, see [Coddy vs Codecademy](/coddy-vs-codecademy/), [Coddy alternatives](/coddy-alternatives/) or [the best free Python apps](/best-free-python-apps/).
+Codecademy has a free tier too, but [its own pricing page](https://www.codecademy.com/pricing) says courses are "Limited under Basic" (read 20 December 2026). For more options, see [how Codecademy's free tier compares](/coddy-vs-codecademy/) or [other coding apps, compared](/coddy-alternatives/).
 
 <CtaCard product="coddy" placement="how-to-learn-coding-online-cta" href="/onboard" title="Start Coddy's free plan">
 Coddy's free plan opens every course and certificate. No card. Free has a daily energy limit.
@@ -134,15 +134,15 @@ The first project is where most self-taught learners stall, because no lesson ca
 
 Try first, then ask. Ask for a hint, not the code, then write the fix from memory.
 
-In [a trial with nearly a thousand students](https://doi.org/10.1073/pnas.2422633122), unrestricted GPT-4 during practice left them 17% worse on an exam without it. [Learning to code with AI](/learn-to-code-with-ai/) covers the studies and a workflow that keeps the learning.
+In [a maths trial with nearly a thousand high-school students](https://doi.org/10.1073/pnas.2422633122), unrestricted GPT-4 during practice left them 17% worse on an exam without it. [Learning to code with AI](/learn-to-code-with-ai/) covers the studies and a workflow that keeps the learning.
 
 ## When is paying for an app worth it?
 
-Most beginners don't need to pay. Wait until you've practised two weeks in a row and keep hitting the free limit. If you do pay, Coddy Plus costs <Price plan="plus" period="monthly" /> a month (US web price, checked 28 Nov 2026); [Plus vs Pro](/coddy-plus-vs-pro/) shows what each plan adds.
+Most beginners don't need to pay. Wait until you've practised two weeks in a row and keep hitting the free limit. If you do pay, Coddy Plus costs <Price plan="plus" period="monthly" /> a month (US web price, checked 28 Nov 2026); [what each paid plan adds](/coddy-plus-vs-pro/) has the full comparison.
 
 Don't pay for a certificate. Coddy says its certificates are free on every plan, and freeCodeCamp's are free too. [Are coding certificates worth it?](/are-coding-certificates-worth-it/) explains what they prove.
 
-If you're learning Python on Coddy and want to see whether it fits before you think about money, the free plan is the test. [Is Coddy good for Python?](/is-coddy-good-for-python/) covers the course. freeCodeCamp is just as good a free start if you prefer projects to short lessons.
+If you're learning Python on Coddy and want to see whether it fits before you think about money, the free plan is the test. [Our look at Coddy's Python course](/is-coddy-good-for-python/) covers what it teaches. If you prefer projects to short lessons, start on freeCodeCamp instead.
 
 ## FAQ
 

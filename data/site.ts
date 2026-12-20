@@ -15,12 +15,12 @@ export const site = {
   ],
   // Copy for the phone bar, per product (device-aware wording is phase 3).
   cta: {
-    coddy: { title: 'Coddy’s free plan', text: 'No card · every course open', label: 'Get Coddy’s free app', path: '/onboard' },
-    scrimba: { title: 'Scrimba’s free lessons', text: 'Try one in your browser', label: 'Try a lesson', path: '/' },
+    coddy: { title: 'Coddy', text: 'No card · daily energy limit', label: 'Start Coddy’s free plan', path: '/onboard' },
+    scrimba: { title: 'Scrimba', text: 'Free courses in your browser', label: 'Try a free Scrimba course', path: '/learn-html-and-css-c0p' },
     udemy: { title: 'Udemy', text: '', label: 'See the course', path: '/' },
   },
   organization: { name: 'Compiled Opinion', url: `${origin}/` },
-  // The about page does not exist yet (phase 2); the Person @ids point at it so they stay stable.
+  // The Person @ids point at /about/#<id>, where each author has a section.
   authors: {
     yassine: {
       id: 'yassine',

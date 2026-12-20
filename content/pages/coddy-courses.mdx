@@ -9,7 +9,7 @@ datePublished: "2026-11-19"
 dateModified: "2026-12-20"
 changelog:
   - date: "2026-12-20"
-    text: "Rebuilt the course list on one page: lesson count, finish-date link and Coddy link for each course. Now says plainly that 185 is our catalogue count and 141 is Coddy’s own (checked 20 Dec 2026)."
+    text: "Rebuilt the course list on one page: lesson count, finish-date link and Coddy link for each course. Now says plainly that 185 is our catalogue count and 141 is Coddy’s own (checked 20 Dec 2026). The free-plan day counts now say they assume one energy per lesson page, while Coddy spends energy on passed challenges and finished quizzes."
   - date: "2026-11-19"
     text: "Published"
 authors:
@@ -31,17 +31,15 @@ faq:
     a: "Coddy says 141 interactive courses across 21 programming languages (its courses page, checked 20 Dec 2026). We counted 185 course series and 10,818 lesson pages on 18 Nov 2026, because we count small challenge packs and guided projects as series. Other Coddy pages say \"200+\" (pricing, 19 Nov 2026) and \"300+\" (press page, 20 Dec 2026)."
   - q: "What is the biggest Coddy course?"
     a: "Geometry, with 417 lesson pages across 7 sections. The largest programming course is Lua at 319, then Go at 284 and JavaScript at 271."
-  - q: "How long does it take to finish a Coddy course?"
-    a: "Divide the lesson count by the lessons you finish a day. If you spend one energy per lesson page and do one six-energy sitting a day on the free plan, Python (219 lessons) takes about 37 days. Theory pages use no energy and quizzes can use one, so that is an estimate."
   - q: "Are these lesson counts official?"
-    a: "No. They are page counts from a crawl of the public catalogue on 18 Nov 2026. Coddy adds and restructures lessons, so re-count before quoting a figure elsewhere. For the 219-lesson Python course, see [Is Coddy good for Python?](/is-coddy-good-for-python/)."
+    a: "No. They are page counts from a crawl of the public catalogue on 18 Nov 2026. Coddy adds and restructures lessons, so re-count before quoting a figure elsewhere."
 ---
 
 <Answer>Coddy says it has 141 interactive courses across 21 programming languages (its courses page, checked 20 Dec 2026). Our own crawl on 18 Nov 2026 counted 185 course series and 10,818 lesson pages, because we count small challenge packs and projects as series. Find a course below and see its lesson count.</Answer>
 
 ## Find a Coddy course and its lesson count
 
-Lesson counts are from our 18 Nov 2026 crawl. Each row links to the [finish-date calculator](/coddy-finish-date-calculator/) for that course and to the course on Coddy. Courses are free to open; the free plan has a [daily energy limit](/is-coddy-free/).
+Lesson counts are from our 18 Nov 2026 crawl. Each row links to the [finish-date calculator](/coddy-finish-date-calculator/) for that course and to the course on Coddy. Courses are free to open; the free plan has a [daily energy limit](/is-coddy-free/). Our review covers [whether Coddy suits you at all](/coddy-review/).
 
 <CourseIndex />
 
@@ -57,7 +55,7 @@ That explains the "learn maths" courses that look like padding on the pricing pa
 
 ### Core languages are about half
 
-27 language and tool series come to 5,091 pages, roughly 47% of everything. Lua at 319 is the surprise at the top, then Go (284), JavaScript (271) and Dart (269). Rust (202) and Assembly (106) are far deeper than a beginner needs, which hints at who the catalogue is built for.
+27 language and tool series come to 5,091 pages, roughly 47% of everything. Lua at 319 is the surprise at the top, then Go (284), JavaScript (271) and Dart (269). Rust (202) and Assembly (106) go far deeper than a beginner needs.
 
 ### The long tail is challenge packs
 
@@ -65,7 +63,7 @@ That explains the "learn maths" courses that look like padding on the pricing pa
 
 ### How many days does a big course take on the free plan?
 
-These figures assume one six-lesson sitting a day on the free plan. [Is Coddy free?](/is-coddy-free/) explains the energy rules behind them.
+These figures assume one sitting a day of six lesson pages, the most energy our free account held on 19 Nov 2026, and count every lesson page as one energy. Coddy spends energy on passed challenges and finished quizzes, so reading pages cost none and a real course can go faster. [Is Coddy free?](/is-coddy-free/) explains the energy rules.
 
 <Table caption="Days on the free plan at one six-lesson sitting a day">
 <thead>
@@ -75,8 +73,8 @@ These figures assume one six-lesson sitting a day on the free plan. [Is Coddy fr
 <tr><td>Geometry</td><td>417</td><td>70</td></tr>
 <tr><td>Lua</td><td>319</td><td>54</td></tr>
 <tr><td>Python</td><td>219</td><td>37</td></tr>
-<tr><td>SQL</td><td>99</td><td>17</td></tr>
 <tr><td>Chess</td><td>134</td><td>23</td></tr>
+<tr><td>SQL</td><td>99</td><td>17</td></tr>
 </tbody>
 </Table>
 
@@ -84,11 +82,11 @@ These figures assume one six-lesson sitting a day on the free plan. [Is Coddy fr
 Every course above opens on the free plan. No card. Free has a daily energy limit.
 </CtaCard>
 
-<p className="handoff">**Prices:** Plus, $9.99 a month (US web price, checked 28 Nov 2026), removes the energy cap. [Full breakdown](/coddy-plus-vs-pro/)</p>
+<p className="handoff">**Prices:** Coddy Plus, <Price plan="plus" period="monthly" /> a month (US web price, checked 28 Nov 2026), removes the energy cap. [Plus and Pro compared](/coddy-plus-vs-pro/)</p>
 
 ## How did we count?
 
-We crawled Coddy's public catalogue on 18 November 2026: 13,450 pages. Every page under `/learn/<course>/<section>/<lesson>` counts as one lesson, whether reading, quiz or challenge, so a page is not a fixed number of minutes. The help centre, blog and the interview-question and problem banks (161 and 224 pages) are not counted. [The method](/about/#method).
+We crawled Coddy's public catalogue on 18 November 2026: 13,450 pages. Every page under `/learn/<course>/<section>/<lesson>` counts as one lesson, whether reading, quiz or challenge, so a page is not a fixed number of minutes. The help centre, blog and the interview-question and problem banks (161 and 224 pages) are not counted. [How we research](/about/#method). Coddy's own figures, each dated, are in [Coddy facts](/coddy-facts/).
 
 <p className="statline">**10,818 lesson pages, none marked as paid.** Crawl of 18 Nov 2026; we opened one Lua course on a free account. Coddy's own pages say 141, 200+ or 300+ courses.</p>
 
@@ -113,7 +111,7 @@ Group by group, the 185 series split like this:
 </tbody>
 </Table>
 
-Counts are pages, not hours, and the free-plan days assume you pass each challenge first time. Coddy changes the catalogue, so re-count before quoting it. Coddy's own catalogue page read "140 Free Interactive Courses" when we looked on 21 Nov 2026 and says 141 now.
+Counts are pages, not hours, and the free-plan days count one energy per lesson page. Coddy changes the catalogue, so re-count before quoting it. Coddy's own catalogue page read "140 Free Interactive Courses" when we looked on 21 Nov 2026 and says 141 now.
 
 ## FAQ
 
