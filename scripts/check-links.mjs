@@ -1,13 +1,9 @@
-// Internal links and fragments in out/. Targets that exist only as unported legacy pages are warnings until phase 2.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+// Internal links and fragments in out/; every page but home and legal ones needs 2+ contextual inbound links.
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { loadPages } from './content.mjs';
 
 const errors = [];
-const warnings = [];
-const legacy = new Set(readdirSync('content/original').filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)));
-// Legacy pages awaiting the phase 2 port, plus pages the plan renames or adds.
-const pending = new Set([...legacy, 'guides', 'coddy-finish-date-calculator', 'coddy-vs-scrimba', 'coddy-facts', 'learn-web-development-free']);
 const pages = loadPages();
 const htmlOf = (route) => readFileSync(path.join('out', route === '/' ? '' : route, 'index.html'), 'utf8');
 const ids = new Map(pages.map(({ route }) => [route, new Set([...htmlOf(route).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
@@ -22,13 +18,22 @@ for (const { route } of pages) {
     if (to !== route && inbound.has(to)) inbound.set(to, inbound.get(to) + 1);
     if (ids.has(to)) {
       if (hash && !ids.get(to).has(hash)) errors.push(`${route}: ${href} has no #${hash}`);
-    } else if (!existsSync(path.join('out', to)) ) {
-      const slug = to.replace(/^\/|\/$/g, '');
-      (pending.has(slug) ? warnings : errors).push(`${route}: ${href} points at a page that is not ported yet`);
-    }
+    } else if (!existsSync(path.join('out', to))) errors.push(`${route}: ${href} points at no page`);
   }
 }
-for (const [route, n] of inbound) if (route !== '/' && n < 2) warnings.push(`orphan warning: ${route} has ${n} contextual inbound link(s)`);
-const unique = [...new Set(warnings)];
-console.log(`${unique.length} warnings (not-yet-ported targets, orphans):\n${unique.join('\n')}`);
+// The same link text for the same page reads as boilerplate past three uses site-wide (breadcrumbs, cards and
+// "continue with" lists excepted; an aria-label counts as the text).
+const anchors = new Map();
+for (const { route } of pages) {
+  const article = htmlOf(route).match(/<article[\s\S]*<\/article>/)[0].replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, '').replace(/<(div|section|details) class="(related|tocbox|changelog)[\s\S]*?<\/\1>/g, '');
+  for (const [, attrs, href, text] of article.matchAll(/<a\b([^>]*?\shref="(\/(?!go\/)[^"#?]*)[^"]*"[^>]*)>([\s\S]*?)<\/a>/g)) {
+    if (/g-title/.test(text)) continue;
+    const name = (attrs.match(/aria-label="([^"]*)"/)?.[1] ?? text.replace(/<[^>]+>/g, '')).replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').trim().toLowerCase();
+    const key = `${href} "${name}"`;
+    anchors.set(key, (anchors.get(key) ?? 0) + 1);
+  }
+}
+for (const [key, n] of anchors) if (n > 3) errors.push(`link text ${key} is used ${n} times site-wide (max 3)`);
+const legal = new Set(pages.filter(({ fm }) => fm.type === 'legal').map(({ route }) => route));
+for (const [route, n] of inbound) if (route !== '/' && !legal.has(route) && n < 2) errors.push(`${route} has ${n} contextual inbound link(s); needs 2`);
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; } else console.log('link checks passed');

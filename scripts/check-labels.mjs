@@ -48,6 +48,7 @@ for (const { fm, slug, file, body } of pages) {
 
   const html = readFileSync(path.join('out', slug, 'index.html'), 'utf8');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  for (const [, id] of main.matchAll(/\sid="([^"]*-(?:39|x27|amp)-[^"]*)"/g)) fail(`heading id "${id}" carries an escaped character; give it a clean [#id]`);
   for (const [, text] of main.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) if (BANNED_LINK.test(decode(text))) fail(`link text "${decode(text)}" says nothing about its target`);
 
   // Breadcrumb: visible trail = BreadcrumbList names = Home / hub short / page short.
@@ -65,7 +66,7 @@ for (const { fm, slug, file, body } of pages) {
     const want = href === slug ? 'page' : href === (fm.hub ?? slug) ? 'true' : undefined;
     if (current !== want) fail(`header link /${href}/ has aria-current=${current ?? 'none'}, expected ${want ?? 'none'}`);
   }
-  if (/\b(I|I'm|I've|my)\b/.test(body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^---[\s\S]*?---/, ''))) warnings.push(`${file}: first-person singular left (we are two co-authors)`);
+  if (/\b(I|I'm|I've|my)\b/.test(body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^---[\s\S]*?---/, '').replace(/"[^"\n]*"/g, '').replace(/[^.!?>\n]*\?/g, ''))) warnings.push(`${file}: first-person singular left (we are two co-authors)`);
 }
 
 for (const w of warnings) console.warn(`warning: ${w}`);

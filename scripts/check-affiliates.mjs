@@ -2,6 +2,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { MERCHANT_HOSTS, SPONSORED_REL, buildAffiliateUrl, isPlacement, isProduct } from '../lib/affiliates.ts';
 import { loadPages } from './content.mjs';
+import catalogue from '../data/coddy-courses.json' with { type: 'json' };
+
+// Coddy answers 200 for any /landing/ slug, so a typo would never show as broken: only crawled course pages are allowed.
+const crawled = new Set(catalogue.courses.map((c) => new URL(c[4]).pathname));
 
 const errors = [];
 const legal = ['about', 'disclosure', 'privacy', 'terms'];
@@ -22,6 +26,7 @@ for (const { file, raw, fm, slug } of loadPages()) {
     used.add(product);
     if (!isPlacement(placement)) fail(`<${tag}> bad placement "${placement}"`);
     try { buildAffiliateUrl(product, href); } catch (e) { fail(`<${tag}> ${e.message}`); }
+    if (product === 'coddy' && href?.startsWith('/landing/') && !crawled.has(href.replace(/\/$/, ''))) fail(`<${tag}> ${href} is not a course in our Coddy crawl`);
   }
   if (fm.primaryProduct) used.add(fm.primaryProduct);
   for (const p of used) if (!fm.products?.includes(p)) fail(`links to ${p} but products[] does not list it`);

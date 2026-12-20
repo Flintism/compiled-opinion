@@ -76,6 +76,22 @@ try {
         assert.equal(await a.getAttribute('rel'), 'sponsored nofollow noopener');
       }
     });
+    if (width === 1440 && theme === 'light') await check('Search: the main query of each page puts that page first', async () => {
+      const cases = { 'is coddy free': '/is-coddy-free/', 'coddy plus vs pro': '/coddy-plus-vs-pro/', 'coddy price history': '/coddy-price-history/', 'coddy alternatives': '/coddy-alternatives/', 'coddy vs mimo': '/coddy-vs-mimo/', 'coddy vs scrimba': '/coddy-vs-scrimba/', 'coddy courses': '/coddy-courses/', 'python apps': '/best-free-python-apps/', 'learn python': '/learn-python/', 'learn web development': '/learn-web-development-free/', 'coding certificates': '/are-coding-certificates-worth-it/', 'finish date calculator': '/coddy-finish-date-calculator/', 'coddy facts': '/coddy-facts/', 'learn to code': '/how-to-learn-coding-online/' };
+      await visit('/');
+      await page.locator('.searchbtn').click();
+      const query = page.getByRole('combobox');
+      const wrong = [];
+      for (const [q, want] of Object.entries(cases)) {
+        await query.fill(q);
+        await page.waitForFunction((q) => document.querySelector('#sd-o0') && document.querySelector('.sd-status')?.textContent && document.querySelector('#sd-q').value === q, q);
+        await page.waitForTimeout(150);
+        const got = new URL(await page.locator('#sd-o0').getAttribute('href'), origin).pathname;
+        if (got !== want) wrong.push(`"${q}" -> ${got}, want ${want}`);
+      }
+      assert.deepEqual(wrong, []);
+      await query.press('Escape'); await query.press('Escape');
+    });
     await check('Search: opens from button and Ctrl+K, finds a page, closes with focus return', async () => {
       const loaded = [];
       page.on('request', (r) => { if (r.url().endsWith('/search.json')) loaded.push(r.url()); });

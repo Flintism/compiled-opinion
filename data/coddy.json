@@ -73,7 +73,7 @@
     },
     {
       "label": "Energy rule",
-      "value": "Each passed challenge or finished quiz uses 1 energy; 1 comes back every 4 hours; Coddy does not publish a maximum",
+      "value": "Each passed challenge or finished quiz uses 1 energy; failed runs, reading and practice are free; 1 comes back every 4 hours; Coddy does not publish a maximum",
       "source": "https://coddy.tech/help/energy",
       "checkedAt": "2026-12-20"
     },
@@ -111,6 +111,12 @@
       "label": "Refund rule",
       "value": "Monthly and yearly subscriptions refundable within 14 days if unused; Lifetime and other one-time payments are not refunded; in-app purchases are refunded by Apple or Google",
       "source": "https://coddy.tech/help",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Learners (Coddy's figure)",
+      "value": "\"6,515,002 learners in 203 countries\" (live counter on Coddy's homepage; not audited)",
+      "source": "https://coddy.tech/",
       "checkedAt": "2026-12-20"
     },
     {
