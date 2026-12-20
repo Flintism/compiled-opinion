@@ -1,0 +1,163 @@
+---
+type: "guide"
+title: "Learn to code with AI without skipping the learning"
+seoTitle: "Learn to code with AI: what actually works"
+description: "AI can explain code or write it for you. What the research says about that difference, and how Coddy's AI tutor behaved when I tested it."
+datePublished: "2026-11-24"
+dateModified: "2026-12-20"
+changelog:
+  - date: "2026-12-20"
+    text: "Checked every study figure against the Maryland paper and the Stack Overflow page. Replaced \"around four points\" with the paper's 4.12 points (0.37 standard deviations), \"nearly 74%\" and \"under 1%\" with 73.8% and 0.7%, and the quote from the lead author with the paper's own wording. Dropped the \"7%\" Stack Overflow figure, which is not on its page. Pro's Bugsy limit is now quoted from the help centre. Removed the \"nine graded challenges\" test figure, which the energy cap does not explain. Linked the sources."
+  - date: "2026-11-28"
+    text: "Added key numbers and an excerpt of Coddy's Bugsy help page. Corrected: Coddy says new accounts get 20 tutor questions on day one, but my new account was blocked after 3. Corrected the study details after re-reading the sources: the Maryland trial is an unreviewed working paper from fall 2025 with about 15% usage and no effect across all students. Coddy's prices re-checked: unchanged."
+  - date: "2026-11-24"
+    text: "Published"
+authors:
+  - "yassine"
+  - "saad"
+hub: "how-to-learn-coding-online"
+related:
+  - slug: "how-to-learn-coding-online"
+    why: "TODO(step1): short reason"
+  - slug: "coddy-plus-vs-pro"
+    why: "TODO(step1): short reason"
+  - slug: "coddy-claims"
+    why: "TODO(step1): short reason"
+products:
+  - "coddy"
+primaryProduct: "coddy"
+faq:
+  - q: "Can you learn to code with AI?"
+    a: "Yes, if the AI withholds the answer until you have attempted the problem. In one randomised trial, students with an unrestricted assistant did 17% worse on an unaided exam."
+  - q: "Is ChatGPT good for learning to code?"
+    a: "Good for explanations and debugging, poor as a first teacher. It writes the solution if you ask, so use it after an attempt."
+  - q: "Does Coddy have an AI tutor?"
+    a: "Yes. Bugsy reads the lesson, your code and your last error. Free and Plus get 3 questions a day. Coddy's help centre words Pro as \"Unlimited, up to 200 a day\", and the best model is Pro only."
+  - q: "What is the best way to use AI when learning to code?"
+    a: "Attempt first, ask for a hint rather than code, ask why your error happened, then close the tab and rewrite the fix from memory."
+---
+
+<Answer>Coddy says its AI tutor won't solve a challenge for you. On 19 November 2026 it did, twice.</Answer>
+
+<Verdict>
+
+**AI helps most after you have tried, and hurts when it replaces trying.** After an attempt, it explains errors and quizzes you. Instead of an attempt, it removes the practice that makes the skill stick.
+
+Coddy's AI tutor, Bugsy, is built to hint rather than solve. In my test it broke that rule twice.
+
+<AffiliateLink className="cta" product="coddy" placement="learn-to-code-with-ai-cta2" href="/onboard">Start free, no card</AffiliateLink>
+
+</Verdict>
+
+<KeyNums>
+<KeyNum value="3 a day">Bugsy questions on Free and Plus</KeyNum>
+<KeyNum value="Up to 200 a day">Bugsy on Pro, as Coddy's help centre words it ("Unlimited, up to 200 a day")</KeyNum>
+<KeyNum value="3, not 20">Bugsy answers in my first session; Coddy says 20</KeyNum>
+<KeyNum value="Twice">Bugsy handed me full working code</KeyNum>
+<p className="kn-source">Plus and Pro limits per Coddy's help centre; the Free cap and Bugsy's answers from my 19 Nov 2026 free-account test.</p>
+</KeyNums>
+
+<p className="datastamp">**Why trust this page.** Coddy's limits come from my free-account test on 19 November 2026 and its <Source href="https://coddy.tech/help/bugsy-ai-tutor">Bugsy help page</Source>, updated 17 October 2026. I read the two studies and the survey myself (links below), and tested nothing else.<br /> [The method](/about/#method).</p>
+
+## The two kinds of AI help
+
+In a [randomised trial with nearly a thousand high-school students](https://doi.org/10.1073/pnas.2422633122) (Bastani et al., PNAS 2025), some classes got unrestricted GPT-4 during maths practice. Practice scores went up. Then the exam was taken without it.
+
+<div className="surprise" role="note">
+
+**Surprise:** the students who had unrestricted GPT-4 did **17% worse** on the unaided exam than peers who never had it.
+
+</div>
+
+A guarded version that only nudged students toward the next step caused no such harm. The guardrail mattered more than the model.
+
+A larger [University of Maryland trial](https://edworkingpapers.com/ai26-1598) (a working paper, October 2026, not peer reviewed) gave 2,379 undergraduates a GPT-4o study assistant in fall 2025. In the full sample it found no significant effect on grades.
+
+In sections of the same course that were matched, final grades were **4.12 points lower**, which the paper puts at **0.37 standard deviations**. Only about 15% of students offered the tutor used it. Of 3,460 requests, **73.8%** sought information, explanations or solutions, and **0.7%** asked for feedback on the student's own attempt.
+
+The authors are careful: their findings "concern the VSA as configured and introduced in this study, rather than establishing the effects of more scaffolded AI tutoring". My reading is narrower: an assistant that hands out answers on request doesn't teach anyone to think.
+
+Code that runs feels correct, and a beginner can't tell a good solution from a plausible one.
+
+In [Stack Overflow's 2026 developer survey](https://survey.stackoverflow.co/2026/ai), **48%** of developers said they trust AI when they can easily validate the answers.
+
+You can't check code you can't read yet. So the question for Coddy's tutor is whether it holds back. (The whole route from zero: [how to learn coding online](/how-to-learn-coding-online/).)
+
+## How Coddy's AI tutor is built [#how-coddy-39-s-ai-tutor-is-built]
+
+Bugsy sits inside the lesson editor and sees the lesson, your code and your last error. It can explain why a test failed or hint at the next step.
+
+The solution sits behind a SOLUTION tab, and opening it before you pass costs that challenge's tokens and some XP. A hint is easy to reach; the answer takes effort.
+
+{/* TODO(step1): screenshot not ported. Coddy help centre page on Bugsy: ‘While a challenge is still unsolved, Bugsy won’t write the solution for you’, above a daily limits table Caption: Captured 21 Nov 2026 Coddy's help centre on Bugsy. */}
+
+The daily limits are low.
+
+<Table caption="Bugsy limits from Coddy's help centre (Free cap confirmed in my test).">
+<thead>
+<tr><th>Feature</th><th>Free</th><th>Plus</th><th>Pro</th></tr>
+</thead>
+<tbody>
+<tr><td>Bugsy questions</td><td>3 a day</td><td>3 a day</td><td>Unlimited, up to 200 a day</td></tr>
+<tr><td>Debug</td><td>3 a day</td><td>3 a day</td><td>Unlimited</td></tr>
+<tr><td>Best AI model</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Solution analysis</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody>
+</Table>
+
+Coddy's help centre says new accounts get 20 questions on day one (captured 21 Nov 2026); my fresh free account was blocked after three on 19 November 2026 ([that claim, checked](/coddy-claims/)).
+
+After that, Free and Plus share three a day. That's enough to get unstuck a couple of times, and the hint-only rule should stop you handing it the lesson. It didn't.
+
+## Where it breaks its own rule
+
+On 19 November 2026 I asked Bugsy about an unsolved Lua challenge.
+
+<Claim says={"\"While a challenge is still unsolved, Bugsy won't write the solution for you.\""} where="Help centre, Bugsy page, captured 21 Nov 2026" saw="Complete working code, twice: an iterative and a recursive version of the same function." tone="neutral" label="TODO(step1): verdict label">
+</Claim>
+
+AI behaviour varies by prompt, model and day, so I don't think Coddy is lying. I just wouldn't rely on the guardrail. Here are my own rules.
+
+## A workflow that keeps the learning
+
+1.  **Attempt for ten minutes before asking anything.** Read the error, add a print statement, run it again.
+2.  **Ask for a hint, not code.** If it writes code anyway, don't read it.
+3.  **Paste the exact error.** "Why did this fail?" gets an explanation. "Fix my code" gets a replacement.
+4.  **Ask it to quiz you.** After a lesson, ask for three questions on the concept with no answers shown. That's retrieval practice.
+5.  **Close the tab and rewrite the fix from memory.** If you cannot, you have not learned it yet.
+
+## When AI is the wrong teacher
+
+<Table caption="Table">
+<thead>
+<tr><th>Your situation</th><th>Use AI?</th></tr>
+</thead>
+<tbody>
+<tr><td>Never coded, no structure</td><td>**No.** Start with a course and a fixed sequence</td></tr>
+<tr><td>Stuck on syntax or an error message</td><td>**Yes.** This is its best use</td></tr>
+<tr><td>Debugging your own attempt</td><td>**Yes.** It reads the traceback faster than you can</td></tr>
+<tr><td>Learning a new concept from zero</td><td>**No.** Course first, AI for questions after</td></tr>
+<tr><td>Building a portfolio project</td><td>**Partly.** Let it review, not author</td></tr>
+<tr><td>Interview or exam practice</td><td>**No.** The test is unaided by definition</td></tr>
+</tbody>
+</Table>
+
+<p className="handoff">**Prices:** Pro, the only plan that raises the Bugsy cap, was $14.99 a month on 28 Nov 2026. [Full breakdown](/coddy-plus-vs-pro/)</p>
+
+<p className="handoff">**Free plan:** every course and the certificate, with 6 energy at a time and 3 tutor messages a day; energy runs out before the hints do. [How the free plan works](/is-coddy-free/)</p>
+
+Stay on the free plan until its limits block you. Three tutor messages a day are enough to test the workflow above.
+
+<AffiliateLink className="cta" product="coddy" placement="learn-to-code-with-ai-cta3" href="/onboard">Start free, no card</AffiliateLink>
+
+## FAQ
+
+<Faq />
+
+<Receipt rows={[
+  ["Tested", "Free Coddy account, 19 Nov 2026"],
+  ["Paid", "$0"],
+  ["Saw", "Bugsy blocked after 3 messages; complete working code for an unsolved challenge, twice"],
+  ["Read only", "Plus and Pro limits from Coddy's help centre; the studies cited"],
+  ["Not tested", "Pro and its best AI model"],
+]} />

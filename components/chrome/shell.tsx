@@ -1,19 +1,16 @@
 import type { ReactNode } from 'react';
 import { site } from '../../data/site';
+import { labelOf } from '../../lib/pages';
 import { Progress } from './progress';
 import { SearchButton } from './search';
 import { ThemeToggle } from './theme-toggle';
 
-const nav = [...Object.entries(site.hubs).map(([slug, label]) => [`/${slug}/`, label]), ['/coddy-finish-date-calculator/', 'Calculator']];
-const footer = {
-  'Guides': [['/guides/', 'Guides']],
-  'About this site': [['/about/', 'About'], ['/contact/', 'Contact'], ['/advertise/', 'Advertise']],
-  'Legal': [['/disclosure/', 'Disclosure'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms']],
-};
 
 const Brand = () => <><span className="brand-mark" aria-hidden="true">{'{ }'}</span>Compiled <b>Opinion</b></>;
 
-export function Shell({ path, children }: { path: string; children: ReactNode }) {
+/** `section` is the hub slug of the current page (or its own slug for a hub): its nav item is marked as the current section. */
+export function Shell({ path, section, children }: { path: string; section?: string; children: ReactNode }) {
+  const current = (slug: string) => (`/${slug}/` === path ? 'page' : slug === section ? 'true' : undefined);
   return (
     <>
       <Progress />
@@ -21,7 +18,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
       <header className="site">
         <a className="brand" href="/"><Brand /></a>
         <nav aria-label="Sections">
-          {nav.map(([href, label]) => <a key={href} href={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
+          {site.nav.map((slug) => <a key={slug} href={`/${slug}/`} aria-current={current(slug)}>{labelOf(slug)}</a>)}
         </nav>
         <SearchButton />
         <ThemeToggle />
@@ -31,9 +28,9 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
         <p className="foot-brand"><Brand /><span className="tagline">{site.tagline}</span></p>
         <p className="foot-indep">Independent. Not affiliated with, endorsed by, or operated by Coddy.</p>
         <div className="foot-cols">
-          {Object.entries(footer).map(([label, links]) => (
+          {site.footer.map(({ label, slugs }) => (
             <nav className="foot-col" aria-label={label} key={label}>
-              <ul>{links.map(([href, text]) => <li key={href}><a href={href} aria-current={href === path ? 'page' : undefined}>{text}</a></li>)}</ul>
+              <ul>{slugs.map((slug) => <li key={slug}><a href={`/${slug}/`} aria-current={`/${slug}/` === path ? 'page' : undefined}>{labelOf(slug)}</a></li>)}</ul>
             </nav>
           ))}
         </div>

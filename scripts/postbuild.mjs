@@ -26,8 +26,9 @@ for (const { route } of noindex) headers.push(route, '  X-Robots-Tag: noindex');
 writeFileSync('out/_headers', `${headers.join('\n')}\n`);
 
 // llms.txt: grouped by hub; the home page leads, then each hub's family, then the rest of the site.
-const group = ({ slug, fm }) => (slug === '' ? '' : fm.hub ?? (site.hubs[slug] ? slug : 'about'));
-const sections = [['', 'Start here'], ...Object.entries(site.hubs), ['about', 'About this site']];
+const group = ({ slug, fm }) => (slug === '' ? '' : fm.hub ?? (site.hubs.includes(slug) ? slug : 'about'));
+const label = (slug) => { const fm = pages.find((p) => p.slug === slug)?.fm; return fm?.short ?? fm?.title ?? slug; };
+const sections = [['', 'Start here'], ...site.hubs.map((slug) => [slug, label(slug)]), ['about', 'About this site']];
 const lists = sections.map(([key, name]) => {
   const members = indexable.filter((page) => group(page) === key);
   members.sort((a, b) => (a.slug === key ? -1 : b.slug === key ? 1 : 0));

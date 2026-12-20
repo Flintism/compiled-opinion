@@ -83,6 +83,7 @@ nav{display:flex; gap:22px; flex-wrap:wrap; font-family:var(--sans); font-size:.
 nav a{color:var(--muted); text-decoration:none; padding-bottom:3px; border-bottom:2px solid transparent; transition:color .15s, border-color .15s}
 nav a:hover{color:var(--ink); border-bottom-color:var(--rule)}
 nav a[aria-current="page"]{color:var(--ink); font-weight:600; border-bottom-color:var(--accent-bright)}
+nav a[aria-current="true"]{color:var(--ink); border-bottom-color:var(--accent-bright)}
 .pagehead{
   margin:6px -24px 22px; padding:24px 24px 22px;
   background:

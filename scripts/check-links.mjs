@@ -17,11 +17,12 @@ for (const { route } of pages) {
   const body = htmlOf(route).match(/<main[\s\S]*<\/main>/)[0];
   for (const [, href] of body.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
     if (!href.startsWith('/') || href.startsWith('/go/')) continue;
-    const [target, hash] = href.split('#');
+    const [target, hash] = href.split('#').map((part, i) => (i ? part : part.split('?')[0]));
     const to = target || route;
     if (to !== route && inbound.has(to)) inbound.set(to, inbound.get(to) + 1);
     if (ids.has(to)) {
-      if (hash && !ids.get(to).has(hash)) errors.push(`${route}: ${href} has no #${hash}`);
+      // phase 3 adds a #<course> anchor per course to /coddy-courses/; until then those links only warn
+      if (hash && !ids.get(to).has(hash)) (to === '/coddy-courses/' ? warnings : errors).push(`${route}: ${href} has no #${hash}`);
     } else if (!existsSync(path.join('out', to)) ) {
       const slug = to.replace(/^\/|\/$/g, '');
       (pending.has(slug) ? warnings : errors).push(`${route}: ${href} points at a page that is not ported yet`);

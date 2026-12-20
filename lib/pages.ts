@@ -8,6 +8,14 @@ export type Page = ReturnType<typeof source.getPages>[number];
 export const slugOf = (page: Page) => page.slugs.join('/');
 export const urlOf = (slug: string) => `${origin}/${slug ? `${slug}/` : ''}`;
 export const allPages = () => source.getPages();
+
+/** The one visible label of a page (nav, footer, breadcrumbs, cards). Unported slugs fall back to a readable slug; check-links flags them. */
+export function labelOf(slug: string) {
+  const page = source.getPage(slug ? [slug] : []);
+  if (!page) return slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  const fm = page.data as unknown as PageFrontmatter;
+  return fm.short ?? fm.title;
+}
 export const frontmatter = (page: Page) => page.data as unknown as PageFrontmatter;
 
 /** Reading time from the MDX source, at 200 words a minute. */

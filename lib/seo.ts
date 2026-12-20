@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { site } from '../data/site.ts';
 import { isoTimestamp } from './format.ts';
 import { origin } from './origin.mjs';
-import { frontmatter, slugOf, urlOf, type Page } from './pages.ts';
+import { frontmatter, slugOf, urlOf, type Page, labelOf } from './pages.ts';
 
 const ARTICLE_TYPES = ['guide', 'review', 'comparison', 'alternatives'];
 export const ogImageUrl = (slug: string) => `${origin}/og/${slug || 'index'}.png`;
@@ -44,8 +44,8 @@ export function jsonLd(page: Page, hubPages: Page[]) {
   const id = (suffix: string) => ({ '@id': `${url}${suffix}` });
   const orgId = { '@id': `${origin}/#organization` };
   const authors = fm.authors.map((a) => ({ '@id': `${origin}/about/#${a}` }));
-  const hub = fm.hub && site.hubs[fm.hub] ? { name: site.hubs[fm.hub], url: urlOf(fm.hub) } : undefined;
-  const crumbs = [{ name: 'Home', url: urlOf('') }, ...(hub ? [hub] : []), ...(slug ? [{ name: fm.title, url }] : [])];
+  const hub = fm.hub ? { name: labelOf(fm.hub), url: urlOf(fm.hub) } : undefined;
+  const crumbs = [{ name: 'Home', url: urlOf('') }, ...(hub ? [hub] : []), ...(slug ? [{ name: fm.short ?? fm.title, url }] : [])];
   const list = (items: { name: string; url: string }[]) => ({
     '@type': 'ItemList',
     itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, url: item.url })),

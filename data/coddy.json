@@ -1,10 +1,37 @@
 {
   "checkedAt": "2026-11-28",
   "source": "https://coddy.tech/pricing",
-  "note": "US web prices, USD, seen logged in on Coddy's price list. The facts agent refreshes this file.",
+  "note": "US web prices, USD, from Coddy's price list while logged in (the page needs a login). App Store prices are listed separately because they differ.",
   "plans": {
-    "free": { "name": "Free", "monthly": 0, "yearly": 0 },
-    "plus": { "name": "Plus", "monthly": 9.99, "yearly": 79.88 },
-    "pro": { "name": "Pro", "monthly": 14.99, "yearly": 119.88 }
+    "free": {
+      "name": "Free",
+      "monthly": 0,
+      "yearly": 0
+    },
+    "plus": {
+      "name": "Plus",
+      "monthly": 9.99,
+      "yearly": 79.88
+    },
+    "pro": {
+      "name": "Pro",
+      "monthly": 14.99,
+      "yearly": 119.88
+    }
+  },
+  "appStore": {
+    "checkedAt": "2026-12-20",
+    "source": "https://apps.apple.com/us/app/coddy-learn-coding-python/id6755648162",
+    "note": "US App Store in-app purchase list; it also shows discounted yearly offers (Plus $47.99 and $39.99, Pro $71.99).",
+    "plans": {
+      "plus": {
+        "monthly": 9.99,
+        "yearly": 79.99
+      },
+      "pro": {
+        "monthly": 14.99,
+        "yearly": 119.99
+      }
+    }
   }
 }

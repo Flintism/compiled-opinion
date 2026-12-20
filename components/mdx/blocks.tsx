@@ -17,10 +17,11 @@ export const KeyNum = ({ value, children }: { value: ReactNode; children: ReactN
 
 type Tone = 'good' | 'warn' | 'bad' | 'neutral';
 /** A claim from the product, what was seen, and whether it held up. `children` is the footer line. */
-export function Claim({ says, where, saw, tone = 'neutral', label, children }: { says: ReactNode; where: ReactNode; saw: ReactNode; tone?: Tone; label: string; children?: ReactNode }) {
+/** `who` names the source of the claim when it isn't Coddy ("Mimo says", "The common advice"). */
+export function Claim({ says, where, saw, tone = 'neutral', label, who = 'Coddy says', children }: { says: ReactNode; where: ReactNode; saw: ReactNode; tone?: Tone; label: string; who?: string; children?: ReactNode }) {
   return (
     <article className="claim">
-      <p className="claim-says"><span className="claim-who">Coddy says</span> {says}</p>
+      <p className="claim-says"><span className="claim-who">{who}</span> {says}</p>
       <p className="claim-where">{where}</p>
       <p className="claim-saw"><span className="claim-who">We saw</span> {saw}</p>
       <p className="claim-foot"><span className={`vchip vchip-${tone}`}>{label}</span> {children}</p>

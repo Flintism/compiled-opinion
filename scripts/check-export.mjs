@@ -87,7 +87,7 @@ for (const { fm, route, slug, file } of pages) {
     const copy = read(md.slice(1));
     if (!copy.startsWith(`# ${fm.title}\n`)) fail('.md copy should start with the title');
     if (!llms.includes(`${origin}${md}`)) fail('missing from llms.txt');
-    if (/commission|affiliate link/i.test(copy.replace(/^Source:.*$/m, '')) && !/disclosure/.test(slug)) fail('.md copy carries disclosure text');
+    if (/commission|affiliate link/i.test(copy.replace(/^Source:.*$/m, '')) && fm.type !== 'legal') fail('.md copy carries disclosure text');
     if (copy.includes('/go/')) fail('.md copy still has /go/ links');
   }
 }

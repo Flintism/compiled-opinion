@@ -9,6 +9,8 @@ export const pageSchema = z.strictObject({
   type: z.enum(['home', 'guide', 'review', 'comparison', 'alternatives', 'tool', 'hub', 'legal']),
   title: z.string().min(1),
   seoTitle: z.string().max(60),
+  /** Breadcrumb and card label; falls back to title. */
+  short: z.string().max(32).optional(),
   description: z.string().min(120).max(160),
   datePublished: date,
   dateModified: date,

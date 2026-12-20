@@ -10,7 +10,7 @@ import { AffiliateLink, CtaCard, Source } from '@/components/mdx/affiliate-link'
 import { Answer, Claim, Faq, KeyNum, KeyNums, PickIf, Price, ProsCons, Receipt, Table, Verdict } from '@/components/mdx/blocks';
 import { MERCHANT_HOSTS, goHref } from '@/lib/affiliates';
 import { formatDate, joinNames } from '@/lib/format';
-import { allPages, frontmatter, readMinutes, slugOf, urlOf, type Page } from '@/lib/pages';
+import { allPages, frontmatter, labelOf, readMinutes, slugOf, urlOf, type Page } from '@/lib/pages';
 import { jsonLd, pageMetadata, productName } from '@/lib/seo';
 import { source } from '@/lib/source';
 
@@ -40,7 +40,7 @@ function Breadcrumbs({ hub, title }: { hub?: string; title: string }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>{sep}
-      {hub && site.hubs[hub] && <><a href={`/${hub}/`}>{site.hubs[hub]}</a>{sep}</>}
+      {hub && <><a href={`/${hub}/`}>{labelOf(hub)}</a>{sep}</>}
       <span aria-current="page">{title}</span>
     </nav>
   );
@@ -51,9 +51,7 @@ function RelatedGuides({ items }: { items: { slug: string; why: string }[] }) {
     <div className="related"><h2 id="continue-with">Continue with</h2>
       <div className="relatedlinks">
         {items.map(({ slug, why }) => {
-          const target = source.getPage([slug]);
-          const title = target ? frontmatter(target).title : slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
-          return <a key={slug} href={`/${slug}/`}><span className="g-title">{title}</span><span className="g-meta">{why}</span></a>;
+          return <a key={slug} href={`/${slug}/`}><span className="g-title">{labelOf(slug)}</span><span className="g-meta">{why}</span></a>;
         })}
       </div>
     </div>
@@ -98,10 +96,10 @@ export default async function Page({ params }: Props) {
   const hubPages = fm.type === 'hub' ? allPages().filter((p) => frontmatter(p).hub === slug) : [];
 
   return (
-    <Shell path={`/${slug ? `${slug}/` : ''}`}>
+    <Shell path={`/${slug ? `${slug}/` : ''}`} section={fm.hub ?? slug}>
       <article>
         <header className={`pagehead${home ? ' pagehead--hero' : ''}`}>
-          {!home && <Breadcrumbs hub={fm.hub} title={fm.title} />}
+          {!home && <Breadcrumbs hub={fm.hub} title={fm.short ?? fm.title} />}
           {names && <aside className="disclosure" data-nosnippet aria-label="Affiliate disclosure"><DisclosureText names={joinNames(names)} /></aside>}
           <div className="chips">
             <span className="chip chip-neutral">Updated <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span>

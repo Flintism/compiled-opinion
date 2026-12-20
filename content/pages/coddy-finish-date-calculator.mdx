@@ -1,0 +1,82 @@
+---
+type: "tool"
+title: "When will I finish my Coddy course?"
+seoTitle: "When will I finish? Coddy course finish-date calculator"
+description: "Pick any of Coddy's 185 courses and how often you study. See your finish date on the free plan and on Plus, and whether paying would actually save you time."
+datePublished: "2026-11-28"
+dateModified: "2026-12-20"
+changelog:
+  - date: "2026-12-20"
+    text: "Stated the one-energy-per-lesson-page assumption as an upper bound, removed a repeated refill note, and fixed the energy wording."
+  - date: "2026-11-29"
+    text: "Energy described precisely: six at a time, one back every four hours; finish dates assume one six-lesson sitting a day."
+  - date: "2026-11-28"
+    text: "Published"
+authors:
+  - "yassine"
+  - "saad"
+hub: "coddy-review"
+related:
+  - slug: "coddy-plus-vs-pro"
+    why: "Which paid plan to pick, if any"
+  - slug: "is-coddy-free"
+    why: "What the free plan covers, and the energy cap"
+  - slug: "coddy-courses"
+    why: "TODO(step1): short reason"
+products:
+  - "coddy"
+primaryProduct: "coddy"
+---
+
+{/* TODO(step1): proof line dropped from the old page head (move its facts into the body or changelog): Built on 185 Coddy courses counted, 11 of its claims checked, and prices re-checked 28 Nov 2026. How I test */}
+
+<Answer>Estimate when you’ll finish a Coddy course on Free or Plus. The calculator assumes one study session a day and six energy at the start of each Free session.</Answer>
+
+<Verdict>
+
+**At six lesson pages or fewer per session, this model shows the same date on Free and Plus.** Your result depends on your pace and how often you study.
+
+</Verdict>
+
+{/* TODO(phase 3): calculator */}
+
+<p className="datastamp">The calculator needs JavaScript. For a rough Free estimate, divide the course’s lesson count by the number of lessons you finish in one sitting (up to six in this estimate), then round up to get study days.</p>
+
+## How the dates are worked out
+
+The calculator counts forward from today using a fixed pattern of study days. It counts catalogue lesson pages, not the number of activities that use energy.
+
+-   **Free:** the estimate uses six energy per sitting or your study pace, whichever is lower. A Free account had a maximum of six in the 19 November 2026 test. <Source href="https://coddy.tech/help/energy">Coddy says</Source> one energy refills every four hours, up to your account’s maximum. The calculator does not count refills inside a sitting, and sessions split across a day can give a different result.
+-   **Plus:** Coddy says Plus has no energy limit. The estimate uses your selected pace.
+-   **Cost of Plus:** the number of months until the Plus finish date, at $9.99 a month. That is [Coddy's USD web price](/coddy-price-history/), checked on 28 November 2026; prices differ by country and in the apps.
+
+{/* TODO(step1): diagram not ported. Example: you start with 6 energy, six passed lessons take it to 0, then one comes back every four hours, so it is full again 24 hours later. Failed runs cost nothing. */}
+
+## Why the answer is often "don't pay"
+
+If you regularly finish a session without running out of energy, paying to remove the cap may not save you time. Try Free first and see what stops you.
+
+[Plus also removes ads and opens full quizzes](/coddy-plus-vs-pro/). Consider those benefits separately from the finish-date estimate.
+
+## What it does not count
+
+<Table caption="Table">
+<thead>
+<tr><th>Not counted</th><th>Effect on your real date</th></tr>
+</thead>
+<tbody>
+<tr><td>Energy use for each activity</td><td>Theory uses none; a quiz and a challenge can each cost energy. You may finish sooner or later than shown.</td></tr>
+<tr><td>Watching an ad for energy, in the phone apps</td><td>Free could go faster than shown</td></tr>
+<tr><td>Days you skip, and streak freezes</td><td>You will finish later than shown</td></tr>
+<tr><td>Quizzes and practice outside the course</td><td>Not part of the lesson count</td></tr>
+</tbody>
+</Table>
+
+The lesson counts come from the [18 November 2026 course catalogue](/coddy-courses/). See [how Coddy Free uses energy](/is-coddy-free/).
+
+<Receipt rows={[
+  ["Counted", "Lessons in all 185 course series, catalogue crawl of 18 Nov 2026"],
+  ["Tested", "The free plan's 6-energy cap, free account, 19 Nov 2026"],
+  ["Assumed", "One energy per catalogue lesson page. That overstates the time, because theory pages cost nothing, but a finished lesson quiz can use an extra energy."],
+  ["Not modelled", "The phone app's watch-an-ad energy, streak freezes, sick days"],
+]} />
