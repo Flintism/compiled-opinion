@@ -1,17 +1,8 @@
-import { readFile, readdir, stat } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { serveExport } from './serve-export.mjs';
 
-const index = JSON.parse(await readFile('content/original/index.json', 'utf8'));
-const size = async ({ u }) => (await stat(`content/original${u}`)).size;
-// Course pages share one template: check the smallest, the largest and Python.
-const courses = index.filter(({ type }) => type === 'course');
-const bySize = await Promise.all(courses.map(async (course) => [await size(course), course.u]));
-bySize.sort((a, b) => a[0] - b[0]);
-const python = courses.find(({ t }) => t === 'Python').u;
-const docs = (await readdir('out/docs', { recursive: true })).filter((file) => file.endsWith('index.html')).map((file) => `/docs/${file.slice(0, -'index.html'.length)}`);
-const routes = [...new Set([...index.filter(({ type }) => type === 'article').map(({ u }) => u), ...docs, bySize[0][1], bySize.at(-1)[1], python, '/missing-page'])];
+const routes = ['/', '/coddy-review/', '/disclosure/', '/missing-page'];
 
 const { server, origin } = await serveExport();
 const browser = await chromium.launch({ channel: 'chrome' });

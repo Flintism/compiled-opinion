@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/postbuild.mjs",
-    "check": "tsc --noEmit && node scripts/check-render.mjs && node scripts/check-search.mjs && npm run build && node scripts/check-export.mjs",
+    "test": "node --test worker/index.test.ts",
+    "check": "tsc --noEmit && npm test && npm run build && node scripts/check-affiliates.mjs && node scripts/check-export.mjs && node scripts/check-links.mjs",
     "check:browser": "node scripts/check-interactions.mjs && node scripts/check-a11y.mjs",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
@@ -16,24 +17,24 @@
   "dependencies": {
     "fumadocs-core": "16.20.5",
     "fumadocs-mdx": "16.1.2",
-    "fumadocs-ui": "16.20.5",
-    "minisearch": "7.2.0",
     "next": "16.5.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@fontsource/space-grotesk": "^5.3.1",
     "@joplin/turndown-plugin-gfm": "1.0.71",
-    "@tailwindcss/postcss": "^4.2.0",
     "@types/mdx": "^2.0.13",
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "axe-core": "4.14.1",
     "playwright": "1.66.1",
-    "tailwindcss": "^4.2.0",
     "turndown": "7.2.5",
     "typescript": "^5.9.0",
-    "wrangler": "4.176.0"
-  }
+    "wrangler": "4.176.0",
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
 }

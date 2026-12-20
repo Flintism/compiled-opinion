@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { serveExport } from './serve-export.mjs';
 
+const routes = ['/', '/coddy-review/', '/disclosure/'];
 const { server, origin } = await serveExport();
 let browser;
 const failures = [];
@@ -24,100 +25,74 @@ try {
       const issues = await page.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`));
       assert.deepEqual(issues, []);
     };
-    await check('Skip links and docs home navigation', async () => {
-      for (const route of ['/', '/docs/', '/finish-date.html']) {
+
+    await check('Skip link', async () => {
+      for (const route of routes) {
         await visit(route);
         await page.keyboard.press('Tab');
-        const target = await page.locator(':focus').getAttribute('href');
-        assert.match(target, /^#/);
+        assert.equal(await page.locator(':focus').getAttribute('href'), '#content');
         await page.keyboard.press('Enter');
         await page.keyboard.press('Tab');
-        assert.ok(await page.locator(':focus').evaluate((el, target) => document.querySelector(target).contains(el), target));
+        assert.ok(await page.locator(':focus').evaluate((el) => document.querySelector('#content').contains(el)));
       }
-      await visit('/docs/');
-      await page.getByRole('link', { name: 'Compiled Opinion', exact: true }).filter({ visible: true }).first().click();
-      await page.waitForURL(`${origin}/`);
     });
-    await check('Original search: groups, show all, close matches, no result, focus return', async () => {
+    await check('Disclosure fills in after load, outside the server HTML, without moving the page', async () => {
+      for (const route of ['/', '/coddy-review/']) {
+        const raw = await (await fetch(origin + route)).text();
+        assert.ok(/<aside class="disclosure" data-nosnippet="true"[^>]*><\/aside>/.test(raw), `${route}: aside must be empty in the HTML`);
+        assert.ok(!/We earn a commission/.test(raw.replace(/<script[\s\S]*?<\/script>/g, '')), `${route}: disclosure text in the HTML`);
+        await visit(route);
+        await page.locator('aside.disclosure').getByText(/We earn a commission if you buy through the Coddy links/).waitFor();
+        // Same layout as with JS off, where the aside stays empty: nothing moves when the sentence appears. (Measuring
+        // CLS directly also picks up sub-pixel web-font swaps, which are not the disclosure.)
+        const top = () => page.evaluate(() => ({ h1: document.querySelector('h1').getBoundingClientRect().top, aside: document.querySelector('aside.disclosure').offsetHeight }));
+        const noJs = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+        const bare = await noJs.newPage();
+        await bare.goto(origin + route);
+        const before = await bare.evaluate(() => ({ h1: document.querySelector('h1').getBoundingClientRect().top, aside: document.querySelector('aside.disclosure').offsetHeight }));
+        await noJs.close();
+        const after = await top();
+        assert.ok(Math.abs(before.h1 - after.h1) < 1.5 && before.aside === after.aside, `${route}: layout moved ${JSON.stringify({ before, after })}`);
+      }
+      await visit('/disclosure/');
+      assert.equal(await page.locator('aside.disclosure').count(), 0);
+    });
+    await check('Merchant links go through /go/', async () => {
+      await visit('/coddy-review/');
+      const links = page.locator('a[data-product]');
+      assert.ok(await links.count() >= 2);
+      for (const a of await links.all()) {
+        assert.match(await a.getAttribute('href'), /^\/go\/coddy\/[a-z0-9-]+\/\?u=\/onboard$/);
+        assert.equal(await a.getAttribute('rel'), 'sponsored nofollow noopener');
+      }
+    });
+    await check('Search: opens from button and Ctrl+K, finds a page, closes with focus return', async () => {
       const loaded = [];
-      page.on('request', (request) => { if (/\/assets\/(minisearch\.js|search-index\.json)/.test(request.url())) loaded.push(request.url()); });
+      page.on('request', (r) => { if (r.url().endsWith('/search.json')) loaded.push(r.url()); });
       await visit('/');
-      assert.deepEqual(loaded, [], 'search code must not load before the dialog opens');
+      assert.deepEqual(loaded, [], 'index must not load before the dialog opens');
       const button = page.locator('.searchbtn');
-      const query = page.getByRole('combobox');
-      const options = page.getByRole('option');
       await button.press('Enter');
-      await page.locator('dialog[open]').waitFor();
-      await page.getByText('Start here', { exact: true }).waitFor();
-      assert.equal(await options.count(), 4);
+      const dialog = page.locator('dialog[open]');
+      await dialog.waitFor();
+      const query = page.getByRole('combobox');
+      await query.fill('refund');
+      await page.getByRole('option').first().waitFor();
       await scan();
-      await query.fill('python');
-      await page.getByRole('group', { name: /^Guides/ }).waitFor();
-      const courses = page.getByRole('group', { name: /^Courses/ });
-      assert.match(await courses.innerText(), /^courses\s+\d+/i);
-      assert.equal(await courses.getByRole('option').count(), 4, '3 courses plus the Show all control');
-      assert.ok(await page.getByRole('group', { name: /^Guides/ }).getByRole('option').first().evaluate((el) => el.getBoundingClientRect().bottom <= el.closest('.sd-list').getBoundingClientRect().bottom), 'the first guide shows without scrolling the results');
-      assert.ok(await page.locator('.sd-list mark').count(), 'matches are highlighted');
-      assert.ok(await page.locator('.sd-g a[href*="#"]').count(), 'a guide result links to its section');
       await query.press('ArrowDown');
       assert.ok(await query.getAttribute('aria-activedescendant'));
-      await scan();
-      await page.getByRole('option', { name: /^Show all \d+ courses/ }).click();
-      assert.ok(await courses.getByRole('option').count() > 4);
-      assert.ok(await query.evaluate((el) => el === document.activeElement), 'focus stays in the search box');
-      assert.ok(await courses.getByRole('option').nth(3).getAttribute('aria-selected') === 'true', 'selection moves to the first revealed course');
-      await scan();
-      await query.fill('java');
-      assert.equal(await page.locator('.sd-h').first().innerText().then((t) => t.split(/\s/)[0].toLowerCase()), 'courses');
-      await query.fill('pyhton');
-      await page.getByText('No exact match for "pyhton". Showing close matches.').waitFor();
-      await page.getByRole('option', { name: /^Python/ }).first().waitFor();
       await query.fill('xqzzy');
       await page.getByText(/^Nothing matches/).waitFor();
-      assert.equal(await options.count(), 4);
-      await page.getByRole('option', { name: 'Is Coddy free?' }).waitFor();
-      for (const name of ['Coddy Plus vs Pro', 'Course directory', 'All guides']) await page.getByRole('option', { name }).waitFor();
-      await scan();
-      await query.fill('refund');
-      await options.first().waitFor();
-      await query.press('Enter');
-      await page.waitForURL((url) => url.pathname.endsWith('.html'));
-      await visit('/');
-      await button.press('Enter');
-      await query.fill('python');
+      await query.press('Escape'); // the first Escape clears a search field
       await query.press('Escape');
+      await dialog.waitFor({ state: 'detached' });
       await page.locator('.searchbtn:focus').waitFor();
-    });
-    await check('Original search: load failure and retry', async () => {
-      await page.route(/search-index\.json/, (route) => route.abort());
-      await visit('/');
-      await page.locator('.searchbtn').press('Enter');
-      await page.getByText(/Search could not load/).waitFor();
-      await page.unroute(/search-index\.json/);
-      await page.getByRole('button', { name: 'Try again' }).click();
+      await page.keyboard.press('Control+k');
+      await page.locator('dialog[open]').waitFor();
+      await page.getByRole('combobox').fill('refund');
       await page.getByRole('option').first().waitFor();
-    });
-    await check('Fumadocs sidebar and search dialog', async () => {
-      await visit('/docs/');
-      const menu = page.getByRole('button', { name: 'Open Sidebar', exact: true });
-      if (await menu.isVisible()) {
-        await menu.press('Enter');
-        const close = page.locator('#nd-sidebar-mobile').getByRole('button', { name: 'Close Sidebar', exact: true });
-        await close.waitFor();
-        await scan();
-        await close.press('Enter');
-        await close.waitFor({ state: 'hidden' });
-      }
-      const trigger = page.getByRole('button', { name: /^(Open )?Search/ }).filter({ visible: true }).first();
-      await trigger.press('Enter');
-      const dialog = page.getByRole('dialog', { name: 'Search' });
-      await dialog.waitFor();
-      const query = dialog.getByRole('combobox');
-      await query.fill('python');
-      await dialog.getByRole('option').first().waitFor({ timeout: 5000 });
-      await scan();
-      await query.press('Escape');
-      await dialog.waitFor({ state: 'hidden' });
+      await page.getByRole('combobox').press('Enter');
+      await page.waitForURL((url) => url.pathname !== '/');
     });
     await check('Theme toggle persists', async () => {
       await visit('/');
@@ -128,46 +103,30 @@ try {
       assert.equal(await page.locator('html').getAttribute('data-theme'), next);
       await page.evaluate(() => localStorage.removeItem('theme'));
     });
-    if (width === 320) await check('Claims table scrolls from the keyboard', async () => {
-      await visit('/coddy-claims.html');
-      const region = page.getByRole('region', { name: 'Verdict labels used on this page.' });
-      for (let i = 0; i < 60; i++) {
-        await page.keyboard.press('Tab');
-        if (await region.evaluate((el) => el === document.activeElement)) break;
+    await check('Mobile CTA: only on phones, after the verdict, stays closed once dismissed', async () => {
+      await visit('/coddy-review/');
+      const bar = page.locator('[class="mobilecta"]');
+      await page.evaluate(() => window.scrollTo(0, 900));
+      if (width > 700) {
+        assert.ok(!(await bar.isVisible()));
+        return;
       }
-      assert.ok(await region.evaluate((el) => el === document.activeElement));
-      await page.keyboard.press('ArrowRight');
-      await page.waitForFunction(() => document.getElementById('claims-key-caption')?.closest('.tablewrap')?.scrollLeft > 0);
-    });
-    await check('Calculator keyboard result and restored settings', async () => {
-      await visit('/finish-date.html?days=4&pace=8');
-      await page.locator('[data-result] .calc-course').waitFor();
-      const slider = page.locator('#calc-days');
-      assert.equal(await slider.inputValue(), '4');
-      await slider.press('ArrowRight');
-      assert.equal(await slider.inputValue(), '5');
-      assert.equal(new URL(page.url()).searchParams.get('days'), '5');
+      await bar.waitFor({ state: 'visible' });
+      await bar.getByRole('button').click();
+      await bar.waitFor({ state: 'hidden' });
       await page.reload();
-      await page.locator('[data-result] .calc-course').waitFor();
-      assert.equal(await slider.inputValue(), '5');
-      await scan();
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await page.waitForTimeout(300);
+      assert.ok(!(await bar.isVisible()));
+      await page.evaluate(() => sessionStorage.clear());
+      await visit('/disclosure/');
+      assert.equal(await page.locator('.mobilecta').count(), 0);
     });
-    await check('Calculator data failure', async () => {
-      await page.route('**/assets/courses.json', (route) => route.abort());
-      try {
-        await visit('/finish-date.html');
-        await page.getByText(/The course list did not load/).waitFor({ timeout: 4000 });
-        await scan();
-      } finally {
-        await page.unroute('**/assets/courses.json');
-      }
-    });
-    await check('Short-course calculator tie uses the session count', async () => {
-      await visit('/finish-date.html?course=currency_converter__python_project&days=1&pace=8');
-      const result = page.locator('[data-result]');
-      await result.getByText('Free and Plus both take 1 session in this estimate.').waitFor();
-      assert.match(await result.innerText(), /Assumed study days: Sat\./);
-      assert.match(await result.getByRole('link', { name: /on Coddy/ }).getAttribute('href'), /^https:\/\/coddy\.tech\/landing\/courses\/currency_converter__python_project$/);
+    await check('Contents link scrolls to its heading', async () => {
+      await visit('/coddy-review/');
+      if (width < 1400) await page.locator('.tocbox summary').click();
+      await page.locator('.tocbox a', { hasText: 'My verdict' }).click();
+      assert.ok(await page.locator('#my-verdict').evaluate((el) => el.getBoundingClientRect().top < 400));
     });
     await context.close();
   }

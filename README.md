@@ -1,44 +1,50 @@
 # Compiled Opinion
 
-Independent guides to Coddy for beginners, published at <https://compiledopinion.com>. The guides are hand-edited HTML in `content/original/`, with styles and scripts in `public/assets/`. Next.js and Fumadocs export them as a static site, together with a small MDX section in `content/docs/` (`noindex`, not in the sitemap).
+Independent guides to Coddy and the apps beginners compare it with, published at <https://compiledopinion.com>. Next.js (static export) and Fumadocs MDX, served by a Cloudflare Worker.
 
 ## Run
 
-Requires Node.js 22 or newer.
+Requires Node.js 22.18 or newer (the scripts import TypeScript directly).
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:3000>. `npm run preview` serves `out/` with Cloudflare's real routing and the `/go/` Worker at <http://localhost:8787>.
 
 ## Check
 
 ```bash
-npm run check          # types, render and search tests, build, export checks
+npm run check          # types, Worker tests, build, affiliate / export / link checks
 npm run check:browser  # interactions and accessibility in Chrome, against out/
 ```
 
-`check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand.
-
-`npm run preview` serves `out/` with Cloudflare's real routing at <http://localhost:8787>.
+`check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand. `check-links` prints warnings, not failures, for links to pages that are not ported yet and for orphan pages.
 
 ## Deploy
 
-Merging to `main` deploys. `.github/workflows/ci.yml` runs both checks on every pull request and push, and on a push to `main` it then runs `npm run deploy` (`wrangler deploy` with `wrangler.jsonc`) to publish `out/` to Cloudflare Workers at the root of `compiledopinion.com`.
+Deploys happen through CI only: merging to `main` runs `.github/workflows/ci.yml`, which runs both checks and then `wrangler deploy`. Do not run `npm run deploy` by hand.
 
 - Repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- Repository variable: `CODDY_AFFILIATE_REF` (optional, see below).
-- The build writes `robots.txt`, `llms.txt`, a `.md` copy of each indexable page, and Cloudflare's `_redirects` and `_headers`. The key facts at the top of `llms.txt` come from `content/llms-intro.md`; update that file when prices or test dates change.
+- The build writes `sitemap.xml`, `robots.txt`, `llms.txt`, a `.md` copy of each indexable page, per-page OG images (`/og/<slug>.png`) and `_headers`.
 - After release, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-## Editing content
+## Content model
 
-Edit the HTML in `content/original/` in place. Course pages in `content/original/courses/` are generated; change the template copy with a script, not by hand. Keep `content/original/index.json` (the site search list) in step with each page's H1 and meta description. Date every price and set the visible Updated date and `dateModified` together when a page changes in substance.
+Every page is `content/pages/<slug>.mdx` (`index.mdx` is the home page), URL `/<slug>/`. The frontmatter schema is `lib/schema.ts` and is enforced at build:
 
-After changing a file in `public/assets/`, change the `?v=` value in the pages that load it.
+- `type`, `title` (the H1), `seoTitle` (60 characters at most, shares words with the title), `description` (120 to 160 characters)
+- `datePublished`, `dateModified` (must equal `changelog[0].date`), `changelog`, `authors`, `hub`, `related` (exactly 3), `faq` (3 to 6), `products`, `primaryProduct`, `ogKicker`, `noindex`
 
-## Affiliate code
+The page template (`app/[[...slug]]/page.tsx`) renders the chrome from frontmatter: breadcrumbs, disclosure, the Updated / read time / authors chips, contents, changelog, related guides, the phone CTA bar, JSON-LD and metadata. MDX only holds the body, using the components in `components/mdx/`. Numbers that change (prices) come from dated files in `data/` through `<Price>`, never typed into MDX. Update `checkedAt` and `source` when you refresh a file.
 
-Links to Coddy carry no code by default, and every page says so. Set `CODDY_AFFILIATE_REF` at build time (locally, or as the repository variable) to add `ref=<code>` to every `https://coddy.tech/onboard` link. An empty value counts as unset. The variable also switches the disclosure on every page to "affiliate links". Confirm the link format in Coddy's dashboard first, and never put an account credential in the variable.
+## Affiliate model
+
+`lib/affiliates.ts` is the only place affiliate parameters exist (Coddy OneLink and code, Scrimba `via`, Udemy tracking links from `data/udemy-courses.json`). In MDX:
+
+- Link a merchant only with `<AffiliateLink product placement href="/path">` or `<CtaCard>`; `href` is a path on the merchant's site. A raw merchant URL fails `check-affiliates`.
+- Cite a merchant's own help or terms page with `<Source href>`; it carries no tracking.
+- The page HTML links to `/go/<product>/<placement>/?u=<path>`. The Worker (`worker/index.ts`) counts the click in the Workers Analytics Engine dataset `CLICKS`, then redirects with a 302. Anything invalid goes to the merchant's home page.
+- `.md` copies and `llms.txt` use the direct affiliate URL.
+- The disclosure sentence is added in the browser after load (the server HTML has an empty, reserved `<aside data-nosnippet>`), so readers without JavaScript see the links without it. This is an owner decision.

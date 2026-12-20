@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-28",
+  "source": "https://coddy.tech/pricing",
+  "note": "US web prices, USD, seen logged in on Coddy's price list. The facts agent refreshes this file.",
+  "plans": {
+    "free": { "name": "Free", "monthly": 0, "yearly": 0 },
+    "plus": { "name": "Plus", "monthly": 9.99, "yearly": 79.88 },
+    "pro": { "name": "Pro", "monthly": 14.99, "yearly": 119.88 }
+  }
+}

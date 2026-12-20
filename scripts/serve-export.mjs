@@ -5,7 +5,7 @@ import path from 'node:path';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8' };
 const root = path.resolve('out');
 
-// Like Cloudflare with html_handling "none": exact files, folder URLs with a slash serve index.html, folders without one redirect, anything else is the 404 page.
+// Like Cloudflare with html_handling "auto-trailing-slash": exact files, folder URLs with a slash serve index.html, folders without one redirect, anything else is the 404 page.
 export function serveExport() {
   const server = createServer(async (request, response) => {
     try {
