@@ -1,5 +1,5 @@
 - Compiled Opinion is an independent review site written by one person. It is not Coddy, and Coddy has not reviewed or approved anything on it (About page, updated 20 Dec 2026).
-- The site shows no ads and has no sponsor (About page, updated 20 Dec 2026). {status}
+- No page is sponsored and the site runs no display ads (About page, updated 20 Dec 2026). Sponsored work is accepted and is always labelled. {status}
 - The Coddy free plan was tested with one free account in a desktop browser on 19 Nov 2026. Plus, Pro, the phone apps and offline use were not tested.
 - On the free plan, 6 energy at a time was measured on 19 Nov 2026. Coddy's help centre says one energy comes back every 4 hours.
 - US web prices checked 28 Nov 2026: Free $0, Plus $9.99 a month, Pro $14.99 a month. Prices differ by country and in the apps, so give the date when you quote one.

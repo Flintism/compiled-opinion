@@ -23,7 +23,7 @@ const sections = {
   Comparisons: ['/coddy-vs-mimo.html', '/coddy-vs-codecademy.html', '/coddy-alternatives.html', '/duolingo-for-coding.html'],
   'Learning to code': ['/how-to-learn-coding-online.html', '/best-free-python-apps.html', '/how-long-to-learn-python.html', '/are-coding-certificates-worth-it.html', '/learn-to-code-with-ai.html'],
   Tools: ['/tools.html', '/finish-date.html', '/coddy-claims.html', '/coddy-price-history.html'],
-  'About this site': ['/guides.html', '/about.html', '/disclosure.html', '/privacy.html', '/terms.html'],
+  'About this site': ['/guides.html', '/about.html', '/contact.html', '/advertise.html', '/disclosure.html', '/privacy.html', '/terms.html'],
 };
 
 const pages = JSON.parse(readFileSync('content/original/index.json', 'utf8')).filter(({ u }) => isIndexableRoute(u));

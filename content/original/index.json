@@ -64,6 +64,20 @@
   },
   {
     "type": "article",
+    "t": "Contact",
+    "d": "How to reach me about a mistake, a takedown, a privacy question or advertising, and where to get help with a Coddy account.",
+    "u": "/contact.html",
+    "k": "Contact: email, corrections, takedown requests, support"
+  },
+  {
+    "type": "article",
+    "t": "Advertise on Compiled Opinion",
+    "d": "Sponsor a labelled section or review for people learning to code. What I offer, how paid work is marked, and what a sponsor cannot buy.",
+    "u": "/advertise.html",
+    "k": "Advertise: sponsor, sponsorship, sponsored review, partnership"
+  },
+  {
+    "type": "article",
     "t": "Are coding certificates worth it? Yes, as a receipt, not a credential",
     "d": "Are coding certificates worth it? Yes, if free and tied to a project you built. Alone it proves you finished a course, not that you can code.",
     "u": "/are-coding-certificates-worth-it.html",
@@ -149,7 +163,7 @@
   {
     "type": "article",
     "t": "Privacy",
-    "d": "No cookies, no ads and no analytics. The only things stored are your theme choice and whether you closed the phone Coddy bar, both in your own browser.",
+    "d": "No cookies, no ad trackers and no analytics. The only things stored are your theme choice and whether you closed the phone Coddy bar, both in your own browser.",
     "u": "/privacy.html",
     "k": "Privacy: what this site collects, and what it doesn't"
   },
