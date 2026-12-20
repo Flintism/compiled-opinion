@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { site } from '../data/site.ts';
 import { isoTimestamp } from './format.ts';
 import { origin } from './origin.mjs';
+import { categories } from './courses.ts';
 import { frontmatter, slugOf, urlOf, type Page, labelOf } from './pages.ts';
 
 const ARTICLE_TYPES = ['guide', 'review', 'comparison', 'alternatives'];
@@ -77,7 +78,11 @@ export function jsonLd(page: Page, hubPages: Page[]) {
   }
   if (fm.type === 'alternatives' && fm.options) graph.push({ ...list(fm.options.map((o) => ({ name: o.name, url: `${url}#${o.anchor}` }))), ...id('#list') });
   if (fm.type === 'tool') graph.push({ '@type': 'WebApplication', ...id('#app'), name: fm.title, url, applicationCategory: 'EducationalApplication', operatingSystem: 'Any', isAccessibleForFree: true });
-  if (fm.type === 'hub') graph.push({ ...list(hubPages.map((p) => ({ name: frontmatter(p).title, url: urlOf(slugOf(p)) }))), ...id('#list') });
+  if (fm.type === 'hub') {
+    // The course hub's items are its course groups; the other hubs list their spokes.
+    const items = slug === 'coddy-courses' ? categories.map((g) => ({ name: g.name, url: `${url}#${g.id}` })) : hubPages.map((p) => ({ name: frontmatter(p).title, url: urlOf(slugOf(p)) }));
+    graph.push({ ...list(items), ...id('#list') });
+  }
   if (fm.faq) {
     graph.push({
       '@type': 'FAQPage', ...id('#faq'), isPartOf: id('#webpage'),

@@ -21,8 +21,7 @@ for (const { route } of pages) {
     const to = target || route;
     if (to !== route && inbound.has(to)) inbound.set(to, inbound.get(to) + 1);
     if (ids.has(to)) {
-      // phase 3 adds a #<course> anchor per course to /coddy-courses/; until then those links only warn
-      if (hash && !ids.get(to).has(hash)) (to === '/coddy-courses/' ? warnings : errors).push(`${route}: ${href} has no #${hash}`);
+      if (hash && !ids.get(to).has(hash)) errors.push(`${route}: ${href} has no #${hash}`);
     } else if (!existsSync(path.join('out', to)) ) {
       const slug = to.replace(/^\/|\/$/g, '');
       (pending.has(slug) ? warnings : errors).push(`${route}: ${href} points at a page that is not ported yet`);
