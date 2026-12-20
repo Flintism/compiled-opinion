@@ -1052,20 +1052,16 @@ figure.shotframe img{width:auto !important; max-width:100% !important; height:au
 .cidx-group summary::after{content:"+"; margin-left:auto; font-family:var(--mono); color:var(--muted)}
 .cidx-group[open] summary::after{content:"\2212"}
 .cidx-group summary .num{font-family:var(--mono); font-weight:400; font-size:.75rem; color:var(--muted)}
-.cidx{list-style:none; margin:0 0 10px; padding:0; columns:1; column-gap:32px}
-.cidx li{break-inside:avoid; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:5px 2px; border-bottom:1px solid color-mix(in srgb, var(--rule) 55%, transparent)}
-.cidx li a{text-decoration:none; color:var(--ink); line-height:1.35}
-.course-icon{display:block; flex:none; color:var(--muted); fill:currentColor}
-.cidx li a{display:flex; align-items:flex-start; gap:.5rem; min-width:0}
-.cidx li a > span,.course-heading > span{overflow-wrap:anywhere}
-.cidx li .course-icon{width:1rem; height:1rem; margin-top:.09em}
-.cidx li a:hover .course-icon,.cidx li a:focus-visible .course-icon{color:var(--accent)}
-.pagehead .course-heading{display:flex; align-items:flex-start; gap:.55em}
-.course-heading .course-icon{width:1em; height:1em; margin-top:.07em; color:var(--ink)}
-.cidx li a:hover{color:var(--accent); text-decoration:underline}
+.cidx{list-style:none; margin:0 0 10px; padding:0; max-width:none}
+.cidx li{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px; padding:6px 2px; border-bottom:1px solid color-mix(in srgb, var(--rule) 55%, transparent)}
+.cidx-title{flex:1 1 12rem; min-width:0; font-weight:600; overflow-wrap:anywhere}
 .cidx li .num{flex:none; font-family:var(--mono); font-size:.75rem; color:var(--muted); font-variant-numeric:tabular-nums}
-@media (min-width:600px){ .cidx{columns:2} }
-@media (min-width:1024px){ .cidx{columns:3} }
+.cidx li a{display:inline-flex; align-items:center; min-height:32px; font-size:.9rem; color:var(--accent); text-underline-offset:3px}
+.cidx li a:hover{text-decoration-thickness:2px}
+@media (min-width:760px){ .cidx li{flex-wrap:nowrap} .cidx-title{flex-basis:auto} .cidx li .num{width:5.5em; text-align:right} }
+.calc-result{min-height:24rem}
+.calc-wait{margin:0; color:var(--muted)}
+.cidx-status{min-height:1.4em}
 .searchbtn{flex:none; align-self:center; display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 10px; margin-left:auto; background:none; border:1px solid var(--rule); border-radius:4px; color:var(--muted); font:inherit; font-size:.85rem; cursor:pointer}
 .searchbtn:hover{color:var(--ink); border-color:var(--rule-strong)}
 .searchbtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}

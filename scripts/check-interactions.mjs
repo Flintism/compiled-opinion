@@ -20,9 +20,9 @@ try {
       try { await run(); } catch (error) { failures.push(`${name} ${width}px ${theme}: ${error.message}`); }
     };
     const visit = (path) => page.goto(origin + path);
-    const scan = async () => {
+    const scan = async (exclude = []) => {
       await page.addScriptTag({ content: axe.source });
-      const issues = await page.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`));
+      const issues = await page.evaluate(async (exclude) => (await window.axe.run(exclude.length ? { exclude } : document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`), exclude);
       assert.deepEqual(issues, []);
     };
 
@@ -127,6 +127,49 @@ try {
       if (width < 1400) await page.locator('.tocbox summary').click();
       await page.locator('.tocbox a', { hasText: 'My verdict' }).click();
       assert.ok(await page.locator('#my-verdict').evaluate((el) => el.getBoundingClientRect().top < 400));
+    });
+    await check('Finish-date calculator: server form, dates after mount, inputs and share URL', async () => {
+      const raw = await (await fetch(origin + '/coddy-finish-date-calculator/')).text();
+      assert.equal((raw.match(/<optgroup/g) ?? []).length, 9, 'select is server-rendered with optgroups');
+      assert.ok(/If you started on 20 Dec 2026/.test(raw) && /<noscript>/.test(raw), 'static twin is in the HTML');
+      assert.ok(!/class="cbars"/.test(raw), 'no computed dates in the server HTML');
+      await visit('/coddy-finish-date-calculator/?course=python&days=5&pace=3');
+      await page.locator('.cbars').waitFor();
+      await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); });
+      const verdict = page.locator('.calc-verdict');
+      assert.match(await verdict.innerText(), /Free and Plus both take 73 sessions/);
+      const label = await page.locator('.cbars').getAttribute('aria-label');
+      await page.locator('#calc-pace').fill('20');
+      await page.getByText(/Plus could finish \d+ days? sooner/).waitFor();
+      assert.notEqual(await page.locator('.cbars').getAttribute('aria-label'), label);
+      assert.match(page.url(), /[?&]pace=20/);
+      await page.locator('#calc-course').selectOption('sql');
+      await page.locator('#calc-days').fill('2');
+      assert.match(page.url(), /course=sql&days=2&pace=20/);
+      assert.match(await page.locator('.calc-course').innerText(), /^SQL: 99 lesson pages/);
+      assert.match(await page.locator('.calc-go a').getAttribute('href'), /^\/go\/coddy\/calculator\/\?u=\/landing\/sql$/);
+      await page.getByRole('button', { name: 'Copy a link to this result' }).click();
+      await page.getByRole('button', { name: 'Link copied' }).waitFor();
+      assert.match(await page.evaluate(() => window.__copied), /course=sql&days=2&pace=20/);
+      await scan(['header.site']); // the shared header is checked by check-a11y
+    });
+    await check('Course index: complete without JavaScript, filter only hides rows', async () => {
+      const raw = await (await fetch(origin + '/coddy-courses/')).text();
+      assert.equal((raw.match(/<li id="[^"]+" data-name/g) ?? []).length, 185);
+      assert.ok(!/<li [^>]*hidden/.test(raw));
+      await visit('/coddy-courses/');
+      const filter = page.getByRole('textbox', { name: 'Find a course' });
+      await filter.fill('lua');
+      await page.getByText(/^\d+ courses?$/).waitFor();
+      const visible = await page.locator('.cidx li:visible').count();
+      assert.ok(visible >= 1 && visible < 10, `lua matched ${visible}`);
+      assert.ok(await page.locator('#lua').isVisible());
+      await filter.fill('zzzz');
+      await page.getByText(/^No courses match/).waitFor();
+      await page.getByRole('button', { name: 'Clear' }).click();
+      assert.equal(await page.locator('.cidx li:visible').count(), 185 - (await page.locator('.cidx-group:not([open]) li').count()));
+      assert.match(await page.locator('#python a', { hasText: 'Finish date' }).getAttribute('href'), /course=python$/);
+      await scan(['header.site']);
     });
     await context.close();
   }

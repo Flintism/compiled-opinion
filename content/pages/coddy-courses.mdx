@@ -1,13 +1,15 @@
 ---
 type: "hub"
-title: "Every Coddy course, counted: 185 courses and 10,818 lessons"
-seoTitle: "Every Coddy course, counted: 185 courses, 10,818 lessons"
-description: "I counted every lesson in Coddy's public catalogue: 185 course series, 10,818 lessons, and how long each one takes on the free plan."
+title: "Every Coddy course, counted: 185 series, 10,818 lessons"
+seoTitle: "Coddy courses: 185 series and 10,818 lessons counted"
+short: "Coddy courses"
+description: "Coddy says it has 141 interactive courses. Our 18 Nov 2026 crawl counted 185 course series and 10,818 lesson pages. Find any course and its lesson count."
+ogKicker: "185 series, 10,818 lessons"
 datePublished: "2026-11-19"
 dateModified: "2026-12-20"
 changelog:
   - date: "2026-12-20"
-    text: "Corrected \"Geometry is the biggest course and the next seven are languages\": Algebra, Trigonometry and Unity also rank near the top. \"None paywalled\" now says none are marked as paid in the public catalogue. Added Coddy's 300+ courses claim (press page). Page title now carries the counts."
+    text: "Rebuilt the course list on one page: lesson count, finish-date link and Coddy link for each course. Now says plainly that 185 is our catalogue count and 141 is Coddy’s own (checked 20 Dec 2026)."
   - date: "2026-11-19"
     text: "Published"
 authors:
@@ -16,58 +18,56 @@ authors:
 hub: "coddy-review"
 related:
   - slug: "coddy-finish-date-calculator"
-    why: "TODO(step1): short reason"
+    why: "Turn a lesson count into a finish date"
   - slug: "is-coddy-good-for-python"
     why: "The 219-lesson course: strengths and limits"
   - slug: "coddy-plus-vs-pro"
-    why: "TODO(step1): short reason"
+    why: "What paying removes, if the energy cap slows you"
 products:
   - "coddy"
 primaryProduct: "coddy"
 faq:
   - q: "How many courses does Coddy have?"
-    a: "185 course series and 10,818 lesson pages, counted 18 Nov 2026. Coddy's own numbers disagree: \"140 courses\" on its courses page (read 18 and 21 Nov 2026, now 141), \"200+\" on its pricing page (19 Nov 2026) and \"300+\" on its press page (20 Dec 2026)."
+    a: "Coddy says 141 interactive courses across 21 programming languages (its courses page, checked 20 Dec 2026). We counted 185 course series and 10,818 lesson pages on 18 Nov 2026, because we count small challenge packs and guided projects as series. Other Coddy pages say \"200+\" (pricing, 19 Nov 2026) and \"300+\" (press page, 20 Dec 2026)."
   - q: "What is the biggest Coddy course?"
     a: "Geometry, with 417 lesson pages across 7 sections. The largest programming course is Lua at 319, then Go at 284 and JavaScript at 271."
   - q: "How long does it take to finish a Coddy course?"
     a: "Divide the lesson count by the lessons you finish a day. If you spend one energy per lesson page and do one six-energy sitting a day on the free plan, Python (219 lessons) takes about 37 days. Theory pages use no energy and quizzes can use one, so that is an estimate."
   - q: "Are these lesson counts official?"
-    a: "No. They are page counts from a crawl of the public catalogue on 18 Nov 2026. Coddy adds and restructures lessons, so re-count before quoting a figure elsewhere. Python: whether the 219-lesson course is any good. [Is Coddy good for Python?](/is-coddy-good-for-python/) Certificates: a completion record Coddy says anyone can verify, not accredited. [What it is worth](/are-coding-certificates-worth-it/)"
+    a: "No. They are page counts from a crawl of the public catalogue on 18 Nov 2026. Coddy adds and restructures lessons, so re-count before quoting a figure elsewhere. For the 219-lesson Python course, see [Is Coddy good for Python?](/is-coddy-good-for-python/)."
 ---
 
-<Answer>My crawl of Coddy's public catalogue found 185 course series and 10,818 lesson pages. Find a course, check its lesson count, and see how long it might take on the free plan.</Answer>
+<Answer>Coddy says it has 141 interactive courses across 21 programming languages (its courses page, checked 20 Dec 2026). Our own crawl on 18 Nov 2026 counted 185 course series and 10,818 lesson pages, because we count small challenge packs and projects as series. Find a course below and see its lesson count.</Answer>
 
-## All 185 courses
+## Find a Coddy course and its lesson count
 
-Course rows show lessons counted on 18 Nov 2026. Estimates count one energy per lesson page and six a sitting, one sitting a day, so they are rough; see [how free-plan energy works](/is-coddy-free/).
+Lesson counts are from our 18 Nov 2026 crawl. Each row links to the [finish-date calculator](/coddy-finish-date-calculator/) for that course and to the course on Coddy. Courses are free to open; the free plan has a [daily energy limit](/is-coddy-free/).
 
-{/* TODO(step1): screenshot not ported. Coddy's courses catalogue page showing 140 courses Caption: Captured 21 Nov 2026 Coddy's own catalogue page: 'All Coding Courses: 140 Free Interactive Courses' (it now says 141). My crawl counted 185 series including small packs. */}
+<CourseIndex />
 
 [**How long would a course take you?**](/coddy-finish-date-calculator/): Pick any of the 185 courses and get a finish date at your pace.
 
-## What the numbers say
+## What do the course numbers show?
 
-### The maths courses are the biggest thing on the site
+### Maths is the biggest block of lessons
 
 Geometry alone is 417 pages in 7 sections. The eight-course maths-and-science group (geometry, the four algebra and trigonometry courses, plus Chemistry (254), Physics (201) and Mathematical Riddles (20)) totals 1,942 pages, 18% of the whole catalogue and nearly three times the size of Python, JavaScript and Java combined (709).
 
 That explains the "learn maths" courses that look like padding on the pricing page: they are Coddy's largest block of content.
 
-{/* TODO(step1): diagram not ported. Bar chart of the eight biggest Coddy courses by lesson pages */}
-
 ### Core languages are about half
 
-27 language and tool series come to 5,091 pages, roughly 47% of everything. Lua at 319 is the surprise at the top; Rust (202) and Assembly (106) are far deeper than a beginner needs, which hints at who the catalogue is built for.
+27 language and tool series come to 5,091 pages, roughly 47% of everything. Lua at 319 is the surprise at the top, then Go (284), JavaScript (271) and Dart (269). Rust (202) and Assembly (106) are far deeper than a beginner needs, which hints at who the catalogue is built for.
 
 ### The long tail is challenge packs
 
-52 of the 185 series are small: challenge packs, single projects, 30-day drills. Together they are 781 pages, an average of 15 each. They are good for practice, but the site's own menus barely show them.
+52 of the 185 series are small: challenge packs, single projects, 30-day drills. Together they are 781 pages, an average of 15 each. They are good for practice, but Coddy's own menus barely show them.
 
-### Days per course on the free plan
+### How many days does a big course take on the free plan?
 
-The figures below assume one six-lesson sitting a day on the free plan. [Is Coddy free?](/is-coddy-free/) explains the energy rules behind them.
+These figures assume one six-lesson sitting a day on the free plan. [Is Coddy free?](/is-coddy-free/) explains the energy rules behind them.
 
-<Table caption="Table">
+<Table caption="Days on the free plan at one six-lesson sitting a day">
 <thead>
 <tr><th>Course</th><th>Lessons</th><th>Days on the free plan</th></tr>
 </thead>
@@ -80,300 +80,40 @@ The figures below assume one six-lesson sitting a day on the free plan. [Is Codd
 </tbody>
 </Table>
 
-<p className="handoff">**Prices:** Plus, $9.99 a month on 28 Nov 2026, removes the energy cap. [Full breakdown](/coddy-plus-vs-pro/)</p>
+<CtaCard product="coddy" placement="courses-cta" href="/onboard" title="Start Coddy's free plan">
+Every course above opens on the free plan. No card. Free has a daily energy limit.
+</CtaCard>
 
-## How I counted
+<p className="handoff">**Prices:** Plus, $9.99 a month (US web price, checked 28 Nov 2026), removes the energy cap. [Full breakdown](/coddy-plus-vs-pro/)</p>
 
-I crawled Coddy's public catalogue on 18 November 2026: 13,450 pages. Every page under `/learn/<course>/<section>/<lesson>` counts as one lesson, whether reading, quiz or challenge, so a page is not a fixed number of minutes.
+## How did we count?
 
-Help centre, blog and the interview-question and problem banks (161 and 224 pages) are not counted. [The method](/about/#method).
+We crawled Coddy's public catalogue on 18 November 2026: 13,450 pages. Every page under `/learn/<course>/<section>/<lesson>` counts as one lesson, whether reading, quiz or challenge, so a page is not a fixed number of minutes. The help centre, blog and the interview-question and problem banks (161 and 224 pages) are not counted. [The method](/about/#method).
 
-COUNTED 18 NOV 2026 The full count, group by group:
+<p className="statline">**10,818 lesson pages, none marked as paid.** Crawl of 18 Nov 2026; we opened one Lua course on a free account. Coddy's own pages say 141, 200+ or 300+ courses.</p>
 
-Every course in the table below has its own page on this site: sections, free-plan pace, what Coddy says about it, and the courses around it. The names are links.
+{/* TODO(owner): say which author opened the Lua course on a free account. */}
 
-<p className="statline">**10,818 lesson pages, none marked as paid.**Crawl of 18 Nov 2026; I opened one Lua course on a free account. Coddy's own pages say 140, 200+ or 300+.</p>
+Group by group, the 185 series split like this:
 
-**Show the full table: sections and free-plan days for all 185 courses**
-
-<p className="datastamp">Counted from Coddy's public catalogue on 18 Nov 2026: **185 course series, 10,818 lessons**. Lesson counts are pages in the crawl, not marketing claims.</p>
-
-**Core languages: 27 series, 5,091 lessons (largest: Lua, 319)**
-
-<Table caption="Table">
+<Table caption="Course series and lesson pages by group, 18 Nov 2026">
 <thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
+<tr><th>Group</th><th>Series</th><th>Lessons</th><th>Largest</th></tr>
 </thead>
 <tbody>
-<tr><td>[Lua](/coddy-courses/#lua)</td><td>319</td><td>5</td><td>54</td></tr>
-<tr><td>[Go](/coddy-courses/#go)</td><td>284</td><td>3</td><td>48</td></tr>
-<tr><td>[JavaScript](/coddy-courses/#javascript)</td><td>271</td><td>4</td><td>46</td></tr>
-<tr><td>[Dart](/coddy-courses/#dart)</td><td>269</td><td>3</td><td>45</td></tr>
-<tr><td>[Swift](/coddy-courses/#swift)</td><td>249</td><td>4</td><td>42</td></tr>
-<tr><td>[HTML](/coddy-courses/#html)</td><td>241</td><td>5</td><td>41</td></tr>
-<tr><td>[GDScript](/coddy-courses/#gdscript)</td><td>235</td><td>3</td><td>40</td></tr>
-<tr><td>[C++](/coddy-courses/#cpp)</td><td>234</td><td>3</td><td>39</td></tr>
-<tr><td>[PHP](/coddy-courses/#php)</td><td>230</td><td>3</td><td>39</td></tr>
-<tr><td>[Linux and the terminal](/coddy-courses/#terminal)</td><td>225</td><td>4</td><td>38</td></tr>
-<tr><td>[Java](/coddy-courses/#java)</td><td>219</td><td>3</td><td>37</td></tr>
-<tr><td>[Python](/coddy-courses/#python)</td><td>219</td><td>3</td><td>37</td></tr>
-<tr><td>[Kotlin](/coddy-courses/#kotlin)</td><td>213</td><td>3</td><td>36</td></tr>
-<tr><td>[C#](/coddy-courses/#csharp)</td><td>206</td><td>3</td><td>35</td></tr>
-<tr><td>[Rust](/coddy-courses/#rust)</td><td>202</td><td>3</td><td>34</td></tr>
-<tr><td>[Ruby](/coddy-courses/#ruby)</td><td>201</td><td>3</td><td>34</td></tr>
-<tr><td>[R](/coddy-courses/#r)</td><td>199</td><td>3</td><td>34</td></tr>
-<tr><td>[C](/coddy-courses/#c)</td><td>187</td><td>3</td><td>32</td></tr>
-<tr><td>[Node.js](/coddy-courses/#nodejs)</td><td>158</td><td>6</td><td>27</td></tr>
-<tr><td>[Verilog](/coddy-courses/#verilog)</td><td>128</td><td>2</td><td>22</td></tr>
-<tr><td>[Django](/coddy-courses/#django)</td><td>119</td><td>6</td><td>20</td></tr>
-<tr><td>[Assembly](/coddy-courses/#assembly)</td><td>106</td><td>3</td><td>18</td></tr>
-<tr><td>[SQL](/coddy-courses/#sql)</td><td>99</td><td>2</td><td>17</td></tr>
-<tr><td>[React](/coddy-courses/#react)</td><td>89</td><td>2</td><td>15</td></tr>
-<tr><td>[Prompt Engineering](/coddy-courses/#prompts)</td><td>69</td><td>3</td><td>12</td></tr>
-<tr><td>[PostgreSQL](/coddy-courses/#postgresql)</td><td>67</td><td>3</td><td>12</td></tr>
-<tr><td>[Solidity](/coddy-courses/#solidity)</td><td>53</td><td>1</td><td>9</td></tr>
+<tr><td>Core languages</td><td>27</td><td>5,091</td><td>Lua, 319</td></tr>
+<tr><td>Maths and science</td><td>8</td><td>1,942</td><td>Geometry, 417</td></tr>
+<tr><td>Data, AI and office</td><td>7</td><td>441</td><td>Machine Learning, 233</td></tr>
+<tr><td>Chess</td><td>3</td><td>261</td><td>Chess, 134</td></tr>
+<tr><td>Networking and security</td><td>5</td><td>243</td><td>Cybersecurity, 83</td></tr>
+<tr><td>Data structures, algorithms and interview prep</td><td>41</td><td>421</td><td>Coding problems, 32</td></tr>
+<tr><td>App and game development</td><td>18</td><td>1,312</td><td>Unity, 280</td></tr>
+<tr><td>Guided projects</td><td>24</td><td>326</td><td>3D Card (Project), 31</td></tr>
+<tr><td>Short courses and challenge packs</td><td>52</td><td>781</td><td>Make Games With Pygame, 41</td></tr>
 </tbody>
 </Table>
 
-**Maths and science: 8 series, 1,942 lessons (largest: Geometry, 417)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Geometry](/coddy-courses/#geometry)</td><td>417</td><td>7</td><td>70</td></tr>
-<tr><td>[Algebra](/coddy-courses/#algebra)</td><td>306</td><td>5</td><td>51</td></tr>
-<tr><td>[Trigonometry](/coddy-courses/#trigonometry)</td><td>287</td><td>6</td><td>48</td></tr>
-<tr><td>[Chemistry](/coddy-courses/#chemistry)</td><td>254</td><td>7</td><td>43</td></tr>
-<tr><td>[Algebra 2](/coddy-courses/#algebra-2)</td><td>240</td><td>5</td><td>40</td></tr>
-<tr><td>[Pre-Algebra](/coddy-courses/#prealgebra)</td><td>217</td><td>4</td><td>37</td></tr>
-<tr><td>[Physics](/coddy-courses/#physics-for-beginners)</td><td>201</td><td>3</td><td>34</td></tr>
-<tr><td>[Mathematical Riddles](/coddy-courses/#mathematical_riddles)</td><td>20</td><td>10</td><td>4</td></tr>
-</tbody>
-</Table>
-
-**Data, AI and office: 7 series, 441 lessons (largest: Machine Learning, 233)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Machine Learning](/coddy-courses/#machine-learning)</td><td>233</td><td>4</td><td>39</td></tr>
-<tr><td>[Excel](/coddy-courses/#excel)</td><td>70</td><td>2</td><td>12</td></tr>
-<tr><td>[Power BI](/coddy-courses/#power-bi)</td><td>69</td><td>3</td><td>12</td></tr>
-<tr><td>[pandas for analytics](/coddy-courses/#pandas_analytics)</td><td>19</td><td>5</td><td>4</td></tr>
-<tr><td>[Intro to machine learning](/coddy-courses/#introduction_to_machine_learning)</td><td>18</td><td>6</td><td>3</td></tr>
-<tr><td>[NumPy fundamentals](/coddy-courses/#numpy_fundamentals)</td><td>18</td><td>4</td><td>3</td></tr>
-<tr><td>[Data manipulation in R](/coddy-courses/#data_manipulation_in_r)</td><td>14</td><td>4</td><td>3</td></tr>
-</tbody>
-</Table>
-
-**Chess: 3 series, 261 lessons (largest: Chess, 134)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Chess](/coddy-courses/#chess-for-beginners)</td><td>134</td><td>3</td><td>23</td></tr>
-<tr><td>[Chess tactics](/coddy-courses/#chess-tactics)</td><td>75</td><td>2</td><td>13</td></tr>
-<tr><td>[Chess endgames](/coddy-courses/#chess-endgames)</td><td>52</td><td>2</td><td>9</td></tr>
-</tbody>
-</Table>
-
-**Networking and security: 5 series, 243 lessons (largest: Cybersecurity, 83)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Cybersecurity](/coddy-courses/#cybersecurity)</td><td>83</td><td>3</td><td>14</td></tr>
-<tr><td>[Networking with the terminal](/coddy-courses/#networking_with_the_terminal)</td><td>47</td><td>9</td><td>8</td></tr>
-<tr><td>[IP addressing and subnetting](/coddy-courses/#ip_addressing_and_subnetting)</td><td>46</td><td>10</td><td>8</td></tr>
-<tr><td>[LAN labs](/coddy-courses/#lan_labs)</td><td>35</td><td>8</td><td>6</td></tr>
-<tr><td>[The OSI model](/coddy-courses/#the_osi_model)</td><td>32</td><td>8</td><td>6</td></tr>
-</tbody>
-</Table>
-
-**Data structures, algorithms and interview prep: 41 series, 421 lessons (largest: Coding problems, 32)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Coding problems](/coddy-courses/#coding_problems)</td><td>32</td><td>4</td><td>6</td></tr>
-<tr><td>[Coding problems, vol. 2](/coddy-courses/#coding_problems_volume_2)</td><td>25</td><td>4</td><td>5</td></tr>
-<tr><td>[Bit manipulation](/coddy-courses/#bit_manipulation)</td><td>17</td><td>3</td><td>3</td></tr>
-<tr><td>[AVL Tree (Data Structures)](/coddy-courses/#avl_tree__data_structures_series_10)</td><td>16</td><td>3</td><td>3</td></tr>
-<tr><td>[Dynamic programming](/coddy-courses/#dynamic_programming_101)</td><td>15</td><td>5</td><td>3</td></tr>
-<tr><td>[Recursion challenges](/coddy-courses/#recursion_challenges__master_the_recursive_thinking)</td><td>15</td><td>3</td><td>3</td></tr>
-<tr><td>[Doubly Linked List (Data Structures)](/coddy-courses/#doubly_linked_list__data_structures_series_6)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Graphs (Data Structures)](/coddy-courses/#graphs__data_structures_series_9)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Hash Tables (Data Structures)](/coddy-courses/#hash_tables__data_structures_series_4)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Heaps And Priority Queues (Data Structures)](/coddy-courses/#heaps_and_priority_queues__data_structures_series_7)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Linked List (Data Structures)](/coddy-courses/#linked_list__data_structures_series_5)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Tries (Data Structures)](/coddy-courses/#tries__data_structures_series_8)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Binary Tree (Data Structures)](/coddy-courses/#binary_tree__data_structures_series_3)</td><td>13</td><td>3</td><td>3</td></tr>
-<tr><td>[Stack (Data Structures)](/coddy-courses/#stack__data_structures_series_1)</td><td>13</td><td>3</td><td>3</td></tr>
-<tr><td>[Python interview series](/coddy-courses/#python_interview_series)</td><td>12</td><td>1</td><td>2</td></tr>
-<tr><td>[Queue (Data Structures)](/coddy-courses/#queue__data_structures_series_2)</td><td>12</td><td>3</td><td>2</td></tr>
-<tr><td>[Bubble sort](/coddy-courses/#bubble_sort)</td><td>11</td><td>3</td><td>2</td></tr>
-<tr><td>[Bellman Ford Algorithm (Graph Algorithms)](/coddy-courses/#bellman_ford_algorithm__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Breadth First Search (Graph Algorithms)](/coddy-courses/#breadth_first_search__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Counting Sort (DSA Series)](/coddy-courses/#counting_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Depth First Search (Graph Algorithms)](/coddy-courses/#depth_first_search__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Dijkstras Algorithm (Graph Algorithms)](/coddy-courses/#dijkstras_algorithm__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Heap Sort (DSA Series)](/coddy-courses/#heap_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Insertion Sort (DSA Series)](/coddy-courses/#insertion_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Kruskals Algorithm (Graph Algorithms)](/coddy-courses/#kruskals_algorithm__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Merge Sort (DSA Series)](/coddy-courses/#merge_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Prims Algorithm (Graph Algorithms)](/coddy-courses/#prims_algorithm__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Quick Sort (DSA Series)](/coddy-courses/#quick_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Radix Sort (DSA Series)](/coddy-courses/#radix_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Selection Sort (DSA Series)](/coddy-courses/#selection_sort__dsa_series)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Topological Sort (Graph Algorithms)](/coddy-courses/#topological_sort__graph_algorithms)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Interview Challenges I](/coddy-courses/#interview_coding_challenges__pack_i)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges II](/coddy-courses/#interview_coding_challenges__pack_ii)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges III](/coddy-courses/#interview_coding_challenges__pack_iii)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges IV](/coddy-courses/#interview_coding_challenges__pack_iv)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges IX](/coddy-courses/#interview_coding_challenges__pack_ix)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges V](/coddy-courses/#interview_coding_challenges__pack_v)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges VI](/coddy-courses/#interview_coding_challenges__pack_vi)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges VII](/coddy-courses/#interview_coding_challenges__pack_vii)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges VIII](/coddy-courses/#interview_coding_challenges__pack_viii)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[Interview Challenges X](/coddy-courses/#interview_coding_challenges__x)</td><td>3</td><td>1</td><td>1</td></tr>
-</tbody>
-</Table>
-
-**App and game development: 18 series, 1,312 lessons (largest: Unity, 280)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Unity](/coddy-courses/#unity)</td><td>280</td><td>4</td><td>47</td></tr>
-<tr><td>[Pygame](/coddy-courses/#pygame)</td><td>229</td><td>7</td><td>39</td></tr>
-<tr><td>[Flutter](/coddy-courses/#flutter)</td><td>219</td><td>7</td><td>37</td></tr>
-<tr><td>[Godot](/coddy-courses/#godot)</td><td>171</td><td>6</td><td>29</td></tr>
-<tr><td>[Arduino](/coddy-courses/#arduino)</td><td>134</td><td>6</td><td>23</td></tr>
-<tr><td>[Pygame Project: Hold The Keep](/coddy-courses/#pygame_project_hold_the_keep)</td><td>25</td><td>5</td><td>5</td></tr>
-<tr><td>[Roblox Game: Battlegrounds](/coddy-courses/#roblox_game_battlegrounds)</td><td>25</td><td>4</td><td>5</td></tr>
-<tr><td>[Roblox Game: Escape The Dark](/coddy-courses/#roblox_game_escape_the_dark)</td><td>25</td><td>4</td><td>5</td></tr>
-<tr><td>[Unity Game: Tower Defense](/coddy-courses/#unity_game_tower_defense)</td><td>25</td><td>4</td><td>5</td></tr>
-<tr><td>[Roblox Game: Factory Tycoon](/coddy-courses/#roblox_game_factory_tycoon)</td><td>22</td><td>4</td><td>4</td></tr>
-<tr><td>[Roblox Game: Tower Defense](/coddy-courses/#roblox_game_tower_defense)</td><td>22</td><td>4</td><td>4</td></tr>
-<tr><td>[Roblox Game: Endless Tower](/coddy-courses/#roblox_game_endless_tower)</td><td>21</td><td>4</td><td>4</td></tr>
-<tr><td>[Unity Game: Sky Lanes](/coddy-courses/#unity_game_sky_lanes)</td><td>21</td><td>5</td><td>4</td></tr>
-<tr><td>[Godot Game: Neon Circuit](/coddy-courses/#godot_game_neon_circuit)</td><td>20</td><td>5</td><td>4</td></tr>
-<tr><td>[Roblox Game: Disaster Survival](/coddy-courses/#roblox_game_disaster_survival)</td><td>20</td><td>4</td><td>4</td></tr>
-<tr><td>[Roblox Game: Pet Simulator](/coddy-courses/#roblox_game_pet_simulator)</td><td>20</td><td>4</td><td>4</td></tr>
-<tr><td>[Unity Game: Brick Breaker](/coddy-courses/#unity_game_brick_breaker)</td><td>19</td><td>4</td><td>4</td></tr>
-<tr><td>[Unity Game: Snake 3D](/coddy-courses/#unity_game_snake_3d)</td><td>14</td><td>4</td><td>3</td></tr>
-</tbody>
-</Table>
-
-**Guided projects: 24 series, 326 lessons (largest: 3D Card (Project), 31)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[3D Card (Project)](/coddy-courses/#3d_card__frontend_project)</td><td>31</td><td>5</td><td>6</td></tr>
-<tr><td>[Calculator Project Using Python](/coddy-courses/#calculator_project_using_python)</td><td>29</td><td>7</td><td>5</td></tr>
-<tr><td>[Coddy Profile Card Clone (Project)](/coddy-courses/#coddy_profile_card_clone__frontend_project)</td><td>26</td><td>5</td><td>5</td></tr>
-<tr><td>[Slider (Project)](/coddy-courses/#slider__frontend_project)</td><td>23</td><td>5</td><td>4</td></tr>
-<tr><td>[Netflix Signin Page Clone (Project)](/coddy-courses/#netflix_signin_page_clone__frontend_project)</td><td>19</td><td>4</td><td>4</td></tr>
-<tr><td>[Moving Clouds (Project)](/coddy-courses/#moving_clouds__htmlcssjs_project)</td><td>18</td><td>6</td><td>3</td></tr>
-<tr><td>[Image Accordion (Project)](/coddy-courses/#image_accordion__frontend_project)</td><td>17</td><td>4</td><td>3</td></tr>
-<tr><td>[Instagram Page Clone (Project)](/coddy-courses/#instagram_page_clone__frontend_project)</td><td>16</td><td>5</td><td>3</td></tr>
-<tr><td>[DOM Project Calculator](/coddy-courses/#dom_project__calculator)</td><td>14</td><td>4</td><td>3</td></tr>
-<tr><td>[Sidebar (Project)](/coddy-courses/#sidebar__frontend_project)</td><td>13</td><td>4</td><td>3</td></tr>
-<tr><td>[Bottom Navigation Bar (Project)](/coddy-courses/#bottom_navigation_bar__htmlcss_project)</td><td>12</td><td>2</td><td>2</td></tr>
-<tr><td>[Circular Progress Bar (Project)](/coddy-courses/#circular_progress_bar__frontend_project)</td><td>11</td><td>4</td><td>2</td></tr>
-<tr><td>[Quiz Generator (Project)](/coddy-courses/#quiz_generator__python_oop_project)</td><td>11</td><td>4</td><td>2</td></tr>
-<tr><td>[Social Media Search Project Python JSON Fundamentals](/coddy-courses/#social_media_search_project__python_json_fundamentals)</td><td>10</td><td>5</td><td>2</td></tr>
-<tr><td>[Solar Eclipse Animation (Project)](/coddy-courses/#solar_eclipse_animation__htmlcss_project)</td><td>10</td><td>2</td><td>2</td></tr>
-<tr><td>[Stopwatch (Project)](/coddy-courses/#stopwatch__htmlcssjs_project)</td><td>10</td><td>4</td><td>2</td></tr>
-<tr><td>[CSS Project Fancy Button](/coddy-courses/#css_project__fancy_button)</td><td>8</td><td>2</td><td>2</td></tr>
-<tr><td>[Register Login System Project](/coddy-courses/#register_login_system_project)</td><td>8</td><td>3</td><td>2</td></tr>
-<tr><td>[User Class (Project)](/coddy-courses/#user_class__oop_project)</td><td>8</td><td>2</td><td>2</td></tr>
-<tr><td>[Login Form (Project)](/coddy-courses/#login_form__htmlcss_project)</td><td>7</td><td>2</td><td>2</td></tr>
-<tr><td>[Random Fact Generator (Project)](/coddy-courses/#random_fact_generator__python_project)</td><td>7</td><td>2</td><td>2</td></tr>
-<tr><td>[Youtube Video Player (Project)](/coddy-courses/#youtube_video_player__html_project)</td><td>7</td><td>1</td><td>2</td></tr>
-<tr><td>[CSS Project Simple Loading Spinner](/coddy-courses/#css_project__simple_loading_spinner)</td><td>6</td><td>2</td><td>1</td></tr>
-<tr><td>[Currency Converter (Project)](/coddy-courses/#currency_converter__python_project)</td><td>5</td><td>1</td><td>1</td></tr>
-</tbody>
-</Table>
-
-**Short courses and challenge packs: 52 series, 781 lessons (largest: Make Games With Pygame, 41)**
-
-<Table caption="Table">
-<thead>
-<tr><th>Course</th><th>Lessons</th><th>Sections</th><th>Free-plan days</th></tr>
-</thead>
-<tbody>
-<tr><td>[Make Games With Pygame](/coddy-courses/#make_games_with_pygame)</td><td>41</td><td>5</td><td>7</td></tr>
-<tr><td>[30 Days Of Logic Building In Cpp](/coddy-courses/#30_days_of_logic_building_in_cpp)</td><td>31</td><td>4</td><td>6</td></tr>
-<tr><td>[30 Days Of Logic Building In Javascript](/coddy-courses/#30_days_of_logic_building_in_javascript)</td><td>31</td><td>4</td><td>6</td></tr>
-<tr><td>[Star pattern bootcamp](/coddy-courses/#star_pattern_bootcamp)</td><td>30</td><td>5</td><td>5</td></tr>
-<tr><td>[Clean Code Write Better Code Using Python](/coddy-courses/#clean_code__write_better_code_using_python)</td><td>28</td><td>7</td><td>5</td></tr>
-<tr><td>[Regex In Python](/coddy-courses/#regex_in_python)</td><td>28</td><td>7</td><td>5</td></tr>
-<tr><td>[Arrays In Cpp](/coddy-courses/#arrays_in_cpp)</td><td>26</td><td>8</td><td>5</td></tr>
-<tr><td>[Golang Challenges Level 1](/coddy-courses/#golang_challenges__level_1)</td><td>24</td><td>4</td><td>4</td></tr>
-<tr><td>[Cpp Standard Template Library](/coddy-courses/#cpp__standard_template_library)</td><td>23</td><td>7</td><td>4</td></tr>
-<tr><td>[Cpp File Handling](/coddy-courses/#cpp_file_handling)</td><td>23</td><td>6</td><td>4</td></tr>
-<tr><td>[Slices And Maps In Golang](/coddy-courses/#slices_and_maps_in_golang)</td><td>21</td><td>4</td><td>4</td></tr>
-<tr><td>[Beginner Challenges Practice Basic Concepts](/coddy-courses/#beginner_challenges__practice_basic_concepts)</td><td>20</td><td>5</td><td>4</td></tr>
-<tr><td>[Functions And Pointers In Golang](/coddy-courses/#functions_and_pointers_in_golang)</td><td>19</td><td>5</td><td>4</td></tr>
-<tr><td>[Into The Past Complete Beginner For Python Strings](/coddy-courses/#into_the_past__complete_beginner_for_python_strings)</td><td>19</td><td>6</td><td>4</td></tr>
-<tr><td>[Array Methods In Javascript](/coddy-courses/#array_methods_in_javascript)</td><td>18</td><td>5</td><td>3</td></tr>
-<tr><td>[Functions In Cpp Building Your Own Functions](/coddy-courses/#functions_in_cpp_building_your_own_functions)</td><td>18</td><td>4</td><td>3</td></tr>
-<tr><td>[Functions In C](/coddy-courses/#functions_in_c_)</td><td>17</td><td>4</td><td>3</td></tr>
-<tr><td>[Exception Handling In Python](/coddy-courses/#exception_handling_in_python)</td><td>16</td><td>4</td><td>3</td></tr>
-<tr><td>[Strings And Arrays In Java](/coddy-courses/#strings_and_arrays_in_java)</td><td>16</td><td>3</td><td>3</td></tr>
-<tr><td>[Cool Tags In HTML](/coddy-courses/#cool_tags_in_html)</td><td>15</td><td>7</td><td>3</td></tr>
-<tr><td>[CSS Flexbox The Complete Course](/coddy-courses/#css_flexbox__the_complete_course)</td><td>15</td><td>3</td><td>3</td></tr>
-<tr><td>[CSS Selectors](/coddy-courses/#css_selectors)</td><td>15</td><td>4</td><td>3</td></tr>
-<tr><td>[Cpp Pointers](/coddy-courses/#cpp_pointers)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Dictionary In Python](/coddy-courses/#dictionary_in_python)</td><td>14</td><td>3</td><td>3</td></tr>
-<tr><td>[Function Declarations In Javascript](/coddy-courses/#function_declarations_in_javascript)</td><td>14</td><td>4</td><td>3</td></tr>
-<tr><td>[Strings And Arrays In C](/coddy-courses/#strings_and_arrays_in_c)</td><td>14</td><td>2</td><td>3</td></tr>
-<tr><td>[Javascript DOM Methods](/coddy-courses/#javascript_dom_methods)</td><td>13</td><td>3</td><td>3</td></tr>
-<tr><td>[Python Iterators](/coddy-courses/#python_iterators)</td><td>13</td><td>4</td><td>3</td></tr>
-<tr><td>[Basics Of Classes And Objects In Csharp](/coddy-courses/#basics_of_classes_and_objects_in_csharp)</td><td>12</td><td>3</td><td>2</td></tr>
-<tr><td>[Basics Of Classes And Objects In Java](/coddy-courses/#basics_of_classes_and_objects_in_java)</td><td>12</td><td>3</td><td>2</td></tr>
-<tr><td>[File Handling In Python](/coddy-courses/#file_handling_in_python)</td><td>12</td><td>3</td><td>2</td></tr>
-<tr><td>[Python Decorators](/coddy-courses/#python_decorators)</td><td>12</td><td>3</td><td>2</td></tr>
-<tr><td>[Control Statements In Java](/coddy-courses/#control_statements_in_java)</td><td>11</td><td>4</td><td>2</td></tr>
-<tr><td>[File Handling In Java](/coddy-courses/#file_handling_in_java)</td><td>11</td><td>3</td><td>2</td></tr>
-<tr><td>[HTML/CSS Challenges Pack I](/coddy-courses/#htmlcss_challenges__pack_i)</td><td>11</td><td>3</td><td>2</td></tr>
-<tr><td>[Sets In Python](/coddy-courses/#sets_in_python)</td><td>11</td><td>2</td><td>2</td></tr>
-<tr><td>[API In Python](/coddy-courses/#api_in_python)</td><td>10</td><td>3</td><td>2</td></tr>
-<tr><td>[Temperature Converter Using Cpp](/coddy-courses/#temperature_converter_using_cpp)</td><td>10</td><td>3</td><td>2</td></tr>
-<tr><td>[How To Center Div Or Text Using CSS](/coddy-courses/#how_to_center_div_or_text_using_css)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Python JSON](/coddy-courses/#python_json)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Python Lambda Functions](/coddy-courses/#python_lambda_functions)</td><td>9</td><td>3</td><td>2</td></tr>
-<tr><td>[Python List Comprehension](/coddy-courses/#python_list_comprehension)</td><td>9</td><td>2</td><td>2</td></tr>
-<tr><td>[Ticky Parts Of Modern Javascript Es6p](/coddy-courses/#ticky_parts_of_modern_javascript_es6p)</td><td>9</td><td>2</td><td>2</td></tr>
-<tr><td>[Ccpp Structures](/coddy-courses/#ccpp_structures)</td><td>8</td><td>2</td><td>2</td></tr>
-<tr><td>[Email Validator Using Python](/coddy-courses/#email_validator_using_python)</td><td>8</td><td>3</td><td>2</td></tr>
-<tr><td>[Playing Cards Generator Text Based](/coddy-courses/#playing_cards_generator_text_based)</td><td>6</td><td>2</td><td>1</td></tr>
-<tr><td>[HTML Beginner Site](/coddy-courses/#html__beginner_site)</td><td>5</td><td>1</td><td>1</td></tr>
-<tr><td>[HTML/CSS Challenges Pack II](/coddy-courses/#htmlcss_challenges__pack_ii)</td><td>5</td><td>1</td><td>1</td></tr>
-<tr><td>[HTML/CSS Challenges Pack III](/coddy-courses/#htmlcss_challenges__pack_iii)</td><td>5</td><td>1</td><td>1</td></tr>
-<tr><td>[Simple Character Counter Using Cpp](/coddy-courses/#simple_character_counter_using_cpp)</td><td>5</td><td>1</td><td>1</td></tr>
-<tr><td>[SQL Challenges Pack 1](/coddy-courses/#sql_challenges_pack_1)</td><td>3</td><td>1</td><td>1</td></tr>
-<tr><td>[SQL Challenges Pack 2](/coddy-courses/#sql_challenges_pack_2)</td><td>3</td><td>1</td><td>1</td></tr>
-</tbody>
-</Table>
-
-Counts are pages, not hours, and the free-plan days assume you pass each challenge first time. Coddy changes the catalogue, so re-count before quoting it.
+Counts are pages, not hours, and the free-plan days assume you pass each challenge first time. Coddy changes the catalogue, so re-count before quoting it. Coddy's own catalogue page read "140 Free Interactive Courses" when we looked on 21 Nov 2026 and says 141 now.
 
 ## FAQ
 

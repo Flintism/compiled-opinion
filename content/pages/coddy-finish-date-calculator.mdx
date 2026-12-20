@@ -1,13 +1,15 @@
 ---
 type: "tool"
-title: "When will I finish my Coddy course?"
-seoTitle: "When will I finish? Coddy course finish-date calculator"
-description: "Pick any of Coddy's 185 courses and how often you study. See your finish date on the free plan and on Plus, and whether paying would actually save you time."
+title: "Coddy finish-date calculator: when will you finish a course?"
+seoTitle: "Coddy finish-date calculator: Free vs Plus dates"
+short: "Finish-date calculator"
+description: "Pick a Coddy course and how often you study to see your finish date on Free and on Plus, and whether paying would save you any time."
+ogKicker: "Free vs Plus finish dates"
 datePublished: "2026-11-28"
 dateModified: "2026-12-20"
 changelog:
   - date: "2026-12-20"
-    text: "Stated the one-energy-per-lesson-page assumption as an upper bound, removed a repeated refill note, and fixed the energy wording."
+    text: "Rebuilt the calculator. Energy is now described the way Coddy's help centre does (per passed challenge or finished quiz), Plus cost reads the dated price list, and a static example table works without JavaScript."
   - date: "2026-11-29"
     text: "Energy described precisely: six at a time, one back every four hours; finish dates assume one six-lesson sitting a day."
   - date: "2026-11-28"
@@ -22,61 +24,64 @@ related:
   - slug: "is-coddy-free"
     why: "What the free plan covers, and the energy cap"
   - slug: "coddy-courses"
-    why: "TODO(step1): short reason"
+    why: "Look up any course's lesson count before you pick one"
 products:
   - "coddy"
 primaryProduct: "coddy"
 ---
 
-{/* TODO(step1): proof line dropped from the old page head (move its facts into the body or changelog): Built on 185 Coddy courses counted, 11 of its claims checked, and prices re-checked 28 Nov 2026. How I test */}
+<Answer>Choose one of Coddy’s courses and how often you study, and this calculator gives your finish date on the Free plan and on Plus. In our model the two dates only differ when you can do more than six lesson pages in a sitting.</Answer>
 
-<Answer>Estimate when you’ll finish a Coddy course on Free or Plus. The calculator assumes one study session a day and six energy at the start of each Free session.</Answer>
+<Verdict title="Short answer">
 
-<Verdict>
-
-**At six lesson pages or fewer per session, this model shows the same date on Free and Plus.** Your result depends on your pace and how often you study.
+**At six lesson pages or fewer per sitting, Free and Plus give the same date.** Plus only pulls the date in when you want to go faster than Free’s energy allows.
 
 </Verdict>
 
-{/* TODO(phase 3): calculator */}
+<FinishDateCalculator />
 
-<p className="datastamp">The calculator needs JavaScript. For a rough Free estimate, divide the course’s lesson count by the number of lessons you finish in one sitting (up to six in this estimate), then round up to get study days.</p>
+<noscript><p className="datastamp">The calculator needs JavaScript. For a rough Free estimate, divide the course’s lesson count by the number of lessons you finish in one sitting (up to six in this estimate), then round up to get study days. The table below shows three examples.</p></noscript>
 
-## How the dates are worked out
+## Finish dates for three popular courses
 
-The calculator counts forward from today using a fixed pattern of study days. It counts catalogue lesson pages, not the number of activities that use energy.
+<FinishDateExamples />
 
--   **Free:** the estimate uses six energy per sitting or your study pace, whichever is lower. A Free account had a maximum of six in the 19 November 2026 test. <Source href="https://coddy.tech/help/energy">Coddy says</Source> one energy refills every four hours, up to your account’s maximum. The calculator does not count refills inside a sitting, and sessions split across a day can give a different result.
+These are the calculator’s own numbers for [Python](/coddy-courses/#python), [JavaScript](/coddy-courses/#javascript) and [HTML](/coddy-courses/#html). Free takes longer because it stops at six lesson pages a sitting. Check any other course in [the course list](/coddy-courses/).
+
+## How are the dates worked out?
+
+The calculator counts forward from today through a fixed pattern of study days. It counts catalogue lesson pages, not the activities that spend energy.
+
+-   **Energy:** <Source href="https://coddy.tech/help/energy">Coddy’s help centre</Source> (checked 20 Dec 2026) says energy is used when you pass a challenge or finish a quiz, not for each lesson page. We treat every lesson page as one energy anyway. That overstates energy use on reading-only pages, so your real date may come sooner.
+-   **Free:** the estimate uses six energy per sitting or your study pace, whichever is lower. Six is our own measurement of a Free account’s maximum on 19 Nov 2026; Coddy does not publish one. Coddy says one energy refills every four hours. The calculator does not count refills inside a sitting, so a sitting split across a day can give a different result.
 -   **Plus:** Coddy says Plus has no energy limit. The estimate uses your selected pace.
--   **Cost of Plus:** the number of months until the Plus finish date, at $9.99 a month. That is [Coddy's USD web price](/coddy-price-history/), checked on 28 November 2026; prices differ by country and in the apps.
+-   **Cost of Plus:** the months until the Plus finish date, times the monthly price. That is [Coddy’s US web price](/coddy-price-history/), checked on 28 Nov 2026. Prices differ by country and in the apps.
 
-{/* TODO(step1): diagram not ported. Example: you start with 6 energy, six passed lessons take it to 0, then one comes back every four hours, so it is full again 24 hours later. Failed runs cost nothing. */}
+## Is paying for Plus worth it for finishing sooner?
 
-## Why the answer is often "don't pay"
+Often not. If you regularly finish a sitting without running out of energy, removing the cap saves you nothing. Try Free first and see what stops you.
 
-If you regularly finish a session without running out of energy, paying to remove the cap may not save you time. Try Free first and see what stops you.
+[Plus also removes ads and opens full quizzes](/coddy-plus-vs-pro/). Weigh those benefits separately from the finish date.
 
-[Plus also removes ads and opens full quizzes](/coddy-plus-vs-pro/). Consider those benefits separately from the finish-date estimate.
+## What does the calculator leave out?
 
-## What it does not count
-
-<Table caption="Table">
+<Table caption="What the estimate does not count">
 <thead>
 <tr><th>Not counted</th><th>Effect on your real date</th></tr>
 </thead>
 <tbody>
-<tr><td>Energy use for each activity</td><td>Theory uses none; a quiz and a challenge can each cost energy. You may finish sooner or later than shown.</td></tr>
+<tr><td>Energy use per activity</td><td>Theory pages use none; a passed challenge or a finished quiz does. You may finish sooner or later than shown.</td></tr>
 <tr><td>Watching an ad for energy, in the phone apps</td><td>Free could go faster than shown</td></tr>
 <tr><td>Days you skip, and streak freezes</td><td>You will finish later than shown</td></tr>
 <tr><td>Quizzes and practice outside the course</td><td>Not part of the lesson count</td></tr>
 </tbody>
 </Table>
 
-The lesson counts come from the [18 November 2026 course catalogue](/coddy-courses/). See [how Coddy Free uses energy](/is-coddy-free/).
+Lesson counts come from our [18 November 2026 count of Coddy’s catalogue](/coddy-courses/). [How Coddy Free uses energy](/is-coddy-free/) has the details.
 
 <Receipt rows={[
   ["Counted", "Lessons in all 185 course series, catalogue crawl of 18 Nov 2026"],
-  ["Tested", "The free plan's 6-energy cap, free account, 19 Nov 2026"],
-  ["Assumed", "One energy per catalogue lesson page. That overstates the time, because theory pages cost nothing, but a finished lesson quiz can use an extra energy."],
-  ["Not modelled", "The phone app's watch-an-ad energy, streak freezes, sick days"],
+  ["Tested", "The free plan’s 6-energy cap, free account, 19 Nov 2026"],
+  ["Assumed", "One energy per catalogue lesson page. Coddy’s help centre says energy goes on passed challenges and finished quizzes, so this overstates use on reading-only pages."],
+  ["Not modelled", "The phone app’s watch-an-ad energy, streak freezes, sick days"],
 ]} />
