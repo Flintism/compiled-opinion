@@ -36,6 +36,16 @@ try {
         assert.ok(await page.locator(':focus').evaluate((el) => document.querySelector('#content').contains(el)));
       }
     });
+    await check('Header: nothing overlaps or leaves the screen', async () => {
+      await visit('/coddy-vs-scrimba/');
+      const boxes = await page.locator('header.site > *, header.site nav a').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { name: el.textContent.trim() || el.className, l: r.left, r: r.right, t: r.top, b: r.bottom, nav: !!el.closest('nav') && el.tagName === 'A' }; }));
+      const vw = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const a of boxes) assert.ok(a.l >= 0 && a.r <= vw + 0.5, `${a.name} leaves the screen`);
+      const spill = await page.locator('header.site nav a').evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
+      assert.deepEqual(spill, [], 'label text spills out of its link');
+      const peers = (a, b) => a.nav === b.nav;  // compare links with links, header children with header children
+      for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) if (peers(a, b) && a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) assert.fail(`${a.name} overlaps ${b.name}`);
+    });
     await check('Disclosure fills in after load, outside the server HTML, without moving the page', async () => {
       for (const route of ['/', '/coddy-review/']) {
         const raw = await (await fetch(origin + route)).text();
