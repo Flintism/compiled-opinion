@@ -93,7 +93,9 @@ export default async function Page({ params }: Props) {
   const showToc = !home && fm.type !== 'hub' && tocItems.length >= 3;
   const names = fm.products?.map((p) => productName[p]);
   const mobile = fm.primaryProduct && !['comparison', 'alternatives'].includes(fm.type) ? fm.primaryProduct : undefined;
-  const hubPages = fm.type === 'hub' ? allPages().filter((p) => frontmatter(p).hub === slug) : [];
+  // /guides/ lists every guide; other hubs list their own spokes.
+  const listed = (p: Page) => (slug === 'guides' ? !['home', 'legal', 'hub'].includes(frontmatter(p).type) && !frontmatter(p).noindex : frontmatter(p).hub === slug);
+  const hubPages = fm.type === 'hub' ? allPages().filter(listed) : [];
 
   return (
     <Shell path={`/${slug ? `${slug}/` : ''}`} section={fm.hub ?? slug}>

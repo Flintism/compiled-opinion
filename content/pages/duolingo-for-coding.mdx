@@ -2,10 +2,13 @@
 type: "comparison"
 title: "Duolingo for coding: what the comparison gets right"
 seoTitle: "Duolingo for coding: does the model work?"
-description: "Duolingo has no coding course I could find. Coddy copies its model: short units, streaks, an energy cap. What that helps with, and where it stops."
+short: "Duolingo for coding"
+description: "Duolingo has no coding course we could find. Coddy copies its model: short units, streaks, an energy cap. What that habit loop helps with, and where it stops."
 datePublished: "2026-11-24"
 dateModified: "2026-12-20"
 changelog:
+  - date: "2026-12-20"
+    text: "Rewritten for two authors. Linked the Compare hub and the finish-date calculator, and added a \"fits you if\" line for each side. Removed the free-plan and timeline FAQ entries, which belong on Is Coddy free and How long to learn Python."
   - date: "2026-12-20"
     text: "The \"Duolingo for coding\" and \"Works offline\" quotes are on Coddy's Google Play listing, not the App Store; corrected. Added Coddy's apps page, which says the apps cache current lessons. Energy is described as 6 at a time. Removed untested statements about Duolingo."
   - date: "2026-11-29"
@@ -22,9 +25,9 @@ related:
   - slug: "coddy-vs-mimo"
     why: "The two phone-first apps, side by side"
   - slug: "how-long-to-learn-python"
-    why: "TODO(step1): short reason"
+    why: "A realistic timeline if you study a little every day"
   - slug: "coddy-review"
-    why: "My full verdict after testing it"
+    why: "Our full verdict after testing Coddy"
 products:
   - "coddy"
 faq:
@@ -34,41 +37,37 @@ faq:
     a: "On mechanics, yes: short units, streaks, XP, leaderboards and an energy cap. On subject, no. You type and run code instead of tapping translations, and that is harder to gamify."
   - q: "Is Duolingo good for learning to code?"
     a: "Duolingo has no coding course. The habit mechanics carry over well. The teaching method carries over badly, because programming means building and debugging, and multiple-choice exercises ask you to recognise answers rather than write them."
-  - q: "How long does the Duolingo approach take?"
-    a: "An estimate: about 37 days for Coddy's 219-lesson Python course at six lesson pages a day, counting one energy per page. Theory pages use none and a quiz can use an extra one, so the real figure varies. That covers syntax and basics; it won't make you job-ready."
-  - q: "Is Coddy free like Duolingo?"
-    a: "Mostly: every course and certificate is free, with ads and an energy cap. I did not test Duolingo."
+
+ogKicker: "Does the streak model teach code?"
 ---
 
-<Answer>Coddy's [Google Play listing](https://play.google.com/store/apps/details?id=tech.coddy.coddyapp) says "Think of it as Duolingo for coding." The label fits the habit mechanics; below I split those from the learning.</Answer>
+{/* TODO(owner): the test record under "Where does the model break?" says "We tested ... on 19 Nov 2026". Say which author ran it. */}
+
+<Answer>Duolingo has no coding course, so "Duolingo for coding" names a design pattern. Coddy's Google Play listing says "Think of it as Duolingo for coding." The habit mechanics carry over well. The teaching method does not, because programming needs building and debugging.</Answer>
 
 <Verdict>
 
-**The model helps you start. It does little to help you finish.** Short units, a streak and instant feedback are good at getting a beginner to open the app again the next day.
+**The model helps you start. It does little to help you finish.** Short units, a streak and instant feedback get a beginner to open the app again the next day.
 
-It can't turn showing up into depth. Programming needs building, debugging and projects, and those don't fit into three-minute taps.
-
-<AffiliateLink className="cta" product="coddy" placement="duolingo-for-coding-cta2" href="/onboard">Start free, no card</AffiliateLink>
+It cannot turn showing up into depth. Programming needs building, debugging and projects, and those do not fit into three-minute taps.
 
 </Verdict>
 
 <KeyNums>
-<KeyNum value="185">course series in Coddy's catalogue</KeyNum>
+<KeyNum value="185">course series in our Coddy catalogue count</KeyNum>
 <KeyNum value="10,818">lesson pages behind them</KeyNum>
 <KeyNum value="219">lessons in the Python course alone</KeyNum>
 <KeyNum value="6">energy at a time, free</KeyNum>
-<p className="kn-source">Catalogue counted 18 Nov 2026; energy cap measured 19 Nov 2026.</p>
+<p className="kn-source">Catalogue counted 18 Nov 2026 (Coddy itself states 141 interactive courses); energy cap measured 19 Nov 2026; Python lessons per Coddy's Python landing page, 20 Dec 2026.</p>
 </KeyNums>
 
-<p className="datastamp">**Why trust this page.** Coddy's limits come from my free-account test on 19 November 2026; its catalogue was counted on 18 November 2026. Coddy's Google Play listing was read on 20 December 2026.<br /> [The method](/about/#method).</p>
+## Is there a Duolingo for coding?
 
-## Duolingo does not teach coding
+Duolingo teaches languages, maths, music and chess. We found no programming course on [its site](https://blog.duolingo.com/new-subjects/) (read 20 December 2026).
 
-Duolingo teaches languages, maths, music and chess. I found no programming course on [its site](https://blog.duolingo.com/new-subjects/) (read 20 December 2026).
+Coddy is the most literal borrower. Its [Google Play listing](https://play.google.com/store/apps/details?id=tech.coddy.coddyapp) says, in the first paragraph: **"Think of it as Duolingo for coding."** It goes on to list streaks, XP, badges and leaderboards. For phone-first alternatives, see [Coddy vs Mimo](/coddy-vs-mimo/) and the wider [Coddy alternatives](/coddy-alternatives/).
 
-So "Duolingo for coding" names a design pattern, with no Duolingo curriculum behind it. Coddy is the most literal borrower. Its Google Play listing says, in the first paragraph: **"Think of it as Duolingo for coding."** It goes on to list streaks, XP, badges and leaderboards.
-
-## What transfers from Duolingo, and what doesn't [#what-transfers-from-duolingo-and-what-doesn-39-t]
+## What transfers from Duolingo, and what does not? [#what-transfers-from-duolingo-and-what-doesn-39-t]
 
 <Table caption="The Duolingo pattern applied to code">
 <thead>
@@ -77,18 +76,18 @@ So "Duolingo for coding" names a design pattern, with no Duolingo curriculum beh
 <tbody>
 <tr><td>Short units</td><td>Yes</td><td>A lesson takes a few minutes, so starting is cheap</td></tr>
 <tr><td>Immediate feedback</td><td>Yes</td><td>The editor runs your program and shows the tests before you lose interest</td></tr>
-<tr><td>A fixed path</td><td>Yes</td><td>You don't have to decide what to learn next, which is where beginners often stall</td></tr>
+<tr><td>A fixed path</td><td>Yes</td><td>You do not have to decide what to learn next, which is where beginners often stall</td></tr>
 <tr><td>A free entry point</td><td>Yes</td><td>Coddy asks for no card to start</td></tr>
 <tr><td>A visible streak</td><td>Partly</td><td>It gets you to sit down but teaches nothing. You can keep a 100-day streak and still be unable to build anything</td></tr>
 <tr><td>Pick-the-answer exercises</td><td>No</td><td>Choosing a correct answer is not writing one. A coding challenge asks you to write code and fix it when the tests fail</td></tr>
-<tr><td>Automatic marking</td><td>Partly</td><td>Tests don't see readability, structure or missed edge cases</td></tr>
+<tr><td>Automatic marking</td><td>Partly</td><td>Tests do not see readability, structure or missed edge cases</td></tr>
 <tr><td>The energy cap</td><td>No</td><td>6 energy at a time on free ([how energy works](/is-coddy-free/)): enough to finish a course eventually, not to immerse yourself</td></tr>
 </tbody>
 </Table>
 
-## How Coddy implements the model
+## How does Coddy implement the model?
 
-<Table caption="Coddy's version of the Duolingo mechanics, from my free-account test on 19 November 2026.">
+<Table caption="Coddy's version of the Duolingo mechanics, from our free-account test on 19 November 2026.">
 <thead>
 <tr><th>Mechanic</th><th>Coddy's version</th></tr>
 </thead>
@@ -102,38 +101,36 @@ So "Duolingo for coding" names a design pattern, with no Duolingo curriculum beh
 
 The catalogue is bigger than the pattern suggests: 185 course series and 10,818 lesson pages, counted on 18 November 2026 ([the catalogue](/coddy-courses/)). Python alone is 219 lessons ([what the course covers](/is-coddy-good-for-python/)).
 
-## Where the model breaks
+## Where does the model break?
 
 First, how it feels. In one Reddit thread from August 2026, a learner gave up after a month because the lessons felt forced ([quoted in the Python review](/is-coddy-good-for-python/)).
 
-Second, Coddy's own pages disagree with each other and with my test.
+Second, Coddy's own pages disagree with each other and with our test.
 
-<Claim says={"\"Works offline - learn anywhere\""} where="Google Play listing, read 20 Dec 2026" saw={<>Coddy's help centre says there is no offline mode, while its <Source href="https://coddy.tech/apps">apps page</Source> says the apps cache your current lessons. I tested online, so I can't settle it.</>} tone="neutral" label="TODO(step1): verdict label">
+<Claim says={"\"Works offline - learn anywhere\""} where="Google Play listing, read 20 Dec 2026" saw={<>Coddy's help centre says there is no offline mode, while its <Source href="https://coddy.tech/apps">apps page</Source> says the apps cache your current lessons. We tested online, so we cannot settle it.</>} tone="warn" label="Sources disagree">
 </Claim>
 
-Coddy also says its AI tutor, Bugsy, won't solve an unsolved challenge for you. On my free account on 19 November 2026 it did, twice ([details](/coddy-claims/)).
+Coddy also says its AI tutor, Bugsy, will not solve an unsolved challenge for you. We tested Coddy's free plan with one free account on 19 November 2026, and it did, twice ([details](/coddy-claims/)).
 
 <div className="surprise" role="note">
 
-**Surprise:** that hurts this model most. The Duolingo loop depends on you producing the answer, and if the tutor writes it for you, you're just watching.
+**Surprise:** that hurts this model most. The Duolingo loop depends on you producing the answer, and if the tutor writes it for you, you are just watching.
 
 </div>
 
-So the routine below keeps the habit and limits the tutor.
-
-## A routine that keeps the habit
+## What routine keeps the habit and builds skill?
 
 The pattern works as a primer and badly as a whole curriculum.
 
-1.  **Do one lesson a day, and stop.** Six energy is a ceiling, not a target.
+1.  **Do one lesson a day, and stop.** Six energy is a ceiling, not a target. [See your finish date](/coddy-finish-date-calculator/?course=python) at a few lessons a day.
 2.  **Then write ten lines of your own code.** No lesson, no tests, no hints.
 3.  **Keep one project alive.** Something you want to build.
 4.  **Ask for a hint, not an answer** ([the longer version](/learn-to-code-with-ai/)).
 5.  **Re-test yourself weekly.** Rewrite last week's challenge from memory. If you cannot, the streak is measuring the wrong thing.
 
-## Who the model suits
+## Who does the model suit?
 
-<Table caption="Table">
+<Table caption="Does the Duolingo-style model fit you?">
 <thead>
 <tr><th>Your situation</th><th>Does it fit?</th></tr>
 </thead>
@@ -147,15 +144,26 @@ The pattern works as a primer and badly as a whole curriculum.
 </tbody>
 </Table>
 
-<p className="handoff">**Prices:** Plus at $9.99 a month removes the energy cap (checked 28 November 2026). [Full breakdown](/coddy-plus-vs-pro/)</p>
+<PickIf name="Coddy">
 
-I wouldn't pay early. For the one-lesson-a-day routine here, the free plan is all you need ([when paying makes sense](/is-coddy-free/)).
+-   You want short daily lessons on a phone, free
+-   You have never finished a course and need a low-effort start
+-   You will add your own projects on top
 
-<AffiliateLink className="cta" product="coddy" placement="duolingo-for-coding-cta3" href="/onboard">Start free, no card</AffiliateLink>
+</PickIf>
 
-[**How long would a daily habit take to finish a course?**](/coddy-finish-date-calculator/?course=python): See your finish date at a few lessons a day.
+<PickIf name="a project-first course">
 
-[Coddy vs Mimo](/coddy-vs-mimo/) compares two app-style free tiers.
+-   You want to build something real within weeks
+-   The streak and energy mechanics put you off (see [Coddy alternatives](/coddy-alternatives/))
+
+</PickIf>
+
+We would not pay early. For the one-lesson-a-day routine here, the free plan is all you need. Plus at <Price plan="plus" period="monthly" /> a month removes the energy cap (US web price, checked 28 Nov 2026); [Plus vs Pro](/coddy-plus-vs-pro/) has the full breakdown.
+
+<CtaCard product="coddy" placement="duolingo-for-coding-cta" href="/onboard" title="Start Coddy's free plan">
+Try the one-lesson-a-day routine before you pay for anything. The free plan has a daily energy limit.
+</CtaCard>
 
 ## FAQ
 

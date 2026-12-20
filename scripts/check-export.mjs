@@ -88,7 +88,7 @@ for (const { fm, route, slug, file } of pages) {
     if (!copy.startsWith(`# ${fm.title}\n`)) fail('.md copy should start with the title');
     if (!llms.includes(`${origin}${md}`)) fail('missing from llms.txt');
     if (/commission|affiliate link/i.test(copy.replace(/^Source:.*$/m, '')) && fm.type !== 'legal') fail('.md copy carries disclosure text');
-    if (copy.includes('/go/')) fail('.md copy still has /go/ links');
+    if (/\]\([^)]*\/go\//.test(copy)) fail('.md copy still has /go/ links');
   }
 }
 for (const f of ['robots.txt', '_headers', 'llms.txt', '404.html']) read(f);

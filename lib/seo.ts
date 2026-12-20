@@ -75,7 +75,7 @@ export function jsonLd(page: Page, hubPages: Page[]) {
       about: fm.products?.map((p) => ({ '@type': 'Thing', name: productName[p], url: productUrl[p] })),
     });
   }
-  if (fm.type === 'alternatives') graph.push({ ...list((fm.related ?? []).map((r) => ({ name: r.why, url: urlOf(r.slug) }))), ...id('#list') });
+  if (fm.type === 'alternatives' && fm.options) graph.push({ ...list(fm.options.map((o) => ({ name: o.name, url: `${url}#${o.anchor}` }))), ...id('#list') });
   if (fm.type === 'tool') graph.push({ '@type': 'WebApplication', ...id('#app'), name: fm.title, url, applicationCategory: 'EducationalApplication', operatingSystem: 'Any', isAccessibleForFree: true });
   if (fm.type === 'hub') graph.push({ ...list(hubPages.map((p) => ({ name: frontmatter(p).title, url: urlOf(slugOf(p)) }))), ...id('#list') });
   if (fm.faq) {

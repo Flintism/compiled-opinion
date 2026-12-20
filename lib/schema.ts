@@ -20,6 +20,8 @@ export const pageSchema = z.strictObject({
   related: z.array(z.strictObject({ slug: z.string(), why: z.string() })).length(3).optional(),
   products: z.array(product).optional(),
   primaryProduct: product.optional(),
+  /** Alternatives pages: the options compared, in page order; `anchor` is the section id that covers each. Feeds the ItemList. */
+  options: z.array(z.strictObject({ name: z.string(), anchor: z.string() })).min(2).optional(),
   faq: z.array(z.strictObject({ q: z.string(), a: z.string() })).min(3).max(6).optional(),
   ogKicker: z.string().optional(),
   noindex: z.boolean().optional(),
