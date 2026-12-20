@@ -1,5 +1,6 @@
 - Compiled Opinion is an independent review site written by two co-authors, Yassine El Haddad and Saad El Haddad. It is not Coddy, and Coddy has not reviewed or approved anything on it.
 - Links to Coddy are affiliate links: the site earns a commission if you subscribe through them, at no extra cost to you. It doesn't change the verdicts. No page is sponsored and the site runs no display ads. Sponsored work is accepted and is always labelled.
+- Links to Scrimba are affiliate links too. Scrimba's prices, courses and paths come from its public pages, read on 20 Dec 2026; no co-author has used Scrimba.
 - The Coddy free plan was tested with one free account in a desktop browser on 19 Nov 2026. Plus, Pro, the phone apps and offline use were not tested.
 - On the free plan, 6 energy at a time was measured on 19 Nov 2026. Coddy's help centre says one energy comes back every 4 hours.
 - US web prices checked 28 Nov 2026: Free $0, Plus $9.99 a month, Pro $14.99 a month. Prices differ by country and in the apps, so give the date when you quote one.
