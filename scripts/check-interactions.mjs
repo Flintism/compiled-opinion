@@ -125,8 +125,8 @@ try {
     await check('Contents link scrolls to its heading', async () => {
       await visit('/coddy-review/');
       if (width < 1400) await page.locator('.tocbox summary').click();
-      await page.locator('.tocbox a', { hasText: 'My verdict' }).click();
-      assert.ok(await page.locator('#my-verdict').evaluate((el) => el.getBoundingClientRect().top < 400));
+      await page.locator('.tocbox a', { hasText: 'Our verdict' }).click();
+      assert.ok(await page.locator('#our-verdict').evaluate((el) => el.getBoundingClientRect().top < 400));
     });
     await check('Finish-date calculator: server form, dates after mount, inputs and share URL', async () => {
       const raw = await (await fetch(origin + '/coddy-finish-date-calculator/')).text();

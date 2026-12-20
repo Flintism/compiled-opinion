@@ -10,7 +10,7 @@ export const pageSchema = z.strictObject({
   title: z.string().min(1),
   seoTitle: z.string().max(60),
   /** Breadcrumb and card label; falls back to title. */
-  short: z.string().max(32).optional(),
+  short: z.string().min(1).max(32),
   description: z.string().min(120).max(160),
   datePublished: date,
   dateModified: date,

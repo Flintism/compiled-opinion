@@ -14,7 +14,7 @@ export function labelOf(slug: string) {
   const page = source.getPage(slug ? [slug] : []);
   if (!page) return slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
   const fm = page.data as unknown as PageFrontmatter;
-  return fm.short ?? fm.title;
+  return fm.short;
 }
 export const frontmatter = (page: Page) => page.data as unknown as PageFrontmatter;
 
