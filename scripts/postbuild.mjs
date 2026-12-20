@@ -36,5 +36,5 @@ const lists = sections.map(([key, name]) => {
 }).filter(Boolean);
 const home = pages.find(({ slug }) => slug === '');
 const intro = readFileSync('content/llms-intro.md', 'utf8').trim();
-writeFileSync('out/llms.txt', `# ${site.name}\n\n> ${home.fm.description}\n\nBase URL: ${origin}/\n\n${intro}\n\n${lists.join('\n\n')}\n`);
+writeFileSync('out/llms.txt', `# ${site.name}\n\n> ${home.fm.description}\n\nBase URL: ${origin}/\n\n${intro}\n\n${lists.join('\n\n')}\n\n## Data\n\n- [Coddy facts (JSON)](${origin}/coddy-facts.json): the dated facts table from /coddy-facts/, with sources\n`);
 writeFileSync('out/robots.txt', `User-agent: *\nAllow: /\nDisallow: /go/\n\nSitemap: ${origin}/sitemap.xml\n`);

@@ -1,1 +1,5 @@
-{ "checkedAt": null, "courses": [] }
+{
+  "_rule": "A course is listed only if its rating is 4.5 or higher, it has at least 500 ratings, it was updated within the last 18 months, and its curriculum matches the page that shows it. Each course: id, url (the exact tracking link from the partner dashboard), title, instructor, hours, rating, ratings, updated, checkedAt.",
+  "checkedAt": null,
+  "courses": []
+}

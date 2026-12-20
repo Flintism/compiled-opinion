@@ -15,7 +15,7 @@ export const site = {
   ],
   // Copy for the phone bar, per product (device-aware wording is phase 3).
   cta: {
-    coddy: { title: 'Coddy’s free plan', text: 'No card · every course open', label: 'Start free', path: '/onboard' },
+    coddy: { title: 'Coddy’s free plan', text: 'No card · every course open', label: 'Get Coddy’s free app', path: '/onboard' },
     scrimba: { title: 'Scrimba’s free lessons', text: 'Try one in your browser', label: 'Try a lesson', path: '/' },
     udemy: { title: 'Udemy', text: '', label: 'See the course', path: '/' },
   },

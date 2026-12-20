@@ -8,7 +8,7 @@ import { remarkGfm, remarkHeading } from 'fumadocs-core/mdx-plugins';
 import { pageSchema } from '../lib/schema.ts';
 import { MERCHANT_HOSTS } from '../lib/affiliates.ts';
 
-const COMPONENTS = new Set(['Answer', 'Verdict', 'KeyNums', 'KeyNum', 'Claim', 'Table', 'ProsCons', 'PickIf', 'Price', 'Receipt', 'AffiliateLink', 'CtaCard', 'Source', 'Faq', 'CourseIndex', 'FinishDateCalculator', 'FinishDateExamples']);
+const COMPONENTS = new Set(['Answer', 'Verdict', 'KeyNums', 'KeyNum', 'Claim', 'Table', 'ProsCons', 'PickIf', 'Price', 'Receipt', 'AffiliateLink', 'CtaCard', 'Source', 'Faq', 'CourseIndex', 'FinishDateCalculator', 'FinishDateExamples', 'CoddyFacts', 'UdemyPick']);
 let failed = 0;
 
 for (const file of process.argv.slice(2)) {
