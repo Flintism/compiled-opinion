@@ -1,3 +1,13 @@
+'use client';
+
+import type { ComponentProps } from 'react';
+
+// The original homepage is an HTML route handler, not a Next.js page.
+// Use a document navigation rather than requesting a Flight prefetch.
+export function DocsHomeLink({ href: _href, ...props }: ComponentProps<'a'>) {
+  return <a {...props} href={`${process.env.NEXT_PUBLIC_SITE_BASE_PATH || ''}/`}><Brand /></a>;
+}
+
 export function Brand() {
   return (
     <span className="brand-lockup">

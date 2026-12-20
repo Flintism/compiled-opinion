@@ -2,13 +2,18 @@
   "name": "compiled-opinion",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/finalize-original-export.mjs",
     "import:original": "node scripts/import-original.mjs",
     "typecheck": "tsc --noEmit",
-    "check:export": "node scripts/check-export.mjs"
+    "check:export": "node scripts/check-export.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:interactions": "node scripts/check-interactions.mjs",
+    "serve:export": "node scripts/serve-export.mjs"
   },
   "dependencies": {
     "fumadocs-core": "16.20.5",
@@ -24,6 +29,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
     "tailwindcss": "^4.2.0",
     "typescript": "^5.9.0"
   }

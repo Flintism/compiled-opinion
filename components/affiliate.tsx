@@ -1,9 +1,15 @@
 import Link from 'next/link';
 
+export function ReferralStatus() {
+  return process.env.CODDY_AFFILIATE_REF?.trim()
+    ? 'We may earn a commission if you buy through a Coddy referral link.'
+    : 'The Coddy links in these guides do not use an affiliate referral code.';
+}
+
 export function AffiliateDisclosure() {
   return (
     <p className="affiliate-disclosure">
-      We may earn a commission if you buy through our Coddy links, at no extra cost to you.{' '}
+      <ReferralStatus />{' '}
       <Link href="/docs/disclosure/" prefetch={false}>Affiliate disclosure</Link>
     </p>
   );

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { source } from '@/lib/source';
-
-const originals = 'https://flintism.github.io/compiled-opinion/';
+import { ArticleLink } from './article-link';
 
 const cards = [
   { slug: 'how-to-learn-coding-online' },
@@ -10,18 +9,17 @@ const cards = [
   { slug: 'are-coding-certificates-worth-it' },
   { slug: 'duolingo-for-coding', archive: ['Duolingo for coding', 'How apps use short lessons and streaks'] },
   { slug: 'learn-to-code-with-ai', archive: ['Learn to code with AI', 'When a hint helps more than an answer'] },
-  { slug: 'coddy-courses', archive: ['Coddy course directory', 'Browse the original course index'] },
+  { slug: 'coddy-courses', archive: ['Coddy course directory', 'Browse courses by topic'] },
 ] as const;
 
 export function LearningCards() {
   return (
     <>
-      <p>Links marked “Original site” open older articles outside this preview.</p>
       <ul className="home-link-grid learning-cards not-prose">
         {cards.map((card) => {
           if ('archive' in card) {
             const [title, detail] = card.archive;
-            return <li key={card.slug}><a href={`${originals}${card.slug}.html`}><strong>{title}</strong><span>{detail}</span><small>Original site</small></a></li>;
+            return <li key={card.slug}><ArticleLink href={`/${card.slug}.html`}><strong>{title}</strong><span>{detail}</span></ArticleLink></li>;
           }
 
           const page = source.getPage([card.slug]);

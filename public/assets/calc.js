@@ -1,17 +1,16 @@
 /* Compiled Opinion — "When will I finish?" calculator.
    Model (from the 19 Nov 2026 free-account test and Coddy's help centre):
-   - one energy per graded lesson; reading lessons are free, so real totals can be lower
-   - free plan: at most 6 graded lessons per study day (6 energy, refilling 1 every 4 hours)
+   - catalogue lesson counts approximate the workload; the model assigns one energy per page
+   - Free model: one session per study day, starting with 6 energy and no in-session refill
    - Plus: no energy cap, so your own pace is the limit
    Data: courses.json, written by the build from the 18 Nov 2026 catalogue crawl. */
 (() => {
   const root = document.querySelector('[data-calc]');
   if (!root) return;
-  const FREE_PER_DAY = 6;
-  const ref = root.dataset.ref || '';
-  const refParam = ref && !/^REPLACE_/.test(ref) ? `ref=${encodeURIComponent(ref)}&` : '';
+  const FREE_PER_SESSION = 6;
   const PLUS_MONTHLY = 9.99; // USD, Coddy web checkout, seen 19 Nov 2026
   const PATTERNS = { 1: [6], 2: [2, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6], 7: [0, 1, 2, 3, 4, 5, 6] };
+  const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   const $ = (s) => root.querySelector(s);
   const courseSel = $('#calc-course');
@@ -52,7 +51,7 @@
     daysOut.textContent = plural(perWeek, 'day') + ' a week';
     paceOut.textContent = plural(pace, 'lesson') + ' a sitting';
 
-    const freeRate = Math.min(pace, FREE_PER_DAY);
+    const freeRate = Math.min(pace, FREE_PER_SESSION);
     const freeStudy = Math.ceil(lessons / freeRate);
     const plusStudy = Math.ceil(lessons / pace);
     const today = new Date(); today.setHours(12, 0, 0, 0);
@@ -66,12 +65,9 @@
 
     let verdict;
     if (saved <= 0) {
-      verdict = `<strong>The free plan is not what slows you down.</strong> At ${plural(pace, 'lesson')} a sitting you never hit the 6-energy cap, so Plus would finish on the same day. Don't pay for speed you won't use.`;
-    } else if (saved < 7) {
-      verdict = `<strong>Plus saves you ${plural(saved, 'day')}.</strong> That is about $${cost} for less than a week. Most people should stay free.`;
+      verdict = `<strong>Free and Plus both take ${plural(freeStudy, 'session')} in this estimate.</strong>`;
     } else {
-      const weeks = Math.round(saved / 7);
-      verdict = `<strong>Plus gets you there about ${plural(weeks, 'week')} sooner</strong>, for roughly $${cost} (${plural(months, 'month')} at $9.99). Is that worth it to you? If you will not keep up ${plural(pace, 'lesson')} a sitting, it isn't.`;
+      verdict = `<strong>Plus could finish ${plural(saved, 'day')} sooner in this model.</strong> Rough Plus cost: US$${cost}, using ${plural(months, 'month')} at the web price checked on 28 November 2026. Check your actual price and renewal date before paying.`;
     }
     const max = Math.max(freeSpan, plusSpan);
     const bar = (label, span, end, cls) => `<div class="cbar ${cls}">
@@ -79,13 +75,14 @@
 <span class="cbar-track"><span class="cbar-fill" style="width:${Math.max(4, (span / max) * 100)}%"></span></span>
 <span class="cbar-value">${fmt(end)} <small>${plural(span, 'day')}</small></span></div>`;
 
-    out.innerHTML = `<p class="calc-course"><strong>${esc(c[1])}</strong>: ${plural(lessons, 'lesson')}, starting today.</p>
+    out.innerHTML = `<p class="calc-course"><strong>${esc(c[1])}</strong>: ${plural(lessons, 'lesson page')} in the November 2026 catalogue.</p>
+<p>Assumed study days: ${perWeek === 7 ? 'every day' : PATTERNS[perWeek].map((day) => WEEKDAYS[day]).join(', ')}. The estimate uses one energy per lesson page and six starting energy per Free session. Actual use varies.</p>
 <div class="cbars" role="img" aria-label="Free plan finishes ${fmt(freeEnd)}; Plus finishes ${fmt(plusEnd)}">
 ${bar('Free plan', freeSpan, freeEnd, 'is-free')}
 ${bar('Plus', plusSpan, plusEnd, 'is-plus')}
 </div>
 <p class="calc-verdict">${verdict}</p>
-<p class="calc-go"><a href="${c[4] || 'https://coddy.tech/onboard'}?${refParam}sub=calc-result" rel="sponsored nofollow">Start ${esc(c[1])} free, no card</a></p>`;
+<p class="calc-go"><a href="${esc(c[4] || 'https://coddy.tech/onboard')}" rel="nofollow">Open ${esc(c[1])} on Coddy</a></p>`;
 
     const q = new URLSearchParams({ course: c[0], days: perWeek, pace });
     history.replaceState(null, '', '?' + q.toString());

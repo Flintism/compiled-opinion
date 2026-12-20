@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { isIndexableRoute } from '../lib/index-policy.mjs';
 
 const root = path.resolve('out');
 const base = process.env.SITE_BASE_PATH || '';
@@ -37,12 +38,43 @@ for (const file of files(root).filter((name) => name.endsWith('.html'))) {
     const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || '';
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
     if (isPublic) {
-      if (/\b(?:noindex|none)\b/i.test(robots)) errors.push(`${relative}: public page is noindex`);
+      const indexable = isIndexableRoute(page.slice(base.length));
+      const hasNoindex = /\b(?:noindex|none)\b/i.test(robots);
+      if (indexable === hasNoindex) errors.push(`${relative}: unexpected indexing directive for public build`);
+      if (!indexable && (!/\bfollow\b/i.test(robots) || /\b(?:nofollow|none)\b/i.test(robots))) errors.push(`${relative}: excluded public page must allow following links`);
       if (canonical !== `${origin}${page}`) errors.push(`${relative}: missing or incorrect canonical`);
-      sitemapUrls.push(`${origin}${page}`);
+      if (indexable) sitemapUrls.push(`${origin}${page}`);
     } else {
       if (!/\bnoindex\b/i.test(robots)) errors.push(`${relative}: preview must be noindex`);
       if (canonical) errors.push(`${relative}: preview must not declare a canonical`);
+    }
+    const head = html.slice(0, html.indexOf('</head>'));
+    function tagValues(attribute) {
+      return Array.from(head.matchAll(new RegExp(`<meta (?:name|property)="${attribute}" content="([^"]*)"`, 'g')), (match) => match[1]);
+    }
+    for (const field of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:image:alt', 'twitter:card', 'twitter:image']) {
+      const values = tagValues(field);
+      if (values.length !== 1 || !values[0].trim()) errors.push(`${relative}: expected one nonempty ${field}`);
+    }
+    if (isPublic && tagValues('og:url')[0] !== canonical) errors.push(`${relative}: og:url does not match the canonical`);
+    for (const field of ['og:image', 'twitter:image']) {
+      try {
+        const image = new URL(tagValues(field)[0]);
+        const imageBase = isPublic || relative.startsWith('docs/') ? base : '/compiled-opinion';
+        if (image.protocol !== 'https:' || (isPublic && image.origin !== origin) || !image.pathname.startsWith(`${imageBase}/assets/`) || !targetExists(image.pathname.slice(imageBase.length))) {
+          errors.push(`${relative}: ${field} does not identify an exported image`);
+        }
+      } catch {
+        errors.push(`${relative}: invalid ${field} URL`);
+      }
+    }
+  }
+  for (const [, source] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(source);
+      if (!data['@context'] || !data['@type'] || data['@type'] === 'FAQPage') errors.push(`${relative}: unexpected JSON-LD context or type`);
+    } catch {
+      errors.push(`${relative}: JSON-LD does not parse`);
     }
   }
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {

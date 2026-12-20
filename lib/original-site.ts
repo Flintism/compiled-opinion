@@ -3,6 +3,7 @@ import path from 'node:path';
 import { loader } from 'fumadocs-core/source';
 import { canonicalUrl } from '@/lib/site';
 import { renderOriginal } from '@/lib/render-original.mjs';
+import { isIndexableRoute } from '@/lib/index-policy.mjs';
 import index from '@/content/original/index.json';
 
 type IndexEntry = (typeof index)[number];
@@ -42,7 +43,7 @@ export function originalDocument(route: string): Response {
 
   const file = route === '/' ? 'index.html' : page.url.slice(1);
   const template = readFileSync(path.join(directory, file), 'utf8');
-  const canonical = route === '/404.html' ? undefined : canonicalUrl(route)?.replace(/\.html\/$/, '.html');
-  const html = renderOriginal(template, basePath, canonical);
+  const canonical = route === '/404.html' ? undefined : canonicalUrl(route);
+  const html = renderOriginal(template, basePath, canonical, isIndexableRoute(route));
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
