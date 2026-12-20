@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildAffiliateUrl } from '../lib/affiliates.ts';
+import { listedCourse } from '../lib/udemy.ts';
 import { handleGo } from './index.ts';
 
 const coddyHome = buildAffiliateUrl('coddy', '/');
@@ -50,4 +51,8 @@ test('worker: hostile u, bad product and bad placement land on the merchant home
   assert.equal(go('/go/udemy/x/?u=/abc', clicks).headers.get('location'), 'https://www.udemy.com/');
   assert.equal(go('/go/nope/x/?u=/', clicks).headers.get('location'), '/');
   assert.deepEqual(clicks, []);
+});
+
+test('UdemyPick has nothing to render for an unlisted course', () => {
+  assert.equal(listedCourse('nope'), undefined);
 });

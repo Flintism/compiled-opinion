@@ -8,6 +8,8 @@ import { Shell } from '@/components/chrome/shell';
 import { Toc } from '@/components/chrome/toc';
 import { AffiliateLink, CtaCard, Source } from '@/components/mdx/affiliate-link';
 import { Answer, Claim, Faq, KeyNum, KeyNums, PickIf, Price, ProsCons, Receipt, Table, Verdict } from '@/components/mdx/blocks';
+import { CoddyFacts } from '@/components/mdx/coddy-facts';
+import { UdemyPick } from '@/components/mdx/udemy-pick';
 import { CourseIndex } from '@/components/mdx/course-index';
 import { FinishDateCalculator } from '@/components/mdx/finish-date-calculator';
 import { FinishDateExamples } from '@/components/mdx/finish-date-examples';
@@ -75,7 +77,7 @@ export default async function Page({ params }: Props) {
   };
   const components = {
     h2: heading('h2'), h3: heading('h3'), a: Link,
-    AffiliateLink, CtaCard, Source, Answer, Verdict, KeyNums, KeyNum, Claim, Table, ProsCons, PickIf, Price, CourseIndex, FinishDateCalculator, FinishDateExamples,
+    AffiliateLink, CtaCard, Source, Answer, Verdict, KeyNums, KeyNum, Claim, Table, ProsCons, PickIf, Price, CourseIndex, FinishDateCalculator, FinishDateExamples, CoddyFacts, UdemyPick,
     Receipt: (props: Omit<ComponentProps<typeof Receipt>, 'updated'>) => <Receipt {...props} updated={fm.dateModified} />,
     Faq: () => <Faq items={fm.faq ?? []} variant={home ? 'cards' : 'plain'} />,
   };

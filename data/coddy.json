@@ -33,5 +33,103 @@
         "yearly": 119.99
       }
     }
-  }
+  },
+  "facts": [
+    {
+      "label": "Plans",
+      "value": "Free, Plus, Pro and Lifetime; a Family plan gives Pro to up to 5 people",
+      "source": "https://coddy.tech/help/plans-compared",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Web price, Plus",
+      "value": "$9.99 a month or $79.88 a year (US, USD, from Coddy's price list while logged in)",
+      "source": "https://coddy.tech/pricing",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "label": "Web price, Pro",
+      "value": "$14.99 a month or $119.88 a year (US, USD, from Coddy's price list while logged in)",
+      "source": "https://coddy.tech/pricing",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "label": "App Store price, Plus",
+      "value": "$9.99 a month or $79.99 a year; discounted yearly offers of $47.99 and $39.99 also listed (US App Store)",
+      "source": "https://apps.apple.com/us/app/coddy-learn-coding-python/id6755648162",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "App Store price, Pro",
+      "value": "$14.99 a month or $119.99 a year; a discounted yearly offer of $71.99 also listed (US App Store)",
+      "source": "https://apps.apple.com/us/app/coddy-learn-coding-python/id6755648162",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Lifetime",
+      "value": "Everything in Pro for one payment; never renews; sold on the website only",
+      "source": "https://coddy.tech/help/plans-compared",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Energy rule",
+      "value": "Each passed challenge or finished quiz uses 1 energy; 1 comes back every 4 hours; Coddy does not publish a maximum",
+      "source": "https://coddy.tech/help/energy",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Energy refill in the app",
+      "value": "Watch a short ad for 1 energy, up to 10 times a day; a Store refill costs 25 tokens",
+      "source": "https://coddy.tech/help/energy",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Free plan energy cap",
+      "value": "6 at a time on our free account",
+      "source": "/about/#method",
+      "checkedAt": "2026-11-19"
+    },
+    {
+      "label": "Bugsy (AI tutor) limits",
+      "value": "Free 3 a day, Plus 3 a day, Pro unlimited up to 200 a day",
+      "source": "https://coddy.tech/help/plans-compared",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Projects",
+      "value": "Free 3, Plus 3, Pro 100",
+      "source": "https://coddy.tech/help/plans-compared",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Certificates",
+      "value": "Free on every plan; one per journey section and per catalogue course; verifiable by link at coddy.tech/certifications",
+      "source": "https://coddy.tech/help/certificates",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Refund rule",
+      "value": "Monthly and yearly subscriptions refundable within 14 days if unused; Lifetime and other one-time payments are not refunded; in-app purchases are refunded by Apple or Google",
+      "source": "https://coddy.tech/help/refund-policy",
+      "checkedAt": "2026-11-18"
+    },
+    {
+      "label": "Course count, Coddy's statement",
+      "value": "141 interactive courses across 21 programming languages",
+      "source": "https://coddy.tech/courses",
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Course count, our catalogue",
+      "value": "185 course series and 10,818 lesson pages, counted in our crawl (we count small challenge packs and projects as series)",
+      "source": "/coddy-courses/",
+      "checkedAt": "2026-11-18"
+    },
+    {
+      "label": "Platforms",
+      "value": "Web, iPhone (requires iOS 16) and Android",
+      "source": "https://apps.apple.com/us/app/coddy-learn-coding-python/id6755648162",
+      "checkedAt": "2026-12-20"
+    }
+  ]
 }
