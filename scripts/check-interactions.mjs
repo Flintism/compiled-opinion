@@ -52,7 +52,7 @@ try {
         assert.ok(/<aside class="disclosure" data-nosnippet="true"[^>]*><\/aside>/.test(raw), `${route}: aside must be empty in the HTML`);
         assert.ok(!/We earn a commission/.test(raw.replace(/<script[\s\S]*?<\/script>/g, '')), `${route}: disclosure text in the HTML`);
         await visit(route);
-        await page.locator('aside.disclosure').getByText(/We earn a commission if you buy through the Coddy links/).waitFor();
+        await page.locator('aside.disclosure').getByText(/We earn a commission if you buy through the [A-Za-z ,]+ links/).waitFor();
         // Same layout as with JS off, where the aside stays empty: nothing moves when the sentence appears. (Measuring
         // CLS directly also picks up sub-pixel web-font swaps, which are not the disclosure.)
         const top = () => page.evaluate(() => ({ h1: document.querySelector('h1').getBoundingClientRect().top, aside: document.querySelector('aside.disclosure').offsetHeight }));

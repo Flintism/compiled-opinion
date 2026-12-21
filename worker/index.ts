@@ -15,7 +15,7 @@ export function handleGo(request: Request, env: Pick<Env, 'CLICKS'>): Response {
   const [, , product, placement] = url.pathname.split('/');
   try {
     if (!isProduct(product) || !isPlacement(placement)) throw new Error('bad link');
-    const target = buildAffiliateUrl(product, url.searchParams.get('u') ?? '');
+    const target = buildAffiliateUrl(product, url.searchParams.get('u') ?? '', placement);
     let from = '';
     try { from = new URL(request.headers.get('referer') ?? '').pathname.slice(0, 120); } catch { /* no referer */ }
     const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? '';

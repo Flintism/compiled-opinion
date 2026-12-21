@@ -1,4 +1,4 @@
-import { Children, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { site } from '@/data/site';
@@ -15,7 +15,7 @@ import { FinishDateCalculator } from '@/components/mdx/finish-date-calculator';
 import { FinishDateExamples } from '@/components/mdx/finish-date-examples';
 import { MERCHANT_HOSTS, goHref } from '@/lib/affiliates';
 import { formatDate, joinNames } from '@/lib/format';
-import { allPages, frontmatter, labelOf, readMinutes, slugOf, urlOf, type Page } from '@/lib/pages';
+import { allPages, frontmatter, labelOf, readMinutes, trailOf, slugOf, urlOf, type Page } from '@/lib/pages';
 import { jsonLd, pageMetadata, productName } from '@/lib/seo';
 import { source } from '@/lib/source';
 
@@ -45,7 +45,7 @@ function Breadcrumbs({ hub, title }: { hub?: string; title: string }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>{sep}
-      {hub && <><a href={`/${hub}/`}>{labelOf(hub)}</a>{sep}</>}
+      {trailOf(hub).map((h) => <Fragment key={h}><a href={`/${h}/`}>{labelOf(h)}</a>{sep}</Fragment>)}
       <span aria-current="page">{title}</span>
     </nav>
   );
@@ -103,7 +103,7 @@ export default async function Page({ params }: Props) {
   const hubPages = fm.type === 'hub' ? allPages().filter(listed) : [];
 
   return (
-    <Shell path={`/${slug ? `${slug}/` : ''}`} section={fm.hub ?? slug}>
+    <Shell path={`/${slug ? `${slug}/` : ''}`} section={trailOf(fm.hub)[0] ?? slug}>
       <article>
         <header className={`pagehead${home ? ' pagehead--hero' : ''}`}>
           {!home && <Breadcrumbs hub={fm.hub} title={fm.short ?? fm.title} />}

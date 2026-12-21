@@ -34,6 +34,14 @@ for (const { route } of pages) {
   }
 }
 for (const [key, n] of anchors) if (n > 3) errors.push(`link text ${key} is used ${n} times site-wide (max 3)`);
+// Every page of the legacy site still has a home: top-level pages a URL, course pages an anchor on /coddy-courses/.
+const RENAMED = { index: '/', courses: '/coddy-courses/', 'finish-date': '/coddy-finish-date-calculator/' };
+for (const line of readFileSync('research/legacy-url-inventory-2026-12-13.csv', 'utf8').trim().split('\n').slice(1)) {
+  const legacy = line.split(',')[0].replace(/\.html$/, '');
+  if (legacy === '404') continue;
+  const [to, hash] = legacy.startsWith('courses/') ? ['/coddy-courses/', legacy.slice(8)] : [RENAMED[legacy] ?? `/${legacy}/`];
+  if (!ids.has(to) || (hash && !ids.get(to).has(hash))) errors.push(`legacy ${legacy}.html has no destination (${to}${hash ? `#${hash}` : ''})`);
+}
 const legal = new Set(pages.filter(({ fm }) => fm.type === 'legal').map(({ route }) => route));
 for (const [route, n] of inbound) if (route !== '/' && !legal.has(route) && n < 2) errors.push(`${route} has ${n} contextual inbound link(s); needs 2`);
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; } else console.log('link checks passed');

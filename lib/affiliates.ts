@@ -13,11 +13,14 @@ export const MERCHANT_HOSTS = ['coddy.tech', 'www.coddy.tech', 'link.coddy.tech'
 const hosts = { coddy: 'https://coddy.tech', scrimba: 'https://scrimba.com', udemy: 'https://trk.udemy.com' } as const;
 const udemyLinks = new Set((udemy as { courses: { url: string }[] }).courses.map(({ url }) => url));
 
+/** Every lead carries this, so merchant reports show the site and the placement that sent it. */
+export const SOURCE = 'compiledopinion';
+
 /**
  * The final affiliate URL for a path on the merchant's own host. Shared by the site and the Worker.
  * Throws on anything that is not a plain absolute path on that host.
  */
-export function buildAffiliateUrl(product: Product, path: string): string {
+export function buildAffiliateUrl(product: Product, path: string, placement = 'site'): string {
   const host = hosts[product];
   if (!host) throw new Error(`Unknown product: ${product}`);
   // new URL() would happily resolve "//evil.com" or "/\evil.com" to another host, so reject those first.
@@ -27,14 +30,21 @@ export function buildAffiliateUrl(product: Product, path: string): string {
   const url = new URL(path, host);
   if (url.origin !== host) throw new Error(`Not a path on ${host}: ${path}`);
   if (product === 'coddy') {
-    return `https://link.coddy.tech/bvMS?af_web_dp=${encodeURIComponent(url.href)}&af_sub1=trycoddy77`;
+    // af_sub1 is the affiliate code; OneLink passes af_sub2/af_sub3 through to coddy.tech untouched (checked 21 Dec 2026).
+    return `https://link.coddy.tech/bvMS?af_web_dp=${encodeURIComponent(url.href)}&af_sub1=trycoddy77&af_sub2=${SOURCE}&af_sub3=${placement}`;
   }
   if (product === 'scrimba') {
     url.searchParams.set('via', 'u463cffc');
+    url.searchParams.set('utm_source', SOURCE);
+    url.searchParams.set('utm_medium', 'affiliate');
+    url.searchParams.set('utm_campaign', placement);
     return url.href;
   }
   // Udemy only pays on the exact tracking links copied from the partner dashboard.
   if (!udemyLinks.has(url.href)) throw new Error(`Not a listed Udemy tracking link: ${path}`);
+  // Impact reports these as Sub ID 1 and 2.
+  url.searchParams.set('subId1', SOURCE);
+  url.searchParams.set('subId2', placement);
   return url.href;
 }
 

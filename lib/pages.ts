@@ -18,6 +18,13 @@ export function labelOf(slug: string) {
 }
 export const frontmatter = (page: Page) => page.data as unknown as PageFrontmatter;
 
+/** Hub slugs above a page, outermost first: `is-coddy-free` -> ['reviews', 'coddy-review']. */
+export function trailOf(hub?: string): string[] {
+  const up: string[] = [];
+  for (let at = hub; at && !up.includes(at); at = (source.getPage([at])?.data as unknown as PageFrontmatter | undefined)?.hub) up.unshift(at);
+  return up;
+}
+
 /** Reading time from the MDX source, at 200 words a minute. */
 export function readMinutes(page: Page) {
   const body = readFileSync(`content/pages/${page.path}`, 'utf8').replace(/^---[\s\S]*?\n---/, '').replace(/<[^>]+>|[#*`|\\{}]/g, ' ');

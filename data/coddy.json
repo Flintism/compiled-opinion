@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28",
+  "checkedAt": "2026-12-21",
   "source": "https://coddy.tech/pricing",
   "note": "US web prices, USD, from Coddy's price list while logged in (the page needs a login). App Store prices are listed separately because they differ.",
   "plans": {
@@ -45,13 +45,13 @@
       "label": "Web price, Plus",
       "value": "$9.99 a month or $79.88 a year (US, USD, from Coddy's price list while logged in)",
       "source": "https://coddy.tech/pricing",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-21"
     },
     {
       "label": "Web price, Pro",
       "value": "$14.99 a month or $119.88 a year (US, USD, from Coddy's price list while logged in)",
       "source": "https://coddy.tech/pricing",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-21"
     },
     {
       "label": "App Store price, Plus",
@@ -70,6 +70,18 @@
       "value": "Everything in Pro for one payment; never renews; sold on the website only",
       "source": "https://coddy.tech/help/plans-compared",
       "checkedAt": "2026-12-20"
+    },
+    {
+      "label": "Web price, Lifetime",
+      "value": "$399.99 once (US, USD, from Coddy's price list while logged in)",
+      "source": "https://coddy.tech/pricing",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "label": "Web price, Family",
+      "value": "$29.99 a month or $239.88 a year for up to 5 members (US, USD, from Coddy's price list while logged in)",
+      "source": "https://coddy.tech/pricing",
+      "checkedAt": "2026-12-21"
     },
     {
       "label": "Energy rule",

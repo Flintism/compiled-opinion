@@ -9,13 +9,14 @@ const go = (path: string, clicks: unknown[] = []) =>
   handleGo(new Request(`https://compiledopinion.com${path}`, { headers: { referer: 'https://compiledopinion.com/coddy-review/' } }),
     { CLICKS: { writeDataPoint: (point) => void clicks.push(point) } });
 
-test('builder: coddy OneLink with the encoded deep link', () => {
-  assert.equal(buildAffiliateUrl('coddy', '/landing/python'),
-    'https://link.coddy.tech/bvMS?af_web_dp=https%3A%2F%2Fcoddy.tech%2Flanding%2Fpython&af_sub1=trycoddy77');
+test('builder: coddy OneLink with the encoded deep link, tagged with site and placement', () => {
+  assert.equal(buildAffiliateUrl('coddy', '/landing/python', 'hero'),
+    'https://link.coddy.tech/bvMS?af_web_dp=https%3A%2F%2Fcoddy.tech%2Flanding%2Fpython&af_sub1=trycoddy77&af_sub2=compiledopinion&af_sub3=hero');
 });
 
 test('builder: scrimba gets via, replacing an existing one', () => {
-  assert.equal(buildAffiliateUrl('scrimba', '/learn/javascript?via=other&x=1'), 'https://scrimba.com/learn/javascript?via=u463cffc&x=1');
+  assert.equal(buildAffiliateUrl('scrimba', '/learn/javascript?via=other&x=1&utm_source=x', 'hero'),
+    'https://scrimba.com/learn/javascript?via=u463cffc&x=1&utm_source=compiledopinion&utm_medium=affiliate&utm_campaign=hero');
 });
 
 test('builder: udemy has no listed links yet, so everything fails', () => {
@@ -33,7 +34,8 @@ test('worker: valid link redirects and counts one click', () => {
   const clicks: unknown[] = [];
   const response = go('/go/coddy/test/?u=/landing/python', clicks);
   assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), buildAffiliateUrl('coddy', '/landing/python'));
+  assert.equal(response.headers.get('location'), buildAffiliateUrl('coddy', '/landing/python', 'test'));
+  assert.match(response.headers.get('location') ?? '', /af_sub2=compiledopinion&af_sub3=test$/);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.deepEqual(clicks, [{ blobs: ['coddy', 'test', '/coddy-review/', ''], doubles: [1], indexes: ['coddy:test'] }]);

@@ -13,7 +13,8 @@ const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 
 // The header labels are fixed (specs: labels-and-titles).
-const NAV = { 'coddy-review': 'Coddy review', 'coddy-alternatives': 'Coddy alternatives', 'how-to-learn-coding-online': 'Learn to code', 'coddy-finish-date-calculator': 'Finish-date calculator' };
+const NAV = { 'how-to-learn-coding-online': 'Learn to code', reviews: 'Reviews', compare: 'Compare', tools: 'Tools' };
+const trail = (hub) => { const up = []; for (let at = hub; at && !up.includes(at); at = bySlug.get(at)?.fm.hub) up.unshift(at); return up; };
 for (const [slug, label] of Object.entries(NAV)) {
   if (!site.nav.includes(slug)) errors.push(`site.nav is missing ${slug}`);
   if (bySlug.get(slug) && bySlug.get(slug).fm.short !== label) errors.push(`${slug}: short must be "${label}" (header label)`);
@@ -54,7 +55,7 @@ for (const { fm, slug, file, body } of pages) {
   // Breadcrumb: visible trail = BreadcrumbList names = Home / hub short / page short.
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const listed = graph.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement.map((i) => i.name) ?? [];
-  const expected = slug ? ['Home', ...(fm.hub ? [bySlug.get(fm.hub)?.fm.short ?? fm.hub] : []), fm.short] : ['Home'];
+  const expected = slug ? ['Home', ...trail(fm.hub).map((h) => bySlug.get(h)?.fm.short ?? h), fm.short] : ['Home'];
   if (listed.join(' / ') !== expected.join(' / ')) fail(`BreadcrumbList "${listed.join(' / ')}" should be "${expected.join(' / ')}"`);
   const crumbs = html.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/);
   const visible = crumbs ? [...crumbs[1].matchAll(/<(?:a|span aria-current)[^>]*>([\s\S]*?)<\/(?:a|span)>/g)].map((m) => decode(m[1])) : ['Home'];
@@ -63,7 +64,7 @@ for (const { fm, slug, file, body } of pages) {
   // Header nav: the page itself is aria-current="page", its hub "true", nothing else.
   const header = html.match(/<nav aria-label="Sections">([\s\S]*?)<\/nav>/)?.[1] ?? '';
   for (const [, href, current] of header.matchAll(/<a href="\/([\w-]*)\/"(?: aria-current="(\w+)")?/g)) {
-    const want = href === slug ? 'page' : href === (fm.hub ?? slug) ? 'true' : undefined;
+    const want = href === slug ? 'page' : href === (trail(fm.hub)[0] ?? slug) ? 'true' : undefined;
     if (current !== want) fail(`header link /${href}/ has aria-current=${current ?? 'none'}, expected ${want ?? 'none'}`);
   }
   if (/\b(I|I'm|I've|my)\b/.test(body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^---[\s\S]*?---/, '').replace(/"[^"\n]*"/g, '').replace(/[^.!?>\n]*\?/g, ''))) warnings.push(`${file}: first-person singular left (we are two co-authors)`);

@@ -3,11 +3,11 @@ import { origin } from '../lib/origin.mjs';
 export const site = {
   name: 'Compiled Opinion',
   origin,
-  tagline: 'Independent guides to Coddy and the apps beginners compare it with',
+  tagline: 'Independent guides to learning to code online: apps, interactive courses and video courses, tested and compared',
   // Chrome lists slugs only. Every visible label comes from the page's own `short` (or title), so one URL has one name everywhere.
   // Hub pages, in header order; `hub` in a page's frontmatter points at one of these slugs.
-  hubs: ['coddy-review', 'coddy-alternatives', 'how-to-learn-coding-online'] as string[],
-  nav: ['coddy-review', 'coddy-alternatives', 'how-to-learn-coding-online', 'coddy-finish-date-calculator'],
+  hubs: ['how-to-learn-coding-online', 'reviews', 'coddy-review', 'compare', 'tools'] as string[],
+  nav: ['how-to-learn-coding-online', 'reviews', 'compare', 'tools'],
   footer: [
     { label: 'Guides', slugs: ['guides'] },
     { label: 'About this site', slugs: ['about', 'contact', 'advertise'] },
