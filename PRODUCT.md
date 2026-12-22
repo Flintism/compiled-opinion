@@ -8,4 +8,4 @@ A static export from Next.js and Fumadocs MDX (`content/pages/*.mdx`), served by
 
 ## Constraints
 
-Keep the existing appearance. URLs are clean with a trailing slash. State any affiliate relationship on the page before readers leave for Coddy. Do not invent testing, prices or sources: every price and claim carries its date.
+The look follows modern developer publications (daily.dev, dev.to, the Stack Overflow blog), built with Tailwind v4 and shadcn-style primitives; keep client JS minimal. URLs are clean with a trailing slash. State any affiliate relationship on the page before readers leave for Coddy. Do not invent testing, prices or sources: every price and claim carries its date.

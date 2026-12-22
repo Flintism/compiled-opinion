@@ -8,9 +8,9 @@ export const site = {
   // Hub pages, in header order; `hub` in a page's frontmatter points at one of these slugs.
   hubs: ['how-to-learn-coding-online', 'reviews', 'coddy-review', 'compare', 'tools'] as string[],
   nav: ['how-to-learn-coding-online', 'reviews', 'compare', 'tools'],
+  // Footer columns that are not built from page frontmatter.
   footer: [
-    { label: 'Guides', slugs: ['guides'] },
-    { label: 'About this site', slugs: ['about', 'contact', 'advertise'] },
+    { label: 'About', slugs: ['about', 'contact', 'advertise', 'guides'] },
     { label: 'Legal', slugs: ['disclosure', 'privacy', 'terms'] },
   ],
   // Copy for the phone bar, per product. A page's first <CtaCard> for the product overrides label and path.

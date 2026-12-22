@@ -21,7 +21,7 @@ export function MobileCta({ href, product, title, text, label }: { href: string;
   }, [dismissed]);
   return (
     <div className="mobilecta" ref={bar} hidden>
-      <p className="mc-copy"><strong>{title}</strong><span>{text}</span></p>
+      <p className="mc-copy"><strong>{title}</strong><span className="max-[429px]:hidden!">{text}</span></p>
       <a className="cta" href={href} rel="sponsored nofollow noopener" data-product={product} data-placement="mobile-bar">{label}</a>
       <button type="button" className="mc-close" aria-label="Dismiss this bar" onClick={() => {
         setDismissed(true);

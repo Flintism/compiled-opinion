@@ -25,7 +25,7 @@ export default function NotFound() {
         <header className="pagehead">
           <h1>That page isn’t here</h1>
           <p className="lede">The link may be old, or the address has a typo. Search the site, or start from one of these sections.</p>
-          <p className="headcta"><OpenSearch /><a className="cta cta-ghost" href="/guides/">See every guide</a></p>
+          <p className="headcta mt-5"><OpenSearch /><a className="cta cta-ghost" href="/guides/">See every guide</a></p>
         </header>
         <div className="guidecards">
           {site.nav.map((slug) => <a key={slug} className="guidecard" href={`/${slug}/`}><span className="g-title">{labelOf(slug)}</span><span className="g-meta">{why[slug]}</span></a>)}

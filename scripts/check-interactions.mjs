@@ -90,7 +90,7 @@ try {
         if (got !== want) wrong.push(`"${q}" -> ${got}, want ${want}`);
       }
       assert.deepEqual(wrong, []);
-      await query.press('Escape'); await query.press('Escape');
+      await query.press('Escape');
     });
     await check('Search: opens from button and Ctrl+K, finds a page, closes with focus return', async () => {
       const loaded = [];
@@ -109,8 +109,7 @@ try {
       assert.ok(await query.getAttribute('aria-activedescendant'));
       await query.fill('xqzzy');
       await page.getByText(/^Nothing matches/).waitFor();
-      await query.press('Escape'); // the first Escape clears a search field
-      await query.press('Escape');
+      await query.press('Escape'); // one press closes, as the dialog's hint says
       await dialog.waitFor({ state: 'detached' });
       await page.locator('.searchbtn:focus').waitFor();
       await page.keyboard.press('Control+k');

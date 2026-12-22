@@ -10,7 +10,7 @@ export const dynamicParams = false;
 // One share card per page, from frontmatter only. No dates, so a card never goes stale.
 export const generateStaticParams = () => allPages().map((page) => ({ slug: [`${slugOf(page) || 'index'}.png`] }));
 
-// Satori reads ttf/otf/woff but not woff2, so this is the same typeface as the site's, from @fontsource.
+// Satori reads ttf/otf/woff but not woff2, so the share cards use Space Grotesk from @fontsource.
 const font = readFileSync('node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff');
 
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string[] }> }) {
@@ -21,15 +21,15 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
   const size = fm.title.length > 60 ? 62 : 76;
   return new ImageResponse(
     (
-      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '64px 72px', background: '#F4F5F2', color: '#1B1F23', fontFamily: 'Space Grotesk' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '64px 72px', background: '#f6f6f9', color: '#161724', fontFamily: 'Space Grotesk' }}>
         <div style={{ display: 'flex', alignItems: 'center', fontSize: 36 }}>
-          <span style={{ color: '#2549D6', marginRight: 16 }}>{'{ }'}</span>{site.name}
+          <span style={{ color: '#6938ca', marginRight: 16 }}>{'{ }'}</span>{site.name}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {fm.ogKicker && <div style={{ display: 'flex', fontSize: 30, color: '#2549D6', textTransform: 'uppercase', letterSpacing: 4, marginBottom: 24 }}>{fm.ogKicker}</div>}
+          {fm.ogKicker && <div style={{ display: 'flex', fontSize: 30, color: '#6938ca', textTransform: 'uppercase', letterSpacing: 4, marginBottom: 24 }}>{fm.ogKicker}</div>}
           <div style={{ display: 'flex', fontSize: size, lineHeight: 1.08, letterSpacing: -2 }}>{fm.title}</div>
         </div>
-        <div style={{ display: 'flex', fontSize: 28, color: '#4f565d', borderTop: '2px solid #D5D8D3', paddingTop: 24 }}>{site.tagline}</div>
+        <div style={{ display: 'flex', fontSize: 28, color: '#585a69', borderTop: '2px solid #dedfe6', paddingTop: 24 }}>{site.tagline}</div>
       </div>
     ),
     { width: 1200, height: 630, fonts: [{ name: 'Space Grotesk', data: font, weight: 700, style: 'normal' }] },

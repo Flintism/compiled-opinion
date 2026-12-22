@@ -40,6 +40,31 @@ function Link({ href = '', ...props }: ComponentProps<'a'>) {
   return <a href={href} rel={host ? 'noopener' : undefined} {...props} />;
 }
 
+/**
+ * Hub cards are "[title](/x/): why" in MDX. The punctuation stays for screen readers and .split shows the rest as its own line.
+ * Home link boxes are "**[title](/x/):** links", where only the colon is hidden.
+ */
+function splitTitle(children: ReactNode) {
+  const nodes = Children.toArray(children);
+  const at = nodes.findIndex((n) => isValidElement(n) && linkIn(n));
+  const tail = nodes.slice(at + 1);
+  const punct = typeof tail[0] === 'string' ? /^([:,]?)\s+|^[:,]/.exec(tail[0]) : null;
+  if (at < 0 || !punct) return children;
+  return [...nodes.slice(0, at + 1), <span className="sr-only" key="punct">{punct[0]}</span>, <span className="split" key="split">{(tail[0] as string).slice(punct[0].length)}{tail.slice(1)}</span>];
+}
+
+/** The link this node is, or wraps in <strong>. */
+function linkIn(node: ReactElement): boolean {
+  const { href, children } = node.props as { href?: string; children?: ReactNode };
+  return href !== undefined || Children.toArray(children).some((c) => isValidElement<{ href?: string }>(c) && c.props.href !== undefined);
+}
+
+function Strong({ children, ...props }: ComponentProps<'strong'>) {
+  const nodes = Children.toArray(children);
+  const colon = nodes.length === 2 && isValidElement(nodes[0]) && nodes[1] === ':';
+  return <strong {...props}>{colon ? [nodes[0], <span className="sr-only" key="c">:</span>] : children}</strong>;
+}
+
 function Breadcrumbs({ hub, title }: { hub?: string; title: string }) {
   const sep = <span className="sep" aria-hidden="true">/</span>;
   return (
@@ -47,6 +72,20 @@ function Breadcrumbs({ hub, title }: { hub?: string; title: string }) {
       <a href="/">Home</a>{sep}
       {trailOf(hub).map((h) => <Fragment key={h}><a href={`/${h}/`}>{labelOf(h)}</a>{sep}</Fragment>)}
       <span aria-current="page">{title}</span>
+    </nav>
+  );
+}
+
+const typeLabel: Record<string, string> = { review: 'Review', comparison: 'Comparison', alternatives: 'Alternatives', guide: 'Guide', tool: 'Tool' };
+
+/** Other pages under the same hub, shown in the rail on wide screens. */
+function MoreIn({ hub, slug }: { hub: string; slug: string }) {
+  const items = allPages().filter((p) => frontmatter(p).hub === hub && slugOf(p) !== slug && !frontmatter(p).noindex);
+  if (!items.length) return null;
+  return (
+    <nav className="related morein" aria-label={`More in ${labelOf(hub)}`}>
+      <p>More in {labelOf(hub)}</p>
+      <ul>{items.map((p) => <li key={slugOf(p)}><a href={`/${slugOf(p)}/`}>{labelOf(slugOf(p))}</a></li>)}</ul>
     </nav>
   );
 }
@@ -76,26 +115,35 @@ export default async function Page({ params }: Props) {
     return <Tag id={id}>{children}{Tag === 'h2' && id && !home && <a className="anchor" href={`#${id}`} aria-label={`Link to section: ${textOf(children)}`}>#</a>}</Tag>;
   };
   const components = {
-    h2: heading('h2'), h3: heading('h3'), a: Link,
+    h2: heading('h2'), h3: heading('h3'), a: Link, strong: Strong,
+    ...(fm.type === 'hub' && {
+      li: ({ children, ...props }: ComponentProps<'li'>) => <li {...props}>{splitTitle(children)}</li>,
+      p: ({ children, ...props }: ComponentProps<'p'>) => {
+        const [first] = Children.toArray(children);
+        // Only the "[**Question?**](/x/): why" next step; other paragraphs are prose.
+        const nextStep = isValidElement<{ children?: ReactNode }>(first) && Children.toArray(first.props.children).some((c) => isValidElement(c) && c.type === Strong);
+        return <p {...props}>{nextStep ? splitTitle(children) : children}</p>;
+      },
+    }),
     AffiliateLink, CtaCard, Source, Answer, Verdict, KeyNums, KeyNum, Claim, Table, ProsCons, PickIf, Price, CourseIndex, FinishDateCalculator, FinishDateExamples, CoddyFacts, UdemyPick,
     Receipt: (props: Omit<ComponentProps<typeof Receipt>, 'updated'>) => <Receipt {...props} updated={fm.dateModified} />,
     Faq: () => <Faq items={fm.faq ?? []} variant={home ? 'cards' : 'plain'} />,
   };
 
-  // The home page's answer and button sit inside the pagehead band, so lift them out of the body.
-  let content: ReactNode = <Body components={components} />;
-  let hero: ReactNode[] = [];
-  if (home) {
-    const nodes = Children.toArray(Body({ components }).props.children);
-    const isHero = (n: ReactNode) => isValidElement<{ className?: string }>(n) && (n.type === Answer || n.props.className === 'herocta');
-    const lead = nodes.findIndex((n) => !isHero(n) && !(typeof n === 'string' && !n.trim()));
-    hero = nodes.slice(0, lead);
-    content = nodes.slice(lead);
-  }
+  // The leading answer (and the home button) sit under the H1, above the disclosure and contents, so lift them out of the body.
+  const nodes = Children.toArray(Body({ components }).props.children);
+  const isHero = (n: ReactNode) => isValidElement<{ className?: string }>(n) && (n.type === Answer || n.props.className === 'herocta');
+  const lead = nodes.findIndex((n) => !isHero(n) && !(typeof n === 'string' && !n.trim()));
+  const hero = nodes.slice(0, lead);
+  const rest = nodes.slice(lead);
+  // A leading short answer goes ahead of the contents box on phones, so it sits outside the column the rail follows.
+  const answerFirst = isValidElement(rest[0]) && rest[0].type === Verdict;
+  const content = answerFirst ? rest.slice(1) : rest;
 
   const tocItems = toc.filter((t) => t.depth === 2).map((t) => ({ title: textOf(t.title), id: t.url.slice(1) }));
   if (fm.related) tocItems.push({ title: 'Continue with', id: 'continue-with' });
-  const showToc = !home && fm.type !== 'hub' && tocItems.length >= 3;
+  const article = !home && fm.type !== 'hub';
+  const showToc = article && tocItems.length >= 3;
   const names = fm.products?.map((p) => productName[p]);
   // The phone bar promotes one product, so it stays off where several are presented as equal routes.
   // Udemy has no single page to send a phone bar to, so it never gets one.
@@ -108,28 +156,39 @@ export default async function Page({ params }: Props) {
 
   return (
     <Shell path={`/${slug ? `${slug}/` : ''}`} section={trailOf(fm.hub)[0] ?? slug}>
-      <article className={`page-${slug || 'index'}`}>
-        <header className={`pagehead${home ? ' pagehead--hero' : ''}`}>
+      <article className={`page-${slug || 'index'}`} data-type={fm.type}>
+        <header className="pagehead">
           {!home && <Breadcrumbs hub={fm.hub} title={fm.short ?? fm.title} />}
-          {names && <aside className="disclosure" data-nosnippet aria-label="Affiliate disclosure"><DisclosureText names={joinNames(names)} /></aside>}
-          <div className="chips">
-            <span className="chip chip-neutral">Updated <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span>
-            <span className="chip chip-neutral">{readMinutes(page)} min read</span>
-            <span className="chip chip-neutral">By {joinNames(fm.authors.map((a) => site.authors[a].name))}</span>
+          <div className="chips" data-type={typeLabel[fm.type]}>
+            <span>Updated <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span>
+            <span>{readMinutes(page)} min read</span>
+            <span>By {joinNames(fm.authors.map((a) => site.authors[a].name))}</span>
           </div>
           {/* Hyphenated words ("learn-to-code") stay on one line. */}
           <h1>{fm.title.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span className="nobr" key={i}>{part}</span> : part))}</h1>
           {hero}
+          {/* Stays ahead of every /go/ link in DOM order. */}
+          {names && <aside className="disclosure" data-nosnippet data-n={fm.products!.length} aria-label="Affiliate disclosure"><DisclosureText names={joinNames(names)} /></aside>}
         </header>
-        {showToc && <Toc items={tocItems} />}
-        {content}
-        {fm.changelog && (
-          <details className="changelog"><summary>What changed on this page</summary>
-            <ul>{fm.changelog.map(({ date, text }) => <li key={date + text}><time dateTime={date}>{formatDate(date)}</time> {text}</li>)}</ul>
-          </details>
-        )}
-        {fm.related && <RelatedGuides items={fm.related} />}
-        {!fm.noindex && fm.type !== 'home' && <p className="updated"><span>Last updated: <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span></p>}
+        <div className="art">
+          {answerFirst && <div className="prose lead">{rest[0]}</div>}
+          {article && (showToc || fm.hub) && (
+            <div className="rail">
+              {showToc && <Toc items={tocItems} />}
+              {fm.hub && <MoreIn hub={fm.hub} slug={slug} />}
+            </div>
+          )}
+          <div className="prose">
+            {content}
+            {fm.changelog && (
+              <details className="changelog"><summary>What changed on this page</summary>
+                <ul>{fm.changelog.map(({ date, text }) => <li key={date + text}><time dateTime={date}>{formatDate(date)}</time> {text}</li>)}</ul>
+              </details>
+            )}
+            {fm.related && <RelatedGuides items={fm.related} />}
+            {!fm.noindex && !home && <p className="updated"><span>Last updated: <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span></p>}
+          </div>
+        </div>
       </article>
       {mobile && bar && <MobileCta product={mobile} {...bar} href={goHref(mobile, 'mobile-bar', bar.path)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(page, hubPages)).replace(/</g, '\\u003c') }} />
