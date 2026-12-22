@@ -31,7 +31,9 @@ export function buildAffiliateUrl(product: Product, path: string, placement = 's
   if (url.origin !== host) throw new Error(`Not a path on ${host}: ${path}`);
   if (product === 'coddy') {
     // af_sub1 is the affiliate code; OneLink passes af_sub2/af_sub3 through to coddy.tech untouched (checked 21 Dec 2026).
-    return `https://link.coddy.tech/bvMS?af_web_dp=${encodeURIComponent(url.href)}&af_sub1=trycoddy77&af_sub2=${SOURCE}&af_sub3=${placement}`;
+    // OneLink sends any destination containing "javascript" to the App Store (checked 22 Dec 2026), so hide the word with %73 for "s"; coddy.tech decodes it.
+    const destination = url.href.replace(/(java)(s)(cript)/gi, (_, a, s, b) => `${a}%${s.charCodeAt(0).toString(16).toUpperCase()}${b}`);
+    return `https://link.coddy.tech/bvMS?af_web_dp=${encodeURIComponent(destination)}&af_sub1=trycoddy77&af_sub2=${SOURCE}&af_sub3=${placement}`;
   }
   if (product === 'scrimba') {
     url.searchParams.set('via', 'u463cffc');

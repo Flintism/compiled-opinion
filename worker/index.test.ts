@@ -9,6 +9,12 @@ const go = (path: string, clicks: unknown[] = []) =>
   handleGo(new Request(`https://compiledopinion.com${path}`, { headers: { referer: 'https://compiledopinion.com/coddy-review/' } }),
     { CLICKS: { writeDataPoint: (point) => void clicks.push(point) } });
 
+test('builder: coddy destinations never contain the word javascript, which OneLink redirects to the App Store', () => {
+  const url = buildAffiliateUrl('coddy', '/landing/courses/array_methods_in_javascript', 'hub');
+  assert.doesNotMatch(new URL(url).searchParams.get("af_web_dp")!, /javascript/i);
+  assert.match(url, /af_web_dp=https%3A%2F%2Fcoddy\.tech%2Flanding%2Fcourses%2Farray_methods_in_java%2573cript&/);
+});
+
 test('builder: coddy OneLink with the encoded deep link, tagged with site and placement', () => {
   assert.equal(buildAffiliateUrl('coddy', '/landing/python', 'hero'),
     'https://link.coddy.tech/bvMS?af_web_dp=https%3A%2F%2Fcoddy.tech%2Flanding%2Fpython&af_sub1=trycoddy77&af_sub2=compiledopinion&af_sub3=hero');
