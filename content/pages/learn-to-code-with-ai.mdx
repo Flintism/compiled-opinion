@@ -1,0 +1,142 @@
+---
+type: guide
+title: "Learn to code with AI without skipping the learning"
+seoTitle: "Learn to code with AI: what the research says"
+short: Learning with AI
+description: "AI can hurt learning when it does the trying for you. What two studies found about AI tutors, and how Coddy's Bugsy behaved in our test."
+datePublished: "2026-11-24"
+dateModified: "2026-12-22"
+changelog:
+  - date: "2026-12-22"
+    text: "The answer now leads with the risk of letting AI do the trying, and the study sections are shorter."
+  - date: "2026-12-22"
+    text: "Added Scrimba's two free courses on coding with AI, read from their pages on 22 Dec 2026. Coddy's price date is now 21 Dec 2026."
+  - date: "2026-12-20"
+    text: "The answer and FAQ now say the 17% trial was in maths practice, and that a hint-only version did not cause the drop. Removed an unsupported line that energy runs out before tutor questions. Pro's price now links to the plan comparison."
+  - date: "2026-12-20"
+    text: "Answer moved to the top. The Bugsy limits table now lives on Plus vs Pro and is linked; the Bugsy FAQ moved there too. Linked the Learn to code hub, first person changed to we, one Coddy button."
+  - date: "2026-12-20"
+    text: "Checked every study figure against the Maryland paper and the Stack Overflow page. Replaced \"around four points\" with the paper's 4.12 points (0.37 standard deviations), \"nearly 74%\" and \"under 1%\" with 73.8% and 0.7%, and the quote from the lead author with the paper's own wording. Dropped the \"7%\" Stack Overflow figure, which is not on its page. Pro's Bugsy limit is now quoted from the help centre. Removed the \"nine graded challenges\" test figure, which the energy cap does not explain. Linked the sources."
+  - date: "2026-11-28"
+    text: "Added key numbers and an excerpt of Coddy's Bugsy help page. Corrected: Coddy says new accounts get 20 tutor questions on day one, but our new account was blocked after 3. Corrected the study details after re-reading the sources: the Maryland trial is an unreviewed working paper from autumn 2025 with about 15% usage and no effect across all students. Coddy's prices re-checked: unchanged."
+  - date: "2026-11-24"
+    text: "Published"
+authors: [yassine, saad]
+hub: how-to-learn-coding-online
+related:
+  - slug: how-to-learn-coding-online
+    why: "The whole route from zero, free first"
+  - slug: coddy-plus-vs-pro
+    why: "Bugsy's daily limits on Free, Plus and Pro"
+  - slug: coddy-claims
+    why: "Coddy's other claims, checked against our test"
+products: [coddy, scrimba]
+primaryProduct: coddy
+faq:
+  - q: "Can you learn to code with AI?"
+    a: "Yes, if you attempt each problem first and ask for hints rather than answers. In a randomised maths trial, students with unrestricted GPT-4 scored 17% worse on an unaided exam; a version limited to hints did not cause that drop."
+  - q: "Is ChatGPT good for learning to code?"
+    a: "Good for explanations and debugging, poor as a first teacher. It writes the solution if you ask, so use it after an attempt."
+  - q: "What is the best way to use AI when learning to code?"
+    a: "Attempt first, ask for a hint rather than code, ask why your error happened, then close the tab and rewrite the fix from memory."
+ogKicker: "Two studies and one AI tutor test"
+---
+
+<Answer>AI can hurt learning when it does the trying for you. In a randomised maths trial, students given unrestricted GPT-4 scored 17% worse on an unaided exam; a hint-only version did not cause that drop. So attempt first, ask for a hint rather than code, and rewrite the fix from memory.</Answer>
+
+<KeyNums>
+<KeyNum value="17% worse">unaided exam score with unrestricted GPT-4 (PNAS 2025)</KeyNum>
+<KeyNum value="3 a day">Bugsy messages on Free and Plus</KeyNum>
+<KeyNum value="3, not 20">Bugsy answers in our first session; Coddy says 20</KeyNum>
+<KeyNum value="Twice">Bugsy handed us full working code</KeyNum>
+<p className="kn-source">Plus limits per Coddy's <Source href="https://coddy.tech/help/bugsy-ai-tutor">Bugsy help page</Source>, updated 17 Oct 2026. The Free cap and Bugsy's answers are from our free-account test, 19 Nov 2026.</p>
+</KeyNums>
+
+## Does AI help you learn to code, or hurt?
+
+In a [randomised trial with nearly a thousand high-school students](https://doi.org/10.1073/pnas.2422633122) (Bastani et al., PNAS 2025), some classes got unrestricted GPT-4 during maths practice. Practice scores went up. Then the exam was taken without it.
+
+On that exam, the students with unrestricted GPT-4 did **17% worse** than peers who never had it.
+
+A guarded version that only nudged students towards the next step caused no such harm.
+
+A larger [University of Maryland trial](https://edworkingpapers.com/ai26-1598) (a working paper, October 2026, not peer reviewed) gave 2,379 undergraduates a GPT-4o study assistant in autumn 2025. In the full sample it found no significant effect on grades.
+
+In matched sections of the same course, however, final grades were **4.12 points lower**. Only about 15% of students offered the assistant used it, and just **0.7%** of requests to it asked for feedback on the student's own attempt.
+
+The authors say their findings cover this assistant as they set it up and introduced it, not tutors that guide students step by step. Our reading: an assistant that hands out answers on request makes it easy to skip the thinking an exam later tests.
+
+Code that runs feels correct, and a beginner can't tell a good solution from a plausible one. In [Stack Overflow's 2026 developer survey](https://survey.stackoverflow.co/2026/ai), **48%** of developers said they trust AI when they can easily validate the answers.
+
+You can't check code you can't read yet. So the question for any tutor is whether it holds back.
+
+## How is Coddy's AI tutor built? [#how-coddys-ai-tutor-works]
+
+Bugsy sits inside the lesson editor and sees the lesson, your code and your last error. It can explain why a test failed or hint at the next step.
+
+The solution sits behind a SOLUTION tab, and opening it before you pass costs that challenge's tokens and some XP.
+
+The daily limits are low. Free and Plus get 3 Bugsy messages a day, and Pro gets "Unlimited, up to 200 a day" (Coddy's help centre, checked 20 Dec 2026). [Coddy's plans, compared](/coddy-plus-vs-pro/) has the rest.
+
+Coddy's help centre says new accounts get 20 questions on day one (captured 21 Nov 2026). Our fresh free account was blocked after three on 19 Nov 2026 ([that claim, checked](/coddy-claims/)).
+
+## Does Bugsy keep its own rule?
+
+On 19 Nov 2026 we asked Bugsy about an unsolved Lua challenge.
+
+<Claim says={"\"While a challenge is still unsolved, Bugsy won't write the solution for you.\""} where="Coddy help centre, Bugsy page, captured 21 Nov 2026" saw="Complete working code, twice: an iterative and a recursive version of the same function." tone="bad" label="Did not hold">
+We tested this once, with one free account. AI behaviour varies by prompt, model and day.
+</Claim>
+
+We wouldn't rely on the guardrail.
+
+## A workflow that keeps the learning
+
+1.  **Attempt for ten minutes before asking anything.** Read the error, add a print statement, run it again.
+2.  **Ask for a hint, not code.** If it writes code anyway, don't read it.
+3.  **Paste the exact error.** "Why did this fail?" gets an explanation. "Fix my code" gets a replacement.
+4.  **Ask it to quiz you.** After a lesson, ask for three questions on the concept with no answers shown. That's retrieval practice.
+5.  **Close the tab and rewrite the fix from memory.** If you cannot, you have not learned it yet.
+
+## When is AI the wrong teacher?
+
+<Table caption="When to use an AI assistant while learning to code.">
+<thead>
+<tr><th>Your situation</th><th>Use AI?</th></tr>
+</thead>
+<tbody>
+<tr><td>Never coded, no structure</td><td>**No.** Start with a course and a fixed sequence</td></tr>
+<tr><td>Stuck on syntax or an error message</td><td>**Yes.** This is its best use</td></tr>
+<tr><td>Debugging your own attempt</td><td>**Yes.** It reads the traceback faster than you can</td></tr>
+<tr><td>Learning a new concept from zero</td><td>**No.** Course first, AI for questions after</td></tr>
+<tr><td>Building a portfolio project</td><td>**Partly.** Let it review, not author</td></tr>
+<tr><td>Interview or exam practice</td><td>**No.** The test is unaided by definition</td></tr>
+</tbody>
+</Table>
+
+## Which courses teach coding with AI?
+
+Scrimba has two free courses on coding with AI. We read their pages on 22 Dec 2026 but have not taken either.
+
+- <AffiliateLink product="scrimba" placement="learn-to-code-with-ai-scrimba-beginner" href="/learn-to-code-with-ai-c02m">Scrimba's Learn to Code with AI</AffiliateLink>: 4.6 hours, 42 lessons, marked Beginner. Scrimba lists it among its free courses; the course page says "Open".
+- <AffiliateLink product="scrimba" placement="learn-to-code-with-ai-scrimba-agentic" href="/learn-agentic-coding-c0g68l84pg">Scrimba's Learn Agentic Coding</AffiliateLink>: 112 minutes, 31 lessons, marked Intermediate and Free. It suits people who can already code.
+
+## Do you need to pay for more tutor questions?
+
+Stay on the free plan until its limits block you. Three tutor messages a day are enough to test the workflow above. On the free plan, energy also caps how many challenges you pass in a day ([what the free energy limit means](/is-coddy-free/)). Pro is the only plan that raises the Bugsy cap, at <Price plan="pro" period="monthly" /> a month (US web price, checked 21 Dec 2026; [what Pro adds over Plus](/coddy-plus-vs-pro/)).
+
+<CtaCard product="coddy" placement="learn-to-code-with-ai-cta" href="/onboard" title="Start Coddy's free plan">
+No card. Free has a daily energy limit.
+</CtaCard>
+
+## FAQ
+
+<Faq />
+
+<Receipt rows={[
+  ["Tested", "Free Coddy account, 19 Nov 2026"],
+  ["Paid", "$0"],
+  ["Saw", "Bugsy blocked after 3 messages; complete working code for an unsolved challenge, twice"],
+  ["Read only", "Plus and Pro limits from Coddy's help centre; the studies cited; Scrimba's two AI course pages, 22 Dec 2026"],
+  ["Not tested", "Pro and its best AI model; Scrimba's AI courses"],
+]} />

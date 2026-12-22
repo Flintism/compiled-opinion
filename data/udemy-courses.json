@@ -1,0 +1,54 @@
+{
+  "_rule": "A course is listed only if its rating is 4.5 or higher, it has at least 500 ratings, it was updated within the last 18 months, and its curriculum matches the page that shows it. Each course: id, url (the exact tracking link from the partner dashboard), title, short (the name on its button), instructor, hours, rating, ratings, updated, checkedAt.",
+  "checkedAt": "2026-12-21",
+  "courses": [
+    {
+      "id": "100-days-of-code-angela",
+      "url": "https://trk.udemy.com/c/6960155/3281534/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2F100-days-of-code%2F",
+      "title": "100 Days of Code™: The Complete Python Pro Bootcamp",
+      "short": "100 Days of Code",
+      "instructor": "Dr. Angela Yu",
+      "hours": 52,
+      "rating": 4.7,
+      "ratings": 442092,
+      "updated": "Nov 2026",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "complete-javascript-jonas",
+      "url": "https://trk.udemy.com/c/6960155/3281534/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fthe-complete-javascript-course%2F",
+      "title": "The Complete JavaScript Course 2025: From Zero to Expert!",
+      "short": "The Complete JavaScript Course",
+      "instructor": "Jonas Schmedtmann",
+      "hours": 71,
+      "rating": 4.7,
+      "ratings": 234842,
+      "updated": "Oct 2025",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "react-complete-guide-max",
+      "url": "https://trk.udemy.com/c/6960155/3281534/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Freact-the-complete-guide-incl-redux%2F",
+      "title": "React - The Complete Guide (incl. Next.js, Redux)",
+      "short": "React - The Complete Guide",
+      "instructor": "Maximilian Schwarzmüller (Academind)",
+      "hours": 71,
+      "rating": 4.6,
+      "ratings": 243087,
+      "updated": "Jan 2026",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "web-dev-bootcamp-angela",
+      "url": "https://trk.udemy.com/c/6960155/3281534/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fthe-complete-web-development-bootcamp%2F",
+      "title": "The Complete Full-Stack Web Development Bootcamp",
+      "short": "the Web Development Bootcamp",
+      "instructor": "Dr. Angela Yu",
+      "hours": 61,
+      "rating": 4.7,
+      "ratings": 476914,
+      "updated": "Nov 2025",
+      "checkedAt": "2026-12-21"
+    }
+  ]
+}

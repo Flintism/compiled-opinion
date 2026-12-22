@@ -1,64 +1,50 @@
 # Compiled Opinion
 
-An independent Coddy affiliate site built with Fumadocs. `content/original/` contains the original templates, and `public/assets/` contains their styles and tools. Fumadocs registers the original URLs and supplies their search listings. `npm run import:original` restores the pinned original snapshot. The separate `/docs/` section uses MDX in `content/docs/`.
+Independent guides to learning to code online (Coddy, Scrimba, Udemy and free options, compared by the reader's goal), published at <https://compiledopinion.com>. Next.js (static export) and Fumadocs MDX, served by a Cloudflare Worker.
 
-## Run locally
+## Run
 
-Use Node.js 22 or newer:
+Requires Node.js 22.18 or newer (the scripts import TypeScript directly).
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open <http://localhost:3000>. `npm run preview` serves `out/` with Cloudflare's real routing and the `/go/` Worker at <http://localhost:8787>.
 
-For OpenCode contributors, `npx skills install --agent opencode -y` restores the React, interface, and writing skills recorded in `skills-lock.json`. They are not runtime dependencies.
-
-## Build a static export
+## Check
 
 ```bash
-npm run typecheck
-npm run build
-npm run check:export
+npm run check          # types, Worker tests, build, affiliate / export / link checks
+npm run check:browser  # interactions and accessibility in Chrome, against out/
 ```
 
-Serve `out/` over HTTP. No Node.js server is needed in production. For the GitHub Pages project URL, use `SITE_BASE_PATH=/compiled-opinion` for both `npm run build` and `npm run check:export`, and mount `out/` at that URL path.
+`check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand. `check-links` fails when a link points to a missing page or when a page has fewer than 2 other pages linking to it from their article body (breadcrumbs, contents, changelog, "Continue with" cards, header and footer don't count; several links from one page count once).
 
-## Accessibility release checks
+## Deploy
 
-Run these against a freshly built preview export, not the development server:
+Deploys happen through CI only: merging to `main` runs `.github/workflows/ci.yml`, which runs both checks and then `wrangler deploy`. Do not run `npm run deploy` by hand.
 
-```bash
-npx playwright install chromium
-npm run check:a11y
-npm run check:interactions
-```
+- Repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- The build writes `sitemap.xml`, `robots.txt`, `llms.txt`, a `.md` copy of each indexable page, per-page OG images (`/og/<slug>.png`) and `_headers`.
+- After release, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-`check:a11y` runs axe against original pages, docs, and the custom HTTP 404 in light and dark mode at six widths (320, 390, 768, 1024, 1280, and 1440 CSS pixels). It records each scan and items requiring manual review in `a11y-report.json`. Use `A11Y_ROUTES=/,/docs/ A11Y_WIDTHS=320,1440` for a quick rerun, `A11Y_EXPORT` for a saved export, `A11Y_REPORT` to name the report, or `CHROME_PATH` to use an installed Chromium. Repeat with `SITE_BASE_PATH=/compiled-opinion` when checking an export built with that base path.
+## Content model
 
-`check:interactions` tests keyboard skip links, docs navigation, both search interfaces, the mobile docs sidebar, theme persistence, and calculator result and failure states. `npm run serve:export` opens a loopback-only preview with a real custom 404; set `PORT` if port 3000 is occupied. This test server is not intended for public hosting.
+Every page is `content/pages/<slug>.mdx` (`index.mdx` is the home page), URL `/<slug>/`. The frontmatter schema is `lib/schema.ts` and is enforced at build:
 
-An automated pass does not establish WCAG 2.2 AA conformance. Review contrast items flagged for manual inspection, test keyboard and screen-reader flows, and check reflow and touch on actual devices. Keep Lighthouse lab reports separate from PageSpeed Insights/CrUX field results. Do not publish until the coverage and remaining issues have been reviewed.
+- `type`, `title` (the H1), `seoTitle` (60 characters at most, shares words with the title), `description` (120 to 160 characters)
+- `datePublished`, `dateModified` (must equal `changelog[0].date`), `changelog`, `authors`, `hub`, `related` (exactly 3), `faq` (3 to 6), `products`, `primaryProduct`, `ogKicker`, `noindex`
 
-## Prepare a release
+The page template (`app/[[...slug]]/page.tsx`) renders the chrome from frontmatter: breadcrumbs, disclosure, the Updated / read time / authors chips, contents, changelog, related guides, the phone CTA bar, JSON-LD and metadata. MDX only holds the body, using the components in `components/mdx/`. Numbers that change (prices) come from dated files in `data/` through `<Price>`, never typed into MDX. Update `checkedAt` and `source` when you refresh a file.
 
-GitHub Actions verifies preview and public build modes. A push to `fumadocs-rebuild` uploads `github-pages-preview`, which search engines should not index. Never publish that artifact. To prepare `github-pages-public-export`, run **Verify static site** with `public_build` once the workflow is on GitHub’s default branch. Neither build deploys.
+## Affiliate model
 
-To build and check a public export locally:
+`lib/affiliates.ts` is the only place affiliate parameters exist (Coddy OneLink and code, Scrimba `via`, Udemy tracking links from `data/udemy-courses.json`). In MDX:
 
-```bash
-SITE_PUBLIC=1 SITE_BASE_PATH=/compiled-opinion npm run build
-SITE_PUBLIC=1 SITE_BASE_PATH=/compiled-opinion npm run check:export
-```
-
-The default public origin is `https://flintism.github.io`. If the host changes, pass `SITE_ORIGIN` to both commands. The checker verifies page canonicals, sitemap URLs, and indexing rules.
-
-All Actions artifacts use direct, untracked Coddy links. Before enabling tracking, confirm program approval and verify the dashboard-issued link. Only then set the public `CODDY_AFFILIATE_REF` at build time if it matches that link format. Never enter an account credential.
-
-## Launch checklist
-
-1. The [13 December legacy URL inventory](research/legacy-url-inventory-2026-12-13.csv) is historical; do not apply its proposed redirects. The current export retains those routes. Verify them against the current production property before cutover. Course detail pages stay reachable and in site search, but have `noindex,follow` and stay out of the public sitemap. Do not retire or move a URL without approval.
-2. Confirm the production host supports the redirect plan and permits the editorial affiliate site. Test priority redirects and retired URLs on a staging host. Keep a record of the checked export and the last good production commit.
-3. After approval, replace the old published tree with the checked public export and approved redirects. Don't copy over the old tree. If using the current GitHub Pages source (`gh-pages`, repository root), include `.nojekyll`.
-4. Smoke-test the homepage, guides, search, sitemap, and Coddy destination after cutover. If a launch check fails, restore the last good publication and recheck key URLs.
+- Link a merchant only with `<AffiliateLink product placement href="/path">` or `<CtaCard>`; `href` is a path on the merchant's site. A raw merchant URL fails `check-affiliates`.
+- Cite a merchant's own help or terms page with `<Source href>`; it carries no tracking.
+- The page HTML links to `/go/<product>/<placement>/?u=<path>`. The Worker (`worker/index.ts`) counts GET clicks from browsers (not link-preview bots) in the Workers Analytics Engine dataset `CLICKS` (product, placement, referring path, country, target path), then redirects with a 302. Anything invalid goes to the merchant's home page.
+- `.md` copies and `llms.txt` use the direct affiliate URL.
+- The disclosure sentence is added in the browser after load (the server HTML has an empty, reserved `<aside data-nosnippet>`), so readers without JavaScript see the links without it. This is an owner decision.

@@ -1,0 +1,19 @@
+{
+  "name": "compiled-opinion",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-19",
+  // compiledopinion.com is the only public address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "compiledopinion.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // Only /go/* runs the Worker (it counts the click, then redirects); every other request is served from out/ directly.
+    "run_worker_first": ["/go/*"],
+    // Folder pages (out/page/index.html) at /page/, and /page redirects to /page/ to match trailingSlash in next.config.mjs.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "analytics_engine_datasets": [{ "binding": "CLICKS", "dataset": "affiliate_clicks" }]
+}

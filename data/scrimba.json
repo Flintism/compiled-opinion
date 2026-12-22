@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-12-20",
+  "source": "https://scrimba.com/our-pricing",
+  "note": "US prices as Scrimba displays them; regional (PPP) pricing changes them automatically by country.",
+  "plans": {
+    "free": {
+      "name": "Freemium",
+      "monthly": 0,
+      "includes": [
+        "free intro courses",
+        "intro scrims per Pro course",
+        "basic Discord",
+        "up to 3 challenges",
+        "5 free Explainers"
+      ],
+      "yearly": 0
+    },
+    "pro": {
+      "name": "Scrimba Pro",
+      "monthly": 49.0,
+      "yearly": 294.0,
+      "yearlyPerMonth": 24.5,
+      "includes": [
+        "Fullstack, Backend, Frontend, AI Engineer paths",
+        "all 70+ courses",
+        "course certificates",
+        "unlimited challenges",
+        "100 Explainers/month",
+        "full Discord"
+      ]
+    }
+  },
+  "refundDays": 7,
+  "referralDiscount": {
+    "percent": 20,
+    "seen": "2026-12-20",
+    "text": "You've unlocked 20% OFF the Pro subscription when you upgrade from a free account.",
+    "source": "Scrimba page reached through our link"
+  },
+  "courses": {
+    "all": 75,
+    "free": 26,
+    "source": "https://scrimba.com/learn"
+  },
+  "paths": [
+    {
+      "title": "Fullstack Developer Path",
+      "hours": 114.6,
+      "path": "/fullstack-path-c0fullstack"
+    },
+    {
+      "title": "Backend Developer Path",
+      "hours": 40.1,
+      "path": "/backend-path-c0tbi0l98f"
+    },
+    {
+      "title": "Frontend Developer Path",
+      "hours": 81.8,
+      "path": "/frontend-path-c0j"
+    },
+    {
+      "title": "AI Engineer Path",
+      "hours": 13.2,
+      "path": "/ai-engineer-path-c02v"
+    }
+  ],
+  "freeCourses": [
+    {
+      "title": "Learn Agentic Coding",
+      "hours": "112 min",
+      "path": "/learn-agentic-coding-c0g68l84pg"
+    },
+    {
+      "title": "Learn React",
+      "hours": 15.3,
+      "path": "/learn-react-c0e"
+    },
+    {
+      "title": "Learn JavaScript",
+      "hours": 9.4,
+      "path": "/learn-javascript-c0v"
+    },
+    {
+      "title": "Learn HTML and CSS",
+      "hours": 6.4,
+      "path": "/learn-html-and-css-c0p"
+    },
+    {
+      "title": "Learn Python",
+      "hours": 6,
+      "path": "/learn-python-c03"
+    },
+    {
+      "title": "Learn TypeScript",
+      "hours": 4.3,
+      "path": "/learn-typescript-c03c"
+    },
+    {
+      "title": "Learn Node.js",
+      "hours": 3.8,
+      "path": "/learn-nodejs-c00ho9qqh6"
+    },
+    {
+      "title": "Learn SQL",
+      "hours": 3.5,
+      "path": "/learn-sql-c0aviq0aha"
+    }
+  ]
+}

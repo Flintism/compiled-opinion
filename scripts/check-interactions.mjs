@@ -3,14 +3,14 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { serveExport } from './serve-export.mjs';
 
-const base = process.env.SITE_BASE_PATH || '';
-const { server, origin } = await serveExport({ base, directory: process.env.A11Y_EXPORT || 'out' });
+const routes = ['/', '/coddy-review/', '/disclosure/'];
+const { server, origin } = await serveExport();
 let browser;
 const failures = [];
 let tested = 0;
 
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+  browser = await chromium.launch({ channel: 'chrome' });
   for (const width of [320, 768, 1440]) for (const theme of ['light', 'dark']) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: width < 1100, isMobile: width < 1100 });
     const page = await context.newPage();
@@ -19,64 +19,105 @@ try {
       tested++;
       try { await run(); } catch (error) { failures.push(`${name} ${width}px ${theme}: ${error.message}`); }
     };
-    const visit = (path) => page.goto(`${origin}${base}${path}`);
-    const scan = async () => {
+    const visit = (path) => page.goto(origin + path);
+    const scan = async (exclude = []) => {
       await page.addScriptTag({ content: axe.source });
-      const issues = await page.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`));
+      const issues = await page.evaluate(async (exclude) => (await window.axe.run(exclude.length ? { exclude } : document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`), exclude);
       assert.deepEqual(issues, []);
     };
-    await check('Skip links and docs home navigation', async () => {
-      for (const route of ['/', '/docs/', '/finish-date.html']) {
+
+    await check('Skip link', async () => {
+      for (const route of routes) {
         await visit(route);
         await page.keyboard.press('Tab');
-        const target = await page.locator(':focus').getAttribute('href');
-        assert.match(target, /^#/);
+        assert.equal(await page.locator(':focus').getAttribute('href'), '#content');
         await page.keyboard.press('Enter');
         await page.keyboard.press('Tab');
-        assert.ok(await page.locator(':focus').evaluate((el, target) => document.querySelector(target).contains(el), target));
+        assert.ok(await page.locator(':focus').evaluate((el) => document.querySelector('#content').contains(el)));
       }
-      await visit('/docs/');
-      await page.getByRole('link', { name: 'Compiled Opinion', exact: true }).filter({ visible: true }).first().click();
-      await page.waitForURL(`${origin}${base}/`);
     });
-    await check('Original search: empty, results, option navigation and focus return', async () => {
+    await check('Header: nothing overlaps or leaves the screen', async () => {
+      await visit('/coddy-vs-scrimba/');
+      const boxes = await page.locator('header.site > *, header.site nav a').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { name: el.textContent.trim() || el.className, l: r.left, r: r.right, t: r.top, b: r.bottom, nav: !!el.closest('nav') && el.tagName === 'A' }; }));
+      const vw = await page.evaluate(() => document.documentElement.clientWidth);
+      for (const a of boxes) assert.ok(a.l >= 0 && a.r <= vw + 0.5, `${a.name} leaves the screen`);
+      const spill = await page.locator('header.site nav a').evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent));
+      assert.deepEqual(spill, [], 'label text spills out of its link');
+      const peers = (a, b) => a.nav === b.nav;  // compare links with links, header children with header children
+      for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) if (peers(a, b) && a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1) assert.fail(`${a.name} overlaps ${b.name}`);
+    });
+    await check('Disclosure fills in after load, outside the server HTML, without moving the page', async () => {
+      for (const route of ['/', '/coddy-review/']) {
+        const raw = await (await fetch(origin + route)).text();
+        assert.ok(/<aside class="disclosure" data-nosnippet="true"[^>]*><\/aside>/.test(raw), `${route}: aside must be empty in the HTML`);
+        assert.ok(!/We earn a commission/.test(raw.replace(/<script[\s\S]*?<\/script>/g, '')), `${route}: disclosure text in the HTML`);
+        await visit(route);
+        await page.locator('aside.disclosure').getByText(/We earn a commission if you buy through the [A-Za-z ,]+ links/).waitFor();
+        // Same layout as with JS off, where the aside stays empty: nothing moves when the sentence appears. (Measuring
+        // CLS directly also picks up sub-pixel web-font swaps, which are not the disclosure.)
+        const top = () => page.evaluate(() => ({ h1: document.querySelector('h1').getBoundingClientRect().top, aside: document.querySelector('aside.disclosure').offsetHeight }));
+        const noJs = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+        const bare = await noJs.newPage();
+        await bare.goto(origin + route);
+        const before = await bare.evaluate(() => ({ h1: document.querySelector('h1').getBoundingClientRect().top, aside: document.querySelector('aside.disclosure').offsetHeight }));
+        await noJs.close();
+        const after = await top();
+        assert.ok(Math.abs(before.h1 - after.h1) < 1.5 && before.aside === after.aside, `${route}: layout moved ${JSON.stringify({ before, after })}`);
+      }
+      await visit('/disclosure/');
+      assert.equal(await page.locator('aside.disclosure').count(), 0);
+    });
+    await check('Merchant links go through /go/', async () => {
+      await visit('/coddy-review/');
+      const links = page.locator('a[data-product]');
+      assert.ok(await links.count() >= 2);
+      for (const a of await links.all()) {
+        assert.match(await a.getAttribute('href'), /^\/go\/coddy\/[a-z0-9-]+\/\?u=\/onboard$/);
+        assert.equal(await a.getAttribute('rel'), 'sponsored nofollow noopener');
+      }
+    });
+    if (width === 1440 && theme === 'light') await check('Search: the main query of each page puts that page first', async () => {
+      const cases = { 'is coddy free': '/is-coddy-free/', 'coddy plus vs pro': '/coddy-plus-vs-pro/', 'coddy price history': '/coddy-price-history/', 'coddy alternatives': '/coddy-alternatives/', 'coddy vs mimo': '/coddy-vs-mimo/', 'coddy vs scrimba': '/coddy-vs-scrimba/', 'coddy courses': '/coddy-courses/', 'python apps': '/best-free-python-apps/', 'learn python': '/learn-python/', 'learn web development': '/learn-web-development-free/', 'coding certificates': '/are-coding-certificates-worth-it/', 'finish date calculator': '/coddy-finish-date-calculator/', 'coddy facts': '/coddy-facts/', 'learn to code': '/how-to-learn-coding-online/', 'scrimba price': '/scrimba-review/', 'scrimba review': '/scrimba-review/', 'udemy review': '/udemy-review/', 'scrimba vs udemy': '/scrimba-vs-udemy/' };
       await visit('/');
-      const button = page.locator('.searchbtn');
+      await page.locator('.searchbtn').click();
       const query = page.getByRole('combobox');
+      const wrong = [];
+      for (const [q, want] of Object.entries(cases)) {
+        await query.fill(q);
+        await page.waitForFunction((q) => document.querySelector('#sd-o0') && document.querySelector('.sd-status')?.textContent && document.querySelector('#sd-q').value === q, q);
+        await page.waitForTimeout(150);
+        const got = new URL(await page.locator('#sd-o0').getAttribute('href'), origin).pathname;
+        if (got !== want) wrong.push(`"${q}" -> ${got}, want ${want}`);
+      }
+      assert.deepEqual(wrong, []);
+      await query.press('Escape');
+    });
+    await check('Search: opens from button and Ctrl+K, finds a page, closes with focus return', async () => {
+      const loaded = [];
+      page.on('request', (r) => { if (r.url().endsWith('/search.json')) loaded.push(r.url()); });
+      await visit('/');
+      assert.deepEqual(loaded, [], 'index must not load before the dialog opens');
+      const button = page.locator('.searchbtn');
       await button.press('Enter');
-      await page.locator('dialog[open]').waitFor();
-      await query.fill('zqxvmfakequery');
-      await page.getByText(/No match/).waitFor();
-      await scan();
-      await query.fill('python');
+      const dialog = page.locator('dialog[open]');
+      await dialog.waitFor();
+      const query = page.getByRole('combobox');
+      await query.fill('refund');
       await page.getByRole('option').first().waitFor();
+      await scan();
       await query.press('ArrowDown');
       assert.ok(await query.getAttribute('aria-activedescendant'));
-      await scan();
-      await query.press('Escape');
+      await query.fill('xqzzy');
+      await page.getByText(/^Nothing matches/).waitFor();
+      await query.press('Escape'); // one press closes, as the dialog's hint says
+      await dialog.waitFor({ state: 'detached' });
       await page.locator('.searchbtn:focus').waitFor();
-    });
-    await check('Fumadocs sidebar and search dialog', async () => {
-      await visit('/docs/');
-      const menu = page.getByRole('button', { name: 'Open Sidebar', exact: true });
-      if (await menu.isVisible()) {
-        await menu.press('Enter');
-        const close = page.locator('#nd-sidebar-mobile').getByRole('button', { name: 'Close Sidebar', exact: true });
-        await close.waitFor();
-        await scan();
-        await close.press('Enter');
-        await close.waitFor({ state: 'hidden' });
-      }
-      const trigger = page.getByRole('button', { name: /^(Open )?Search/ }).filter({ visible: true }).first();
-      await trigger.press('Enter');
-      const dialog = page.getByRole('dialog', { name: 'Search' });
-      await dialog.waitFor();
-      const query = dialog.getByRole('combobox');
-      await query.fill('python');
-      await dialog.getByRole('option').first().waitFor({ timeout: 5000 });
-      await scan();
-      await query.press('Escape');
-      await dialog.waitFor({ state: 'hidden' });
+      await page.keyboard.press('Control+k');
+      await page.locator('dialog[open]').waitFor();
+      await page.getByRole('combobox').fill('refund');
+      await page.getByRole('option').first().waitFor();
+      await page.getByRole('combobox').press('Enter');
+      await page.waitForURL((url) => url.pathname !== '/');
     });
     await check('Theme toggle persists', async () => {
       await visit('/');
@@ -87,46 +128,76 @@ try {
       assert.equal(await page.locator('html').getAttribute('data-theme'), next);
       await page.evaluate(() => localStorage.removeItem('theme'));
     });
-    if (width === 320) await check('Claims table scrolls from the keyboard', async () => {
-      await visit('/coddy-claims.html');
-      const region = page.getByRole('region', { name: 'Verdict labels used on this page.' });
-      for (let i = 0; i < 60; i++) {
-        await page.keyboard.press('Tab');
-        if (await region.evaluate((el) => el === document.activeElement)) break;
+    await check('Mobile CTA: only on phones, after the verdict, stays closed once dismissed', async () => {
+      await visit('/coddy-review/');
+      const bar = page.locator('.mobilecta');
+      await page.evaluate(() => window.scrollTo(0, 900));
+      if (width > 700) {
+        assert.ok(!(await bar.isVisible()));
+        return;
       }
-      assert.ok(await region.evaluate((el) => el === document.activeElement));
-      await page.keyboard.press('ArrowRight');
-      await page.waitForFunction(() => document.getElementById('claims-key-caption')?.closest('.tablewrap')?.scrollLeft > 0);
-    });
-    await check('Calculator keyboard result and restored settings', async () => {
-      await visit('/finish-date.html?days=4&pace=8');
-      await page.locator('[data-result] .calc-course').waitFor();
-      const slider = page.locator('#calc-days');
-      assert.equal(await slider.inputValue(), '4');
-      await slider.press('ArrowRight');
-      assert.equal(await slider.inputValue(), '5');
-      assert.equal(new URL(page.url()).searchParams.get('days'), '5');
+      await bar.waitFor({ state: 'visible' });
+      await bar.getByRole('button').click();
+      await bar.waitFor({ state: 'hidden' });
       await page.reload();
-      await page.locator('[data-result] .calc-course').waitFor();
-      assert.equal(await slider.inputValue(), '5');
-      await scan();
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await page.waitForTimeout(300);
+      assert.ok(!(await bar.isVisible()));
+      await page.evaluate(() => sessionStorage.clear());
+      await visit('/disclosure/');
+      assert.equal(await page.locator('.mobilecta').count(), 0);
     });
-    await check('Calculator data failure', async () => {
-      await page.route('**/assets/courses.json', (route) => route.abort());
-      try {
-        await visit('/finish-date.html');
-        await page.getByText(/The course list did not load/).waitFor({ timeout: 4000 });
-        await scan();
-      } finally {
-        await page.unroute('**/assets/courses.json');
-      }
+    await check('Contents link scrolls to its heading', async () => {
+      await visit('/coddy-review/');
+      if (width < 1400) await page.locator('.tocbox summary').click();
+      await page.locator('.tocbox a', { hasText: 'Our verdict' }).click();
+      assert.ok(await page.locator('#our-verdict').evaluate((el) => el.getBoundingClientRect().top < 400));
     });
-    await check('Short-course calculator tie uses the session count', async () => {
-      await visit('/finish-date.html?course=currency_converter__python_project&days=1&pace=8');
-      const result = page.locator('[data-result]');
-      await result.getByText('Free and Plus both take 1 session in this estimate.').waitFor();
-      assert.match(await result.innerText(), /Assumed study days: Sat\./);
-      assert.match(await result.getByRole('link', { name: /on Coddy/ }).getAttribute('href'), /^https:\/\/coddy\.tech\/landing\/courses\/currency_converter__python_project$/);
+    await check('Finish-date calculator: server form, dates after mount, inputs and share URL', async () => {
+      const raw = await (await fetch(origin + '/coddy-finish-date-calculator/')).text();
+      assert.equal((raw.match(/<optgroup/g) ?? []).length, 9, 'select is server-rendered with optgroups');
+      assert.ok(/If you started on 20 Dec 2026/.test(raw) && /<noscript>/.test(raw), 'static twin is in the HTML');
+      assert.ok(!/class="cbars"/.test(raw), 'no computed dates in the server HTML');
+      await visit('/coddy-finish-date-calculator/?course=python&days=5&pace=3');
+      await page.locator('.cbars').waitFor();
+      await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); });
+      const verdict = page.locator('.calc-verdict');
+      assert.match(await verdict.innerText(), /Free and Plus both take 73 sittings/);
+      const label = await page.locator('.cbars').getAttribute('aria-label');
+      await page.locator('#calc-pace').fill('20');
+      await page.getByText(/Plus could finish \d+ days? sooner/).waitFor();
+      assert.notEqual(await page.locator('.cbars').getAttribute('aria-label'), label);
+      assert.match(page.url(), /[?&]pace=20/);
+      await page.locator('#calc-course').selectOption('sql');
+      await page.locator('#calc-days').fill('2');
+      assert.match(page.url(), /course=sql&days=2&pace=20/);
+      assert.match(await page.locator('.calc-course').innerText(), /^SQL: 99 lesson pages/);
+      assert.match(await page.locator('.calc-go a').getAttribute('href'), /^\/go\/coddy\/calculator\/\?u=\/landing\/sql$/);
+      await page.getByRole('button', { name: 'Copy a link to this result' }).click();
+      await page.getByRole('button', { name: 'Link copied' }).waitFor();
+      assert.match(await page.evaluate(() => window.__copied), /course=sql&days=2&pace=20/);
+      await scan(['header.site']); // the shared header is checked by check-a11y
+    });
+    await check('Course index: complete without JavaScript, filter only hides rows', async () => {
+      const raw = await (await fetch(origin + '/coddy-courses/')).text();
+      assert.equal((raw.match(/<li id="[^"]+" data-name/g) ?? []).length, 185);
+      assert.ok(!/<li [^>]*hidden/.test(raw));
+      await visit('/coddy-courses/');
+      const filter = page.getByRole('textbox', { name: 'Find a course' });
+      const openGroups = () => page.$$eval('.cidx-group', (g) => g.map((d) => d.open).join());
+      const openBefore = await openGroups();
+      await filter.fill('lua');
+      await page.getByText(/^\d+ courses?$/).waitFor();
+      const visible = await page.locator('.cidx li:visible').count();
+      assert.ok(visible >= 1 && visible < 10, `lua matched ${visible}`);
+      assert.ok(await page.locator('#lua').isVisible());
+      await filter.fill('zzzz');
+      await page.getByText(/^No courses match/).waitFor();
+      await page.getByRole('button', { name: 'Clear' }).click();
+      assert.equal(await openGroups(), openBefore, 'Clear puts back the groups that were open before the search');
+      assert.equal(await page.locator('.cidx li:visible').count(), 185 - (await page.locator('.cidx-group:not([open]) li').count()));
+      assert.match(await page.locator('#python a', { hasText: 'Finish date' }).getAttribute('href'), /course=python$/);
+      await scan(['header.site']);
     });
     await context.close();
   }

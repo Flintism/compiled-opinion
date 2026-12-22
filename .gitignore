@@ -4,7 +4,9 @@ node_modules/
 .impeccable/
 .agents/skills/
 out/
-a11y-report.json
 next-env.d.ts
 *.tsbuildinfo
 .env*
+.wrangler/
+# Written by `next dev` (Next.js agent notes); not part of this project.
+AGENTS.md

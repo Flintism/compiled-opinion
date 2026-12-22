@@ -1,19 +1,11 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
-## Platform
-
-web
+Compiled Opinion is an independent guide to Coddy, and the apps beginners compare it with, for beginner programmers deciding whether to try it or pay for a plan. It is published at compiledopinion.com.
 
 ## Stack
 
-Fumadocs on Next.js, with MDX for the guides.
+A static export from Next.js and Fumadocs MDX (`content/pages/*.mdx`), served by a Cloudflare Worker that also handles the `/go/` affiliate redirect.
 
-## Product Purpose
+## Constraints
 
-Compiled Opinion is an independent Coddy affiliate site for beginner programmers deciding whether to try Coddy or pay for a plan. The guide makes the trade-offs and affiliate relationship visible before readers leave for Coddy.
-
-## Capabilities and Constraints
-
-Keep the original site's appearance, sections, content, and URLs. Use Fumadocs and Next.js underneath. Keep the local rebuild separate from the currently published site.
+The look follows modern developer publications (daily.dev, dev.to, the Stack Overflow blog), built with Tailwind v4 and shadcn-style primitives; keep client JS minimal. URLs are clean with a trailing slash. State any affiliate relationship on the page before readers leave for Coddy. Do not invent testing, prices or sources: every price and claim carries its date.
