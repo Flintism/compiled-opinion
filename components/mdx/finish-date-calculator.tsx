@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 // Button classes are the precomputed output of the ui/button variants, so the class-merge engine stays out of client JS.
 import { cardClasses } from '@/components/ui/card-classes';
 import coddy from '../../data/coddy.json';
-import { categories, courseBySlug } from '../../lib/courses';
+import { categories, courseBySlug, crawlDate } from '../../lib/courses';
 import { WEEKDAYS, daysFor, estimate, fmt, noon, plural, whole } from '../../lib/finish-date';
 import { formatDate } from '../../lib/format';
 import { AffiliateLink } from './affiliate-link';
@@ -66,7 +66,7 @@ export function FinishDateCalculator() {
       <div className="calc-result mt-4 flex min-h-96 flex-col gap-3 border-t sm:min-h-80 pt-4 text-[.9375rem] leading-relaxed [&_p]:m-0" aria-live="polite">
         {r ? (
           <>
-            <p className="calc-course"><strong>{course.title}</strong>: {plural(course.lessons, 'lesson page')} in our 18 Nov 2026 catalogue count.</p>
+            <p className="calc-course"><strong>{course.title}</strong>: {plural(course.lessons, 'lesson page')} in our {formatDate(crawlDate)} catalogue count.</p>
             <div className="cbars grid gap-3" role="img" aria-label={`Free plan finishes ${fmt(r.freeEnd)}; Plus finishes ${fmt(r.plusEnd)}`}>
               {bar('Free plan', r.freeSpan, r.freeEnd, 'is-free', 'bg-muted-foreground')}
               {bar('Plus', r.plusSpan, r.plusEnd, 'is-plus', 'bg-primary')}

@@ -115,7 +115,8 @@ export default async function Page({ params }: Props) {
     return <Tag id={id}>{children}{Tag === 'h2' && id && !home && <a className="anchor" href={`#${id}`} aria-label={`Link to section: ${textOf(children)}`}>#</a>}</Tag>;
   };
   const components = {
-    h2: heading('h2'), h3: heading('h3'), a: Link, strong: Strong,
+    h2: heading('h2'), h3: heading('h3'), a: Link,
+    ...((home || fm.type === 'hub') && { strong: Strong }),
     ...(fm.type === 'hub' && {
       li: ({ children, ...props }: ComponentProps<'li'>) => <li {...props}>{splitTitle(children)}</li>,
       p: ({ children, ...props }: ComponentProps<'p'>) => {
@@ -186,7 +187,6 @@ export default async function Page({ params }: Props) {
               </details>
             )}
             {fm.related && <RelatedGuides items={fm.related} />}
-            {!fm.noindex && !home && <p className="updated"><span>Last updated: <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span></p>}
           </div>
         </div>
       </article>

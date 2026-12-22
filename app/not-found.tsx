@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 // One reason per header section (site.nav), so the cards match the nav labels.
 const why: Record<string, string> = {
-  'how-to-learn-coding-online': 'A free-first route for complete beginners',
+  'how-to-learn-coding-online': 'Free and paid routes, by goal',
   reviews: 'Coddy, Scrimba and Udemy: who each one suits',
   compare: 'Apps and courses side by side, with dated prices',
-  tools: 'Finish-date calculator, course index and facts',
+  tools: 'Finish-date calculator, course search and facts',
 };
 
 export default function NotFound() {

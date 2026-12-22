@@ -26,8 +26,7 @@ export const KeyNum = ({ value, children }: { value: ReactNode; children: ReactN
 
 type Tone = 'good' | 'warn' | 'bad' | 'neutral';
 const who_ = 'claim-who block text-xs font-bold uppercase tracking-[.08em] text-muted-foreground';
-/** A claim from the product, what was seen, and whether it held up. `children` is the footer line. */
-/** `who` names the source of the claim when it isn't Coddy ("Mimo says", "The common advice"). */
+/** A claim from the product, what was seen, and whether it held up. `who` names the source when it isn't Coddy ("Mimo says", "The common advice"); `children` is the footer line. */
 export function Claim({ says, where, saw, tone = 'neutral', label, who = 'Coddy says', children }: { says: ReactNode; where: ReactNode; saw: ReactNode; tone?: Tone; label: string; who?: string; children?: ReactNode }) {
   return (
     <article className={cn('claim', cardClasses, 'my-4 overflow-hidden text-[.9375rem] leading-relaxed')}>
@@ -36,14 +35,14 @@ export function Claim({ says, where, saw, tone = 'neutral', label, who = 'Coddy 
         <p className="claim-where m-0 mt-1 text-[.8125rem] text-muted-foreground">{where}</p>
       </div>
       <p className="claim-saw m-0 px-5 py-3"><span className={cn(who_, 'text-primary')}>We saw</span> {saw}</p>
-      <div className="claim-foot flex flex-wrap items-center gap-x-3 gap-y-2 px-5 pb-4 text-sm text-muted-foreground"><span className={badgeVariants({ variant: tone, className: `vchip vchip-${tone} h-auto whitespace-normal` })}>{label}</span> <div className="min-w-0 basis-full sm:flex-1 sm:basis-40 [&_p]:m-0">{children}</div></div>
+      <div className="claim-foot flex flex-wrap items-center gap-x-3 gap-y-2 px-5 pb-4 text-sm text-muted-foreground"><span className={badgeVariants({ variant: tone, className: `vchip vchip-${tone} h-auto whitespace-normal` })}>{label}</span> {children && <div className="min-w-0 basis-full sm:flex-1 sm:basis-40 [&_p]:m-0">{children}</div>}</div>
     </article>
   );
 }
 
 /** "What this page is based on" slip. `updated` is the page's dateModified. */
 export const Receipt = ({ rows, updated }: { rows: [string, string][]; updated: string }) => (
-  <aside className={cn('slip', cardClasses, 'my-6 p-5 text-sm leading-relaxed')} aria-label="What this page is based on">
+  <aside className={cn('slip', cardClasses, 'mt-10 mb-6 p-5 text-sm leading-relaxed')} aria-label="What this page is based on">
     <p className="rc-head m-0 mb-3 flex flex-wrap items-center justify-between gap-2"><span className="rc-title font-display text-base font-bold">The receipt</span><span className={badgeVariants({ variant: 'outline', className: 'stamp-check text-muted-foreground' })}>UPDATED {formatDate(updated).toUpperCase()}</span></p>
     <dl className="m-0 divide-y">{rows.map(([label, text], i) => <div key={i} className="grid gap-x-4 py-2 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)]"><dt className="font-semibold text-muted-foreground">{label}</dt><dd className="m-0 wrap-anywhere">{text}</dd></div>)}</dl>
   </aside>
@@ -77,19 +76,14 @@ export const PickIf = ({ name, children }: { name: string; children: ReactNode }
   <Card className="pickif my-6 *:last:mb-0 [&_ul]:mb-0"><h3 className="m-0 mb-2">Pick {name} if</h3>{children}</Card>
 );
 
-const data = { coddy, scrimba } as Record<string, { checkedAt: string | null; plans: Record<string, { monthly: number; yearly: number }> }>;
+const data = { coddy, scrimba } as Record<string, { checkedAt: string | null; plans: Record<string, { monthly: number; yearly: number; yearlyPerMonth?: number }> }>;
 
 /** A dated price from data/<product>.json, never typed into MDX. */
-export function Price({ product = 'coddy', plan, period, checked }: { product?: string; plan: string; period: 'monthly' | 'yearly'; checked?: boolean }) {
+export function Price({ product = 'coddy', plan, period }: { product?: string; plan: string; period: 'monthly' | 'yearly' | 'yearlyPerMonth' }) {
   const { checkedAt, plans } = data[product];
   const value = plans[plan]?.[period];
   if (value === undefined || !checkedAt) throw new Error(`No ${period} price for ${product}/${plan}`);
-  return (
-    <>
-      {value === 0 ? '$0' : `$${value.toFixed(2)}`}
-      {checked && <small className="price-checked text-[.8em] text-muted-foreground"> (checked {formatDate(checkedAt)})</small>}
-    </>
-  );
+  return value === 0 ? '$0' : `$${value.toFixed(2)}`;
 }
 
 /** FAQ items from frontmatter; the same data feeds the FAQPage JSON-LD. `[text](/path/)` renders a link. */

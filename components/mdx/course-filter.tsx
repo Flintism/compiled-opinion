@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { plural } from '../../lib/finish-date';
 // Button classes are the precomputed output of the ui/button variants, so the class-merge engine stays out of client JS.
 
 /** Hides rows of the server-rendered course list; nothing else. Without JavaScript the full list stays. */
@@ -9,6 +10,7 @@ export function CourseFilter() {
   const [status, setStatus] = useState('');
   const [ready, setReady] = useState(false); // the input does nothing without JavaScript, so it appears only after mount
   const input = useRef<HTMLInputElement>(null);
+  const searching = useRef(false);
 
   // A group chip (or a shared #group link) opens its closed group, not just scrolls to it.
   useEffect(() => {
@@ -29,12 +31,17 @@ export function CourseFilter() {
         if (!li.hidden) matches++;
       });
       group.hidden = matches === 0;
-      if (q) (group as HTMLDetailsElement).open = matches > 0;
+      const details = group as HTMLDetailsElement;
+      // Snapshot which groups were open when a search starts, and put them back when it is cleared.
+      if (q && !searching.current) details.dataset.wasOpen = details.open ? '1' : '';
+      if (q) details.open = matches > 0;
+      else if (searching.current) details.open = details.dataset.wasOpen === '1';
       group.querySelector('summary .num')!.textContent = String(matches);
       total += matches;
     });
     wrap.querySelector<HTMLElement>('.cidx-chips')!.hidden = !!q;
-    setStatus(total === 0 ? 'No courses match. Try a language or part of a course name.' : plural(total));
+    searching.current = !!q;
+    setStatus(total === 0 ? 'No courses match. Try a language or part of a course name.' : plural(total, 'course'));
     setReady(true);
   }, [query]);
 
@@ -50,5 +57,3 @@ export function CourseFilter() {
     </>
   );
 }
-
-const plural = (n: number) => `${n} ${n === 1 ? 'course' : 'courses'}`;

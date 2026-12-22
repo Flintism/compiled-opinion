@@ -27,7 +27,7 @@ export function pageMetadata(page: Page): Metadata {
       description: fm.description,
       url,
       siteName: site.name,
-      locale: 'en_US',
+      locale: 'en_GB',
       images: [image],
       ...(ARTICLE_TYPES.includes(fm.type) && { publishedTime: isoTimestamp(fm.datePublished), modifiedTime: isoTimestamp(fm.dateModified) }),
     },

@@ -12,7 +12,7 @@ const sourceName = ({ host, pathname }: URL) => {
 /** Dated table of data/coddy.json facts[], each with its source link. */
 export function CoddyFacts() {
   return (
-    <Table caption="Coddy facts, each with its source and the date we checked it">
+    <Table caption="Coddy facts, each with its source and the date we checked it.">
       <thead><tr><th scope="col">Fact</th><th scope="col">What we found</th><th scope="col">Source</th><th scope="col">Checked</th></tr></thead>
       <tbody>
         {coddy.facts.map(({ label, value, source, checkedAt }) => (

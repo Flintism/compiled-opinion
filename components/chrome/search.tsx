@@ -2,8 +2,9 @@
 
 import { useDocsSearch } from 'fumadocs-core/search/client';
 import { useEffect, useRef, useState } from 'react';
-// Button classes are the precomputed output of the ui/button variants, so the class-merge engine stays out of client JS.
 import { rankHits } from '../../lib/search-rank';
+
+// Button classes are the precomputed output of the ui/button variants, so the class-merge engine stays out of client JS.
 
 type Result = { id: string; url: string; type: string; content: string; breadcrumbs?: string[] };
 
@@ -23,7 +24,7 @@ export function SearchButton() {
   return (
     <>
       <button type="button" ref={button} className={"inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] border text-sm font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border-input bg-card hover:bg-muted min-h-11 searchbtn size-11 px-0 text-muted-foreground max-lg:border-transparent max-lg:bg-transparent lg:h-9 lg:min-h-9 lg:w-auto lg:px-3"} aria-labelledby="site-search-label site-search-shortcut" aria-keyshortcuts="Control+K Meta+K" title="Search (Ctrl+K)" onClick={open}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <svg className="size-5 lg:size-4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <span className="sb-label hidden lg:inline" id="site-search-label">Search</span> <kbd className="sb-kbd hidden rounded border bg-muted px-1.5 font-mono text-xs lg:inline" id="site-search-shortcut">Ctrl K</kbd>
       </button>
       <dialog ref={dialog} className="searchdlg mx-auto mt-[10dvh] w-[min(36rem,calc(100%-2rem))] rounded-xl border bg-popover p-0 text-popover-foreground shadow-2xl backdrop:bg-black/50" aria-label="Search the site"
@@ -61,7 +62,7 @@ function SearchForm() {
     }
   };
   const status = error ? 'Search could not load. Check your connection and try again.'
-    : isLoading ? 'Searching…' : search && !hits.length ? `Nothing matches "${search}".` : search ? `${hits.length} results` : '';
+    : isLoading ? 'Searching…' : search && !hits.length ? `Nothing matches "${search}".` : search ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'}` : '';
   return (
     <form method="dialog" className="sd-form p-4" role="search">
       <label className="sd-label mb-2 block text-sm font-semibold" htmlFor="sd-q">Search guides</label>

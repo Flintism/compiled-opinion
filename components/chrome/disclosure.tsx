@@ -10,7 +10,7 @@ function Mounted({ children }: { children: React.ReactNode }) {
 }
 
 export const DisclosureText = ({ names }: { names: string }) => (
-  <Mounted>We earn a commission if you buy through the {names} links on this page. It doesn’t change your price or what we recommend. <a href="/disclosure/">How that works</a></Mounted>
+  <Mounted>We earn a commission if you buy through the {names} links on this page. It doesn&apos;t change your price or what we recommend. <a href="/disclosure/">How that works</a></Mounted>
 );
 
-export const CtaNote = () => <Mounted>We earn a commission if you buy through this link. It doesn’t change your price.</Mounted>;
+export const CtaNote = () => <Mounted>We earn a commission if you buy through this link. It doesn&apos;t change your price.</Mounted>;

@@ -9,12 +9,12 @@ export function CourseIndex() {
   return (
     <div className="cidx-wrap">
       <CourseFilter />
-      <nav className="cidx-chips mb-4 flex gap-2 overflow-x-auto p-1 sm:flex-wrap" aria-label="Course groups">
+      <nav className="cidx-chips -mx-1 mb-4 flex gap-2 overflow-x-auto p-1 sm:flex-wrap" aria-label="Course groups">
         {categories.map((g) => <a key={g.id} href={`#${g.id}`} className={badgeVariants({ variant: 'outline', className: 'min-h-9 shrink-0 bg-card px-3 text-sm font-medium text-foreground no-underline hover:border-primary' })}>{g.name}</a>)}
       </nav>
       {categories.map((g) => (
         <details className={`cidx-group group mb-3 scroll-mt-20 ${cardClasses}`} id={g.id} key={g.id} open={g.name === 'Core languages'}>
-          <summary className="flex min-h-12 list-none items-center gap-2 px-4 font-display font-bold before:text-primary before:content-['▸'] group-open:before:content-['▾'] [&::-webkit-details-marker]:hidden">{g.name} <span className="num rounded-full bg-muted px-2 text-xs font-semibold text-muted-foreground tabular-nums">{g.courses.length}</span></summary>
+          <summary className="flex min-h-12 list-none items-center gap-2 px-4 py-2.5 font-display font-bold before:text-primary before:content-['▸'] group-open:before:content-['▾'] [&::-webkit-details-marker]:hidden">{g.name} <span className="num rounded-full bg-muted px-2 text-xs font-semibold text-muted-foreground tabular-nums">{g.courses.length}</span></summary>
           <ul className="cidx m-0 list-none px-4 pb-2">
             {g.courses.map((c) => (
               <li id={c.slug} key={c.slug} data-name={`${c.title} ${g.name}`.toLowerCase()} className="m-0 grid scroll-mt-20 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t py-2 text-[.9375rem] leading-snug sm:grid-cols-[minmax(0,1fr)_6rem_auto_auto]">

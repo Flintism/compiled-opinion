@@ -130,7 +130,7 @@ try {
     });
     await check('Mobile CTA: only on phones, after the verdict, stays closed once dismissed', async () => {
       await visit('/coddy-review/');
-      const bar = page.locator('[class="mobilecta"]');
+      const bar = page.locator('.mobilecta');
       await page.evaluate(() => window.scrollTo(0, 900));
       if (width > 700) {
         assert.ok(!(await bar.isVisible()));
@@ -184,6 +184,8 @@ try {
       assert.ok(!/<li [^>]*hidden/.test(raw));
       await visit('/coddy-courses/');
       const filter = page.getByRole('textbox', { name: 'Find a course' });
+      const openGroups = () => page.$$eval('.cidx-group', (g) => g.map((d) => d.open).join());
+      const openBefore = await openGroups();
       await filter.fill('lua');
       await page.getByText(/^\d+ courses?$/).waitFor();
       const visible = await page.locator('.cidx li:visible').count();
@@ -192,6 +194,7 @@ try {
       await filter.fill('zzzz');
       await page.getByText(/^No courses match/).waitFor();
       await page.getByRole('button', { name: 'Clear' }).click();
+      assert.equal(await openGroups(), openBefore, 'Clear puts back the groups that were open before the search');
       assert.equal(await page.locator('.cidx li:visible').count(), 185 - (await page.locator('.cidx-group:not([open]) li').count()));
       assert.match(await page.locator('#python a', { hasText: 'Finish date' }).getAttribute('href'), /course=python$/);
       await scan(['header.site']);
