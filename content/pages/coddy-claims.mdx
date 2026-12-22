@@ -29,37 +29,25 @@ products:
 primaryProduct: "coddy"
 ogKicker: "11 claims, 5 hold up"
 faq:
-  - q: "Which of Coddy's claims did not hold up?"
-    a: "Two were contradicted by our test (the AI tutor's refusal to write solutions, and 20 questions on day one). Two are inconsistent between Coddy's own pages (offline use, course counts), one is out of date (Codecademy's price) and one cannot be verified (learner counts)."
   - q: "How old do you have to be to use Coddy?"
     a: "13 or older. Coddy's Terms, its help centre and the App Store age rating (seen 22 Nov 2026) all say 13+. Google Play shows a content rating instead (\"Everyone\" on the US store, 28 Nov 2026), which is not an age limit."
   - q: "Do Coddy's course and learner counts agree?"
     a: "No. Coddy's pages give 140 or 141 coding courses, 190+, 200+ and 300+ for everything, and 3M+ to 6.5M+ learners. The 185 on this site is our own catalogue count, not Coddy's figure. None of the numbers is audited."
+  - q: "Which of Coddy's claims did not hold up?"
+    a: "Two were contradicted by our test: the AI tutor's refusal to write solutions, and 20 questions on day one. Four more are inconsistent, out of date or unverifiable: offline use, course counts, Codecademy's price and learner counts."
 ---
-
-
-
 
 <Answer>We checked eleven things Coddy says about itself. Five hold up, two are contradicted by our test, and four are inconsistent, out of date or unverifiable. The free plan is as open as Coddy says. Coddy's AI tutor twice wrote us a full solution on 19 Nov 2026, which its help centre says it won't do.</Answer>
 
 <Verdict>
 
-**The core promise holds:** every course and certificate is free, with no card. Trust that part.<br />
-**The details slip:** the AI tutor gave us answers it promises to withhold, and Coddy's own pages disagree on offline use and course counts. Check those before you rely on them.
+**The free plan holds up:** no card, and no lesson page we crawled is marked paid. Check what Coddy says about its AI tutor, offline use and course counts before you rely on it.
 
 </Verdict>
 
 <CtaCard product="coddy" placement="coddy-claims-cta" href="/onboard" title="Start Coddy's free plan">
 No card. Free has a daily energy limit.
 </CtaCard>
-
-<KeyNums>
-<KeyNum value="11">claims checked</KeyNum>
-<KeyNum value="5">hold up</KeyNum>
-<KeyNum value="2">contradicted by our test</KeyNum>
-<KeyNum value="4">2 inconsistent, 1 out of date, 1 can't verify</KeyNum>
-<p className="kn-source">Free-account test, 19 Nov 2026. Each claim below gives its own dates.</p>
-</KeyNums>
 
 ## How do we label each verdict?
 
@@ -90,13 +78,11 @@ No card. Free has a daily energy limit.
 
 <Claim says={"\"New accounts get 20 questions on the day they sign up.\""} where={<><Source href="https://coddy.tech/help/bugsy-ai-tutor">Help centre, Bugsy page</Source>, read 18 Nov 2026</>} saw={<>Our fresh account was blocked after three messages in its first session: "Daily AI tutor limit reached." Coddy's own <Source href="https://coddy.tech/help/plans-compared">limits table</Source> says free accounts get 3 a day, so the 20-question bonus is the part in doubt.</>} tone="bad" label="Contradicted">Tested 19 Nov 2026, one account</Claim>
 
-<div className="surprise" role="note"><strong>Surprise:</strong> both contradictions are about the AI tutor. Bugsy gave us more answers than Coddy promises, and fewer day-one questions.</div>
-
 ## Does Coddy work offline, and who can use it?
 
-<Claim says={"\"Works offline - learn anywhere.\""} where={<><a href="https://play.google.com/store/apps/details?id=tech.coddy.coddyapp">Google Play listing</a>, read 20 Dec 2026</>} saw={<>Coddy's help centre says the apps "need an internet connection. There is no offline mode." Its <Source href="https://coddy.tech/apps">apps page</Source> says the apps cache your current lessons. We only used Coddy online, so this rests on Coddy's own pages disagreeing.</>} tone="warn" label="Inconsistent">Help centre read 18 Nov 2026; the App Store listing carries no offline claim</Claim>
+<Claim says={"\"Works offline - learn anywhere.\""} where={<><a href="https://play.google.com/store/apps/details?id=tech.coddy.coddyapp">Google Play listing</a>, read 20 Dec 2026</>} saw={<>Coddy's help centre says the apps "need an internet connection. There is no offline mode." Its <Source href="https://coddy.tech/apps">apps page</Source> says the apps cache your current lessons. We did not test offline use.</>} tone="warn" label="Inconsistent">Help centre read 18 Nov 2026; the App Store listing carries no offline claim</Claim>
 
-<Claim says="You must be 13 or older." where={<><Source href="https://coddy.tech/terms">Terms</Source> and help centre (13+), and the <a href="https://apps.apple.com/us/app/id6755648162">App Store</a>'s age rating as shown on 22 Nov 2026 (13+)</>} saw={"The three agree on 13 and over. Google Play shows a content rating instead: \"Rated for 3+\" from our connection on 22 Nov, \"Everyone\" on the US store on 28 Nov. A content rating is not an age limit, but a parent could read it as one."} tone="good" label="Holds up">With a note for parents</Claim>
+<Claim says="You must be 13 or older." where={<><Source href="https://coddy.tech/terms">Terms</Source> and help centre (13+), and the <a href="https://apps.apple.com/us/app/id6755648162">App Store</a>'s age rating as shown on 22 Nov 2026 (13+)</>} saw={"The three agree on 13 and over. Google Play shows a content rating instead: \"Rated for 3+\" for our location on 22 Nov, \"Everyone\" on the US store on 28 Nov. A content rating is not an age limit, but a parent could read it as one."} tone="good" label="Holds up">With a note for parents</Claim>
 
 <Claim says={"\"4.9\u2605 average rating in the app stores.\""} where="Pricing page, seen 19 Nov 2026" saw={<><a href="https://play.google.com/store/apps/details?id=tech.coddy.coddyapp">Google Play</a> showed 4.9 from about 10,600 reviews. The <a href="https://apps.apple.com/us/app/id6755648162">US App Store</a> showed 4.8 from 528 ratings. Weighted by the number of ratings, that is about 4.9.</>} tone="good" label="Holds up">Stores read 28 Nov 2026</Claim>
 
@@ -108,11 +94,7 @@ No card. Free has a daily energy limit.
 
 <Claim says={"Codecademy Pro costs \"~$18-24/mo billed annually (~$40 monthly)\"."} where={<><Source href="https://coddy.tech/vs/codecademy">coddy.tech/vs/codecademy</Source>, read 22 Nov 2026</>} saw={<><a href="https://www.codecademy.com/pricing">Codecademy's own pricing page</a>, seen 22 and 28 November 2026 and again on 20 December 2026, priced in US dollars: Pro at $15.99 a month billed annually, $19.99 billed monthly.</>} tone="warn" label="Out of date"><a href="/coddy-vs-codecademy/">Coddy vs Codecademy</a></Claim>
 
-[Our full verdict on Coddy](/coddy-review/) puts these checks in context. Every row is dated, and a verdict only changes in the changelog below. If a row is wrong, tell us through [Corrections](/about/#corrections). Coddy's current plans, prices and limits, each with its source, are in [our dated Coddy facts table](/coddy-facts/).
-
-## How we tested
-
-One free account, desktop browser, plus Coddy's own pages and the app-store listings, on the dates in each row. The full method is on [About](/about/#method).
+If a row is wrong, tell us through [Corrections](/about/#corrections). Every row is dated, and any change of verdict is logged in the changelog below. See also [our full verdict on Coddy](/coddy-review/) and [the dated Coddy facts table](/coddy-facts/). [How we test](/about/#method).
 
 ## FAQ
 
