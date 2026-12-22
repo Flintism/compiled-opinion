@@ -25,8 +25,13 @@ test('builder: scrimba gets via, replacing an existing one', () => {
     'https://scrimba.com/learn/javascript?via=u463cffc&x=1&utm_source=compiledopinion&utm_medium=affiliate&utm_campaign=hero');
 });
 
-test('builder: udemy has no listed links yet, so everything fails', () => {
+test('builder: udemy only accepts listed tracking links', () => {
   assert.throws(() => buildAffiliateUrl('udemy', '/abc123'));
+  const listed = new URL(listedCourse('100-days-of-code-angela')!.url);
+  const url = new URL(buildAffiliateUrl('udemy', listed.pathname + listed.search, 'hero'));
+  assert.equal(url.searchParams.get('u'), 'https://www.udemy.com/course/100-days-of-code/');
+  assert.equal(url.searchParams.get('subId1'), 'compiledopinion');
+  assert.equal(url.searchParams.get('subId2'), 'hero');
 });
 
 test('builder rejects hostile paths', () => {
