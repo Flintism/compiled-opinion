@@ -1,6 +1,8 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { site } from '../data/site.ts';
+import { productName } from '../lib/affiliates.ts';
+import { joinNames } from '../lib/format.ts';
 import { markdownRoute, pageToMarkdown } from '../lib/markdown.mjs';
 import { origin } from '../lib/origin.mjs';
 import { loadPages } from './content.mjs';
@@ -22,9 +24,9 @@ const headers = [
   // Next's RSC payloads (index.txt, __next.*.txt) are not pages; llms.txt and robots.txt are, so they drop the header again.
   '/*.txt', '  X-Robots-Tag: noindex', '/llms.txt', '  ! X-Robots-Tag', '/robots.txt', '  ! X-Robots-Tag',
 ];
-for (const { route } of indexable) {
+for (const { route, fm } of indexable) {
   const html = readFileSync(path.join('out', route === '/' ? '' : route, 'index.html'), 'utf8');
-  writeFileSync(path.join('out', markdownRoute(route)), pageToMarkdown(html, `${origin}${route}`));
+  writeFileSync(path.join('out', markdownRoute(route)), pageToMarkdown(html, `${origin}${route}`, fm.products?.length && joinNames(fm.products.map((p) => productName[p]))));
   headers.push(markdownRoute(route), `  Link: <${origin}${route}>; rel="canonical"`);
 }
 for (const { route } of noindex) headers.push(route, '  X-Robots-Tag: noindex');

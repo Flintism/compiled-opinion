@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { site } from '../data/site.ts';
 import { isoTimestamp } from './format.ts';
 import { origin } from './origin.mjs';
+import { productName } from './affiliates.ts';
 import { categories } from './courses.ts';
 import { frontmatter, slugOf, urlOf, type Page, labelOf, trailOf } from './pages.ts';
 
 const ARTICLE_TYPES = ['guide', 'review', 'comparison', 'alternatives'];
 export const ogImageUrl = (slug: string) => `${origin}/og/${slug || 'index'}.png`;
-export const productName = { coddy: 'Coddy', scrimba: 'Scrimba', udemy: 'Udemy' } as const;
 const productUrl = { coddy: 'https://coddy.tech/', scrimba: 'https://scrimba.com/', udemy: 'https://www.udemy.com/' } as const;
 
 export function pageMetadata(page: Page): Metadata {

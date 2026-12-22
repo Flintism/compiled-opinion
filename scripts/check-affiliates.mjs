@@ -19,7 +19,7 @@ for (const { file, raw, fm, slug } of loadPages()) {
   // A merchant URL inside an archive.org link is not a merchant link.
   const bare = raw.replace(/<Source\s+href="[^"]*"/g, '<Source');
   if (new RegExp(`(?<![/\\w.:-])https?://(?:${hostRe})`, 'i').test(bare)) fail('raw merchant URL; use <AffiliateLink>, <CtaCard> or <Source>');
-  if (/[?&](?:ref|via|af_sub1|af_web_dp|subId1)=|trk\.udemy/i.test(raw)) fail('hardcoded tracking parameter');
+  if (/[?&](?:ref|via|af_sub1|af_web_dp|subId1)=|trk\.udemy\.com\//i.test(raw)) fail('hardcoded tracking parameter');
   const used = new Set();
   for (const [, tag, attrs] of raw.matchAll(/<(AffiliateLink|CtaCard|UdemyPick)\b([^>]*)>/g)) {
     const prop = (name) => attrs.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];

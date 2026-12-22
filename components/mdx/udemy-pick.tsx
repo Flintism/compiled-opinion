@@ -14,7 +14,7 @@ export function UdemyPick({ course, placement, why, limit }: { course: string; p
         <p>{why}</p>
         <p>Limit: {limit}</p>
       </div>
-      <a className="cta" href={goHref('udemy', placement, new URL(c.url).pathname + new URL(c.url).search)} rel={SPONSORED_REL} data-product="udemy" data-placement={placement}>See {c.title} on Udemy</a>
+      <a className="cta" href={goHref('udemy', placement, new URL(c.url).pathname + new URL(c.url).search)} rel={SPONSORED_REL} data-product="udemy" data-placement={placement}>See {c.short} on Udemy</a>
       <small className="ctanote" data-nosnippet><CtaNote /></small>
     </div>
   );

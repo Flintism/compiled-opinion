@@ -2,6 +2,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { origin } from '../lib/origin.mjs';
+import { productName } from '../lib/affiliates.ts';
+import { joinNames } from '../lib/format.ts';
 import { markdownRoute } from '../lib/markdown.mjs';
 import { loadPages } from './content.mjs';
 
@@ -90,7 +92,10 @@ for (const { fm, route, slug, file } of pages) {
     const copy = read(md.slice(1));
     if (!copy.startsWith(`# ${fm.title}\n`)) fail('.md copy should start with the title');
     if (!llms.includes(`${origin}${md}`)) fail('missing from llms.txt');
-    if (/We earn a commission if you buy/.test(copy) && fm.type !== 'legal') fail('.md copy carries disclosure text');
+    // Pages with products state the disclosure once, as a plain line; the client-side sentence must not leak in.
+    const line = fm.products?.length ? `We earn a commission if you buy through the ${joinNames(fm.products.map((p) => productName[p]))} links on this page: ${origin}/disclosure/` : '';
+    if (line && !copy.includes(line)) fail('.md copy is missing its disclosure line');
+    if (fm.type !== 'legal' && (copy.match(/We earn a commission if you buy/g)?.length ?? 0) !== (line ? 1 : 0)) fail('.md copy carries client-side disclosure text');
     if (/\]\([^)]*\/go\//.test(copy)) fail('.md copy still has /go/ links');
   }
 }

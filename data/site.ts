@@ -18,7 +18,6 @@ export const site = {
   cta: {
     coddy: { title: 'Coddy', text: 'Free app or web · daily energy limit', label: 'Start Coddy’s free plan', path: '/onboard' },
     scrimba: { title: 'Scrimba', text: 'Free courses in your browser', label: 'Try a free Scrimba course', path: '/learn-html-and-css-c0p' },
-    udemy: { title: 'Udemy', text: '', label: 'See the course on Udemy', path: '/' },
   },
   organization: { name: 'Compiled Opinion', url: `${origin}/` },
   // The Person @ids point at /about/#<id>, where each author has a section.

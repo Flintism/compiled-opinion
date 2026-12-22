@@ -13,10 +13,10 @@ import { UdemyPick } from '@/components/mdx/udemy-pick';
 import { CourseIndex } from '@/components/mdx/course-index';
 import { FinishDateCalculator } from '@/components/mdx/finish-date-calculator';
 import { FinishDateExamples } from '@/components/mdx/finish-date-examples';
-import { MERCHANT_HOSTS, goHref } from '@/lib/affiliates';
+import { MERCHANT_HOSTS, goHref, productName } from '@/lib/affiliates';
 import { formatDate, joinNames } from '@/lib/format';
 import { allPages, frontmatter, labelOf, mainCta, readMinutes, trailOf, slugOf, type Page } from '@/lib/pages';
-import { jsonLd, pageMetadata, productName } from '@/lib/seo';
+import { jsonLd, pageMetadata } from '@/lib/seo';
 import { source } from '@/lib/source';
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -98,7 +98,8 @@ export default async function Page({ params }: Props) {
   const showToc = !home && fm.type !== 'hub' && tocItems.length >= 3;
   const names = fm.products?.map((p) => productName[p]);
   // The phone bar promotes one product, so it stays off where several are presented as equal routes.
-  const mobile = fm.primaryProduct && !['comparison', 'alternatives'].includes(fm.type) && (fm.products?.length ?? 0) <= 1 ? fm.primaryProduct : undefined;
+  // Udemy has no single page to send a phone bar to, so it never gets one.
+  const mobile = fm.primaryProduct && fm.primaryProduct !== 'udemy' && !['comparison', 'alternatives'].includes(fm.type) && (fm.products?.length ?? 0) <= 1 ? fm.primaryProduct : undefined;
   const main = mobile && mainCta(page, mobile);
   const bar = mobile && { ...site.cta[mobile], ...(main && { path: main.href, label: main.title }) };
   // /guides/ lists every guide; other hubs list their own spokes.
@@ -116,7 +117,8 @@ export default async function Page({ params }: Props) {
             <span className="chip chip-neutral">{readMinutes(page)} min read</span>
             <span className="chip chip-neutral">By {joinNames(fm.authors.map((a) => site.authors[a].name))}</span>
           </div>
-          <h1>{fm.title}</h1>
+          {/* Hyphenated words ("learn-to-code") stay on one line. */}
+          <h1>{fm.title.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span className="nobr" key={i}>{part}</span> : part))}</h1>
           {hero}
         </header>
         {showToc && <Toc items={tocItems} />}

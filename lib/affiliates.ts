@@ -2,6 +2,7 @@ import udemy from '../data/udemy-courses.json' with { type: 'json' };
 
 export const PRODUCTS = ['coddy', 'scrimba', 'udemy'] as const;
 export type Product = (typeof PRODUCTS)[number];
+export const productName = { coddy: 'Coddy', scrimba: 'Scrimba', udemy: 'Udemy' } as const;
 
 export const SPONSORED_REL = 'sponsored nofollow noopener';
 export const isProduct = (value: unknown): value is Product => PRODUCTS.includes(value as Product);
