@@ -1,6 +1,6 @@
 # Compiled Opinion
 
-Independent guides to Coddy and the apps beginners compare it with, published at <https://compiledopinion.com>. Next.js (static export) and Fumadocs MDX, served by a Cloudflare Worker.
+Independent guides to learning to code online (Coddy, Scrimba, Udemy and free options, compared by the reader's goal), published at <https://compiledopinion.com>. Next.js (static export) and Fumadocs MDX, served by a Cloudflare Worker.
 
 ## Run
 
@@ -20,7 +20,7 @@ npm run check          # types, Worker tests, build, affiliate / export / link c
 npm run check:browser  # interactions and accessibility in Chrome, against out/
 ```
 
-`check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand. `check-links` prints warnings, not failures, for links to pages that are not ported yet and for orphan pages.
+`check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand. `check-links` fails when a link points to a missing page or when a page has fewer than 2 other pages linking to it from their article body (breadcrumbs, contents, changelog, "Continue with" cards, header and footer don't count; several links from one page count once).
 
 ## Deploy
 
@@ -45,6 +45,6 @@ The page template (`app/[[...slug]]/page.tsx`) renders the chrome from frontmatt
 
 - Link a merchant only with `<AffiliateLink product placement href="/path">` or `<CtaCard>`; `href` is a path on the merchant's site. A raw merchant URL fails `check-affiliates`.
 - Cite a merchant's own help or terms page with `<Source href>`; it carries no tracking.
-- The page HTML links to `/go/<product>/<placement>/?u=<path>`. The Worker (`worker/index.ts`) counts the click in the Workers Analytics Engine dataset `CLICKS`, then redirects with a 302. Anything invalid goes to the merchant's home page.
+- The page HTML links to `/go/<product>/<placement>/?u=<path>`. The Worker (`worker/index.ts`) counts GET clicks from browsers (not link-preview bots) in the Workers Analytics Engine dataset `CLICKS` (product, placement, referring path, country, target path), then redirects with a 302. Anything invalid goes to the merchant's home page.
 - `.md` copies and `llms.txt` use the direct affiliate URL.
 - The disclosure sentence is added in the browser after load (the server HTML has an empty, reserved `<aside data-nosnippet>`), so readers without JavaScript see the links without it. This is an owner decision.

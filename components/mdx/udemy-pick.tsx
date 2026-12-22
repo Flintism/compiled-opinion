@@ -1,9 +1,10 @@
 import { SPONSORED_REL, goHref } from '../../lib/affiliates.ts';
 import { formatDate } from '../../lib/format.ts';
 import { listedCourse } from '../../lib/udemy.ts';
+import { CtaNote } from '../chrome/disclosure';
 
-/** A text card for one listed Udemy course; renders nothing if the course is not in data/udemy-courses.json. */
-export function UdemyPick({ course, why, limit }: { course: string; why: string; limit: string }) {
+/** A text card for one listed Udemy course; renders nothing if the course is not in data/udemy-courses.json. `placement` is "<page>-udemy-<slot>", reported as Impact Sub ID 2. */
+export function UdemyPick({ course, placement, why, limit }: { course: string; placement: string; why: string; limit: string }) {
   const c = listedCourse(course);
   if (!c) return null;
   return (
@@ -13,7 +14,8 @@ export function UdemyPick({ course, why, limit }: { course: string; why: string;
         <p>{why}</p>
         <p>Limit: {limit}</p>
       </div>
-      <a className="cta" href={goHref('udemy', 'udemy-pick', new URL(c.url).pathname + new URL(c.url).search)} rel={SPONSORED_REL} data-product="udemy" data-placement="udemy-pick">See the course on Udemy</a>
+      <a className="cta" href={goHref('udemy', placement, new URL(c.url).pathname + new URL(c.url).search)} rel={SPONSORED_REL} data-product="udemy" data-placement={placement}>See {c.title} on Udemy</a>
+      <small className="ctanote" data-nosnippet><CtaNote /></small>
     </div>
   );
 }

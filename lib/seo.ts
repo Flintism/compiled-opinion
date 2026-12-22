@@ -18,7 +18,8 @@ export function pageMetadata(page: Page): Metadata {
   return {
     title: { absolute: fm.seoTitle },
     description: fm.description,
-    alternates: { canonical: url },
+    // Points agents at the page's .md copy (written by postbuild for indexable pages; same path rule as markdownRoute).
+    alternates: { canonical: url, ...(!fm.noindex && { types: { 'text/markdown': `${origin}/${slug || 'index'}.md` } }) },
     robots: fm.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: ARTICLE_TYPES.includes(fm.type) ? 'article' : 'website',
@@ -67,7 +68,7 @@ export function jsonLd(page: Page, hubPages: Page[]) {
     },
     { '@type': 'BreadcrumbList', ...id('#breadcrumb'), itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) },
   ];
-  if (['guide', 'review', 'comparison'].includes(fm.type)) {
+  if (ARTICLE_TYPES.includes(fm.type)) {
     graph.push({
       '@type': 'Article', ...id('#article'), headline: fm.title, description: fm.description, mainEntityOfPage: id('#webpage'),
       image: ogImageUrl(slug), author: authors, publisher: orgId, isPartOf: id('#webpage'),

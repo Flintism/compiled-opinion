@@ -8,5 +8,6 @@ export const GET = () => Response.json({
   site: origin,
   name: site.name,
   updated: coddy.facts.map((f) => f.checkedAt).sort().at(-1),
-  facts: coddy.facts,
+  // Agents may read this file alone, so on-site sources become absolute URLs.
+  facts: coddy.facts.map((f) => (f.source?.startsWith('/') ? { ...f, source: origin + f.source } : f)),
 });

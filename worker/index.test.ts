@@ -5,8 +5,8 @@ import { listedCourse } from '../lib/udemy.ts';
 import { handleGo } from './index.ts';
 
 const coddyHome = buildAffiliateUrl('coddy', '/');
-const go = (path: string, clicks: unknown[] = []) =>
-  handleGo(new Request(`https://compiledopinion.com${path}`, { headers: { referer: 'https://compiledopinion.com/coddy-review/' } }),
+const go = (path: string, clicks: unknown[] = [], init: RequestInit = {}) =>
+  handleGo(new Request(`https://compiledopinion.com${path}`, { ...init, headers: { referer: 'https://compiledopinion.com/coddy-review/', ...init.headers } }),
     { CLICKS: { writeDataPoint: (point) => void clicks.push(point) } });
 
 test('builder: coddy destinations never contain the word javascript, which OneLink redirects to the App Store', () => {
@@ -44,7 +44,21 @@ test('worker: valid link redirects and counts one click', () => {
   assert.match(response.headers.get('location') ?? '', /af_sub2=compiledopinion&af_sub3=test$/);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
-  assert.deepEqual(clicks, [{ blobs: ['coddy', 'test', '/coddy-review/', ''], doubles: [1], indexes: ['coddy:test'] }]);
+  assert.deepEqual(clicks, [{ blobs: ['coddy', 'test', '/coddy-review/', '', '/landing/python'], doubles: [1], indexes: ['coddy:test'] }]);
+});
+
+test('worker: HEAD requests and link-preview bots are redirected but not counted', () => {
+  const clicks: unknown[] = [];
+  const target = buildAffiliateUrl('coddy', '/landing/python', 'test');
+  assert.equal(go('/go/coddy/test/?u=/landing/python', clicks, { method: 'HEAD' }).headers.get('location'), target);
+  assert.equal(go('/go/coddy/test/?u=/landing/python', clicks, { headers: { 'user-agent': 'Slackbot-LinkExpanding 1.0' } }).headers.get('location'), target);
+  assert.deepEqual(clicks, []);
+});
+
+test('worker: a failing click counter keeps the deep link and placement', () => {
+  const response = handleGo(new Request('https://compiledopinion.com/go/coddy/test/?u=/landing/python'),
+    { CLICKS: { writeDataPoint: () => { throw new Error('down'); } } });
+  assert.equal(response.headers.get('location'), buildAffiliateUrl('coddy', '/landing/python', 'test'));
 });
 
 test('worker: hostile u, bad product and bad placement land on the merchant home page, uncounted', () => {
@@ -76,4 +90,17 @@ test('search: the page named for the query outranks a short page that mentions i
   assert.deepEqual(rankHits(items, 'python apps').map((h) => h.url),
     ['/best-free-python-apps/', '/best-free-python-apps/#a', '/best-free-python-apps/#b', '/advertise/']);
   assert.equal(rankHits(items, 'Advertise')[0].url, '/advertise/');
+});
+
+test('search: a page named for one query word beats pages that only mention the others', async () => {
+  const { rankHits } = await import('../lib/search-rank.ts');
+  const page = (url: string, content: string, short: string) => ({ url, type: 'page', content, breadcrumbs: [short] });
+  const items = [
+    page('/are-coding-certificates-worth-it/', 'Are coding certificates worth it?', 'Are certificates worth it?'),
+    page('/coddy-price-history/', 'Coddy price history: what it cost since 2023', 'Price history'),
+    page('/coddy-facts/', 'Coddy facts: plans, prices, limits and rules', 'Coddy facts'),
+    page('/coddy-vs-scrimba/', 'Coddy vs Scrimba: which one to build websites with', 'Coddy vs Scrimba'),
+  ];
+  assert.equal(rankHits(items, 'scrimba price')[0].url, '/coddy-vs-scrimba/');
+  assert.equal(rankHits(items, 'coddy price history')[0].url, '/coddy-price-history/');
 });

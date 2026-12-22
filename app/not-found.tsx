@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // One reason per header section (site.nav), so the cards match the nav labels.
 const why: Record<string, string> = {
   'how-to-learn-coding-online': 'A free-first route for complete beginners',
-  reviews: 'Coddy, Scrimba and Udemy, each tested',
+  reviews: 'Coddy, Scrimba and Udemy: who each one suits',
   compare: 'Apps and courses side by side, with dated prices',
   tools: 'Finish-date calculator, course index and facts',
 };
@@ -21,13 +21,15 @@ const why: Record<string, string> = {
 export default function NotFound() {
   return (
     <Shell path="">
-      <header className="pagehead">
-        <h1>That page isn’t here</h1>
-        <p className="lede">The link may be old, or the address has a typo. Search the site, or start from one of these sections.</p>
-        <p className="headcta"><OpenSearch /><a className="cta cta-ghost" href="/guides/">See every guide</a></p>
-      </header>
-      <div className="guidecards">
-        {site.nav.map((slug) => <a key={slug} className="guidecard" href={`/${slug}/`}><span className="g-title">{labelOf(slug)}</span><span className="g-meta">{why[slug]}</span></a>)}
+      <div className="page-404">
+        <header className="pagehead">
+          <h1>That page isn’t here</h1>
+          <p className="lede">The link may be old, or the address has a typo. Search the site, or start from one of these sections.</p>
+          <p className="headcta"><OpenSearch /><a className="cta cta-ghost" href="/guides/">See every guide</a></p>
+        </header>
+        <div className="guidecards">
+          {site.nav.map((slug) => <a key={slug} className="guidecard" href={`/${slug}/`}><span className="g-title">{labelOf(slug)}</span><span className="g-meta">{why[slug]}</span></a>)}
+        </div>
       </div>
     </Shell>
   );

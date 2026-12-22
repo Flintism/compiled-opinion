@@ -30,3 +30,13 @@ export function readMinutes(page: Page) {
   const body = readFileSync(`content/pages/${page.path}`, 'utf8').replace(/^---[\s\S]*?\n---/, '').replace(/<[^>]+>|[#*`|\\{}]/g, ' ');
   return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
 }
+
+/** The first <CtaCard> for `product` in the page's MDX: the phone bar goes where the page's own main button goes. */
+export function mainCta(page: Page, product: string): { href: string; title: string } | undefined {
+  const raw = readFileSync(`content/pages/${page.path}`, 'utf8');
+  for (const [, attrs] of raw.matchAll(/<CtaCard\b([^>]*)>/g)) {
+    const prop = (name: string) => attrs.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+    const [p, href, title] = [prop('product'), prop('href'), prop('title')];
+    if (p === product && href && title) return { href, title: title.replace(/'/g, '’') };
+  }
+}

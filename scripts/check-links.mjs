@@ -1,4 +1,4 @@
-// Internal links and fragments in out/; every page but home and legal ones needs 2+ contextual inbound links.
+// Internal links and fragments in out/; every page but home and legal ones needs links from 2+ other pages' article text.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { loadPages } from './content.mjs';
@@ -7,15 +7,19 @@ const errors = [];
 const pages = loadPages();
 const htmlOf = (route) => readFileSync(path.join('out', route === '/' ? '' : route, 'index.html'), 'utf8');
 const ids = new Map(pages.map(({ route }) => [route, new Set([...htmlOf(route).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
-const inbound = new Map(pages.map(({ route }) => [route, 0]));
+// Distinct pages that link to each page from their article body.
+const inbound = new Map(pages.map(({ route }) => [route, new Set()]));
+// The article without the template's link lists (breadcrumbs, contents, changelog, "Continue with"): those links are not contextual.
+const articleOf = (route) => htmlOf(route).match(/<article[\s\S]*<\/article>/)[0].replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, '').replace(/<(div|section|details|nav) class="(related|tocbox|changelog)[\s\S]*?<\/\1>/g, '');
 
 for (const { route } of pages) {
   const body = htmlOf(route).match(/<main[\s\S]*<\/main>/)[0];
+  const article = articleOf(route);
   for (const [, href] of body.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
     if (!href.startsWith('/') || href.startsWith('/go/')) continue;
     const [target, hash] = href.split('#').map((part, i) => (i ? part : part.split('?')[0]));
     const to = target || route;
-    if (to !== route && inbound.has(to)) inbound.set(to, inbound.get(to) + 1);
+    if (to !== route && inbound.has(to) && article.includes(`href="${href}"`)) inbound.get(to).add(route);
     if (ids.has(to)) {
       if (hash && !ids.get(to).has(hash)) errors.push(`${route}: ${href} has no #${hash}`);
     } else if (!existsSync(path.join('out', to))) errors.push(`${route}: ${href} points at no page`);
@@ -25,7 +29,7 @@ for (const { route } of pages) {
 // "continue with" lists excepted; an aria-label counts as the text).
 const anchors = new Map();
 for (const { route } of pages) {
-  const article = htmlOf(route).match(/<article[\s\S]*<\/article>/)[0].replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, '').replace(/<(div|section|details) class="(related|tocbox|changelog)[\s\S]*?<\/\1>/g, '');
+  const article = articleOf(route);
   for (const [, attrs, href, text] of article.matchAll(/<a\b([^>]*?\shref="(\/(?!go\/)[^"#?]*)[^"]*"[^>]*)>([\s\S]*?)<\/a>/g)) {
     if (/g-title/.test(text)) continue;
     const name = (attrs.match(/aria-label="([^"]*)"/)?.[1] ?? text.replace(/<[^>]+>/g, '')).replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').trim().toLowerCase();
@@ -43,5 +47,5 @@ for (const line of readFileSync('research/legacy-url-inventory-2026-12-13.csv', 
   if (!ids.has(to) || (hash && !ids.get(to).has(hash))) errors.push(`legacy ${legacy}.html has no destination (${to}${hash ? `#${hash}` : ''})`);
 }
 const legal = new Set(pages.filter(({ fm }) => fm.type === 'legal').map(({ route }) => route));
-for (const [route, n] of inbound) if (route !== '/' && !legal.has(route) && n < 2) errors.push(`${route} has ${n} contextual inbound link(s); needs 2`);
+for (const [route, from] of inbound) if (route !== '/' && !legal.has(route) && from.size < 2) errors.push(`${route} is linked from ${from.size} page(s) in article text (${[...from].join(', ') || 'none'}); needs 2`);
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; } else console.log('link checks passed');

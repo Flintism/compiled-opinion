@@ -77,7 +77,7 @@ try {
       }
     });
     if (width === 1440 && theme === 'light') await check('Search: the main query of each page puts that page first', async () => {
-      const cases = { 'is coddy free': '/is-coddy-free/', 'coddy plus vs pro': '/coddy-plus-vs-pro/', 'coddy price history': '/coddy-price-history/', 'coddy alternatives': '/coddy-alternatives/', 'coddy vs mimo': '/coddy-vs-mimo/', 'coddy vs scrimba': '/coddy-vs-scrimba/', 'coddy courses': '/coddy-courses/', 'python apps': '/best-free-python-apps/', 'learn python': '/learn-python/', 'learn web development': '/learn-web-development-free/', 'coding certificates': '/are-coding-certificates-worth-it/', 'finish date calculator': '/coddy-finish-date-calculator/', 'coddy facts': '/coddy-facts/', 'learn to code': '/how-to-learn-coding-online/' };
+      const cases = { 'is coddy free': '/is-coddy-free/', 'coddy plus vs pro': '/coddy-plus-vs-pro/', 'coddy price history': '/coddy-price-history/', 'coddy alternatives': '/coddy-alternatives/', 'coddy vs mimo': '/coddy-vs-mimo/', 'coddy vs scrimba': '/coddy-vs-scrimba/', 'coddy courses': '/coddy-courses/', 'python apps': '/best-free-python-apps/', 'learn python': '/learn-python/', 'learn web development': '/learn-web-development-free/', 'coding certificates': '/are-coding-certificates-worth-it/', 'finish date calculator': '/coddy-finish-date-calculator/', 'coddy facts': '/coddy-facts/', 'learn to code': '/how-to-learn-coding-online/', 'scrimba price': '/scrimba-review/', 'scrimba review': '/scrimba-review/', 'udemy review': '/udemy-review/', 'scrimba vs udemy': '/scrimba-vs-udemy/' };
       await visit('/');
       await page.locator('.searchbtn').click();
       const query = page.getByRole('combobox');

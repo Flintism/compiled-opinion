@@ -40,7 +40,7 @@ export const OpenSearch = () => (
 );
 
 function SearchForm() {
-  const { search, onSearchChange, data, error, isLoading } = useDocsSearch({ type: 'static', from: '/search.json' });
+  const { search, onSearchChange, data, error, isLoading } = useDocsSearch({ type: 'static', from: '/search.json', search: { limit: 400 } }); // every matching page, so rankHits can lift the one named for the query
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   // Page and heading hits are enough; the text hits repeat them.

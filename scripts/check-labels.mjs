@@ -67,7 +67,7 @@ for (const { fm, slug, file, body } of pages) {
     const want = href === slug ? 'page' : href === (trail(fm.hub)[0] ?? slug) ? 'true' : undefined;
     if (current !== want) fail(`header link /${href}/ has aria-current=${current ?? 'none'}, expected ${want ?? 'none'}`);
   }
-  if (/\b(I|I'm|I've|my)\b/.test(body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^---[\s\S]*?---/, '').replace(/"[^"\n]*"/g, '').replace(/[^.!?>\n]*\?/g, ''))) warnings.push(`${file}: first-person singular left (we are two co-authors)`);
+  if (/\b(I|I'm|I've|my)\b/.test(body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^---[\s\S]*?---/, '').replace(/\]\([^)]*\)/g, ']').replace(/"[^"\n]*"/g, '').replace(/[^.!?>\n]*\?/g, ''))) warnings.push(`${file}: first-person singular left (we are two co-authors)`);
 }
 
 for (const w of warnings) console.warn(`warning: ${w}`);

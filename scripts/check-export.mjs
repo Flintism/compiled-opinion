@@ -46,6 +46,9 @@ for (const { fm, route, slug, file } of pages) {
   if (articleTypes.includes(fm.type) && (!tags('article:published_time').length || one('article:modified_time') !== `${fm.dateModified}T00:00:00Z`)) fail('article times missing or wrong');
   if (/\bnoindex\b/.test(tags('robots').join()) !== !!fm.noindex) fail('robots meta does not match noindex');
   if ((head.match(/<meta name="theme-color"/g) ?? []).length !== 2) fail('expected one theme-color pair');
+  const icon = head.match(/<link rel="icon" href="\/([^"?]+)/)?.[1];
+  if (!icon || !existsSync(path.join('out', icon))) fail('no rel="icon" link to an exported file');
+  if (head.includes('type="text/markdown"') === !!fm.noindex) fail('rel="alternate" text/markdown should be on indexable pages only');
 
   // JSON-LD
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -93,6 +96,7 @@ for (const { fm, route, slug, file } of pages) {
 }
 for (const f of ['robots.txt', '_headers', 'llms.txt', '404.html']) read(f);
 if (!/Disallow: \/go\//.test(read('robots.txt'))) errors.push('robots.txt must disallow /go/');
+for (const h of ['Strict-Transport-Security', 'X-Frame-Options', 'X-Robots-Tag: noindex']) if (!read('_headers').includes(h)) errors.push(`_headers is missing ${h}`);
 if (existsSync('out/_redirects')) errors.push('out/_redirects should not exist');
 console.log(errors.length ? errors.join('\n') : `export checks passed for ${pages.length} pages`);
 process.exitCode = errors.length ? 1 : 0;

@@ -15,7 +15,7 @@ import { FinishDateCalculator } from '@/components/mdx/finish-date-calculator';
 import { FinishDateExamples } from '@/components/mdx/finish-date-examples';
 import { MERCHANT_HOSTS, goHref } from '@/lib/affiliates';
 import { formatDate, joinNames } from '@/lib/format';
-import { allPages, frontmatter, labelOf, readMinutes, trailOf, slugOf, urlOf, type Page } from '@/lib/pages';
+import { allPages, frontmatter, labelOf, mainCta, readMinutes, trailOf, slugOf, type Page } from '@/lib/pages';
 import { jsonLd, pageMetadata, productName } from '@/lib/seo';
 import { source } from '@/lib/source';
 
@@ -97,14 +97,17 @@ export default async function Page({ params }: Props) {
   if (fm.related) tocItems.push({ title: 'Continue with', id: 'continue-with' });
   const showToc = !home && fm.type !== 'hub' && tocItems.length >= 3;
   const names = fm.products?.map((p) => productName[p]);
-  const mobile = fm.primaryProduct && !['comparison', 'alternatives'].includes(fm.type) ? fm.primaryProduct : undefined;
+  // The phone bar promotes one product, so it stays off where several are presented as equal routes.
+  const mobile = fm.primaryProduct && !['comparison', 'alternatives'].includes(fm.type) && (fm.products?.length ?? 0) <= 1 ? fm.primaryProduct : undefined;
+  const main = mobile && mainCta(page, mobile);
+  const bar = mobile && { ...site.cta[mobile], ...(main && { path: main.href, label: main.title }) };
   // /guides/ lists every guide; other hubs list their own spokes.
   const listed = (p: Page) => (slug === 'guides' ? !['home', 'legal'].includes(frontmatter(p).type) && slugOf(p) !== 'guides' && !frontmatter(p).noindex : frontmatter(p).hub === slug);
   const hubPages = fm.type === 'hub' ? allPages().filter(listed) : [];
 
   return (
     <Shell path={`/${slug ? `${slug}/` : ''}`} section={trailOf(fm.hub)[0] ?? slug}>
-      <article>
+      <article className={`page-${slug || 'index'}`}>
         <header className={`pagehead${home ? ' pagehead--hero' : ''}`}>
           {!home && <Breadcrumbs hub={fm.hub} title={fm.short ?? fm.title} />}
           {names && <aside className="disclosure" data-nosnippet aria-label="Affiliate disclosure"><DisclosureText names={joinNames(names)} /></aside>}
@@ -126,7 +129,7 @@ export default async function Page({ params }: Props) {
         {fm.related && <RelatedGuides items={fm.related} />}
         {!fm.noindex && fm.type !== 'home' && <p className="updated"><span>Last updated: <time dateTime={fm.dateModified}>{formatDate(fm.dateModified)}</time></span></p>}
       </article>
-      {mobile && <MobileCta product={mobile} {...site.cta[mobile]} href={goHref(mobile, 'mobile-bar', site.cta[mobile].path)} />}
+      {mobile && bar && <MobileCta product={mobile} {...bar} href={goHref(mobile, 'mobile-bar', bar.path)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(page, hubPages)).replace(/</g, '\\u003c') }} />
     </Shell>
   );

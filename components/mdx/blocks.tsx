@@ -24,7 +24,7 @@ export function Claim({ says, where, saw, tone = 'neutral', label, who = 'Coddy 
       <p className="claim-says"><span className="claim-who">{who}</span> {says}</p>
       <p className="claim-where">{where}</p>
       <p className="claim-saw"><span className="claim-who">We saw</span> {saw}</p>
-      <p className="claim-foot"><span className={`vchip vchip-${tone}`}>{label}</span> {children}</p>
+      <div className="claim-foot"><span className={`vchip vchip-${tone}`}>{label}</span> {children}</div>
     </article>
   );
 }

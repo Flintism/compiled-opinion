@@ -15,7 +15,12 @@ const noindex = pages.filter(({ fm }) => fm.noindex);
 // A .md copy of every indexable page, built from the finished HTML. Search engines should index the page, not the copy.
 const headers = [
   '/_next/static/*', '  Cache-Control: public, max-age=31536000, immutable',
-  '/*', '  Referrer-Policy: strict-origin-when-cross-origin', '  X-Content-Type-Options: nosniff',
+  // HSTS leaves out includeSubDomains: that would bind every subdomain of the zone, which the owner has not decided.
+  // No page is meant to be framed, so the CTAs can't be overlaid by another site (clickjacking).
+  '/*', '  Referrer-Policy: strict-origin-when-cross-origin', '  X-Content-Type-Options: nosniff', '  Strict-Transport-Security: max-age=31536000',
+  '  X-Frame-Options: DENY', "  Content-Security-Policy: frame-ancestors 'none'", '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+  // Next's RSC payloads (index.txt, __next.*.txt) are not pages; llms.txt and robots.txt are, so they drop the header again.
+  '/*.txt', '  X-Robots-Tag: noindex', '/llms.txt', '  ! X-Robots-Tag', '/robots.txt', '  ! X-Robots-Tag',
 ];
 for (const { route } of indexable) {
   const html = readFileSync(path.join('out', route === '/' ? '' : route, 'index.html'), 'utf8');

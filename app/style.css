@@ -520,7 +520,7 @@ body > h1 + p {margin-top:0}
   .mc-copy span{font-family:var(--sans); font-size:.7rem; color:var(--muted); line-height:1.3}
   .mobilecta .cta{flex:none; padding:9px 16px; font-size:.86rem}
   .mc-close{
-    flex:none; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center;
+    flex:none; width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center;
     background:none; border:0; border-radius:8px; color:var(--muted);
     font-size:1rem; line-height:1; cursor:pointer;
   }
@@ -916,7 +916,7 @@ tbody tr:nth-child(even){background:transparent}
 .cta.cta-ghost{background:transparent; color:var(--ink); border-color:var(--ink)}
 .pricegrid > div{border:0; border-top:1px solid var(--rule); border-radius:0; background:transparent; box-shadow:none; transform:none}
 .pricegrid > div:first-child{border-color:var(--rule); background:transparent; border-left:3px solid var(--ink); padding-left:13px}
-.kn-value,.statline strong,.tablewrap td:nth-child(n+2),.pricegrid b{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:0}
+.kn-value,.statline strong,.pricegrid b{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:0}
 .keynums{gap:0; margin-block:24px}
 .keynum{
   gap:6px; padding:clamp(12px,2vw,20px); min-width:0;
@@ -959,6 +959,7 @@ main{padding-bottom:24px}
 /* sticky table header underline */
 .page-coddy-courses table thead th, .tablewrap--scroll thead th{box-shadow:none !important; border-bottom:1px solid var(--rule-strong)}
 .page-index .pagehead--hero{display:block}
+.page-index .pagehead--hero h1{max-width:22ch}
 .page-index .pagehead .lede{max-width:44rem}
 .herocta{display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:14px 0 0}
 .herocta .cta{margin:0}
@@ -1189,12 +1190,9 @@ a.guidecard:hover .g-title{color:var(--ink)}
 .page-index .guidecard .g-meta,.page-index .decision-links span{font-size:.9rem}
 .page-index .faqitem summary{min-height:44px}
 .page-index .faqitem summary::before{color:var(--accent); font-size:1.55rem}
-/* tables scroll sideways inside .tablewrap */
+/* Tables fit the phone where their words can wrap; a table that still can't scrolls sideways inside .tablewrap, with edge shadows as the cue. */
 .tablewrap,.table-wrap{max-width:100%}
-@media (max-width:640px){
-  .tablewrap table,.table-wrap table{min-width:34rem}
-  .page-coddy-courses .tablewrap table{min-width:0}
-}
+@media (max-width:640px){ .tablewrap th,.tablewrap td{padding:8px 6px} }
 @media (700px < width <= 900px){
   .brand{white-space:nowrap; flex:none}
   header.site nav a{padding:0 4px}
@@ -1239,8 +1237,10 @@ main :not(pre) > code{overflow-wrap:anywhere}
 
 /* Phase 1 additions: components that did not exist in the hand-written HTML. */
 .disclosure{min-height:calc(var(--dl, 3) * 1.65em)}
-@media (min-width:641px){ .pagehead--hero > .disclosure{--dl:4} }  /* the home hero column is narrower: two product names wrap to four lines */
-@media (max-width:640px){ .disclosure{--dl:5} }
+/* Reserve = the tallest the sentence gets at that width, measured 22 Dec 2026 for one, two and three product names:
+   4 lines below 375px, 3 lines below 540px, 2 lines above. Re-measure if the sentence changes. */
+@media (max-width:539px){ .disclosure{--dl:4} }
+@media (max-width:374px){ .disclosure{--dl:5} }
 .ctacard{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:22px 0; padding:16px 18px; min-height:96px; border:1px solid var(--rule-strong); border-radius:var(--radius)}
 .ctacard-text{flex:1 1 260px; min-width:0}
 .ctacard-text p{margin:0}
@@ -1253,13 +1253,13 @@ main :not(pre) > code{overflow-wrap:anywhere}
 .crumbs{display:block}
 .crumbs a{border-bottom:0; padding:0}
 
-/* Header: brand and tools on one row, the four section links on the next. Phones get a 2x2 grid so long labels never collide. */
+/* Header: brand and tools on one row, the four section links on the next, spread across the width on phones. */
 header.site{display:grid; grid-template-columns:1fr auto auto; grid-template-areas:"brand search toggle" "nav nav nav"; align-items:center; gap:10px 12px}
 header.site .brand{grid-area:brand}
 header.site .searchbtn{grid-area:search; margin-left:0}
 header.site .themetoggle{grid-area:toggle}
 header.site nav{grid-area:nav; display:flex; flex-wrap:wrap; gap:0 24px}
 @media (max-width:700px){
-  header.site nav{display:grid; grid-template-columns:1fr 1fr; gap:0 12px; font-size:.84rem}
+  header.site nav{display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:0 8px; font-size:.84rem}
   header.site nav a{justify-content:flex-start; padding:0; white-space:nowrap}
 }
