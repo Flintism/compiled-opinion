@@ -70,7 +70,7 @@
   header.site nav a[aria-current]{text-decoration-color:currentColor}
   @media (max-width:22.4375em){ header.site nav a{font-size:.8125rem} }
   @media (min-width:48em){
-    header.site{position:sticky; top:0; z-index:30; display:flex; gap:.75rem; min-height:64px; padding-block:0; view-transition-name:site-header}
+    header.site{position:sticky; top:0; z-index:30; display:flex; gap:.75rem; min-height:64px; padding-block:0;}
     header.site nav{gap:0; margin:0 auto 0 .5rem}
     header.site nav a{padding-inline:.625rem}
   }
@@ -410,11 +410,8 @@
 
   html:has(dialog.searchdlg[open]){overflow:hidden; scrollbar-gutter:stable}
 
-  /* ---- motion between pages and themes ---- */
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
-  .theming::view-transition-old(root){animation:none}
-  .theming::view-transition-new(root){animation:wipe .3s cubic-bezier(.77,0,.175,1)} /* keep it short: the browser drops clicks while it runs */
-  .theming header.site{view-transition-name:none}
+  /* ---- changing theme: the large surfaces fade ---- */
+  body,header.site,.pagehead,footer.wrap{transition:background-color .25s,color .25s}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -422,5 +419,3 @@
   }
   @media print{ header.site,footer,.rail,.cta,.ctacard,.mobilecta{display:none !important} }
 }
-@keyframes wipe{ from{clip-path:circle(0 at 95% 2rem)} to{clip-path:circle(150% at 95% 2rem)} }
-@media (prefers-reduced-motion:no-preference){ @view-transition{navigation:auto} }
