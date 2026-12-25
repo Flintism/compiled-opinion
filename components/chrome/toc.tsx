@@ -9,7 +9,7 @@ export function Toc({ items }: { items: TocItem[] }) {
   const box = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const el = box.current!;
-    const wide = window.matchMedia('(min-width:1024px)');
+    const wide = window.matchMedia('(min-width:68.75em)');
     const sync = () => { if (wide.matches) el.open = true; };
     sync();
     wide.addEventListener('change', sync);
