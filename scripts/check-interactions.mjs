@@ -131,7 +131,7 @@ try {
       await page.locator('.picker input').first().focus();
       for (const goal of ['web', 'deep', 'nothing']) {
         await page.keyboard.press('ArrowRight');
-        await page.waitForTimeout(50);
+        for (let i = 0; i < 20 && String(await shown()) !== goal; i++) await page.waitForTimeout(50); // WebKit can take a few frames
         assert.deepEqual(await shown(), [goal]);
         assert.equal(await height(), before);
       }
