@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import axe from 'axe-core';
 import { serveExport } from './serve-export.mjs';
 
+const engine = process.env.BROWSER ?? 'chrome'; // or firefox, webkit (Safari's engine)
 const routes = ['/', '/coddy-review/', '/disclosure/'];
 const { server, origin } = await serveExport();
 let browser;
@@ -10,9 +11,9 @@ const failures = [];
 let tested = 0;
 
 try {
-  browser = await chromium.launch({ channel: 'chrome' });
+  browser = await (engine === 'chrome' ? playwright.chromium.launch({ channel: 'chrome' }) : playwright[engine].launch());
   await Promise.all([320, 768, 1440].map(async (width) => { for (const theme of ['light', 'dark']) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: width < 1100, isMobile: width < 1100 });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: width < 1100, ...(engine !== 'firefox' && { isMobile: width < 1100 }) });
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
     const check = async (name, run) => {
@@ -85,7 +86,8 @@ try {
       for (const [q, want] of Object.entries(cases)) {
         await query.fill(q);
         await page.waitForFunction((q) => document.querySelector('#sd-o0') && document.querySelector('.sd-status')?.textContent && document.querySelector('#sd-q').value === q, q);
-        await page.waitForTimeout(150);
+        // the list still shows the last query for a moment, so give the right answer time to arrive
+        await page.waitForFunction((want) => document.querySelector('#sd-o0')?.getAttribute('href') === want, want, { timeout: 2000 }).catch(() => {});
         const got = new URL(await page.locator('#sd-o0').getAttribute('href'), origin).pathname;
         if (got !== want) wrong.push(`"${q}" -> ${got}, want ${want}`);
       }
@@ -129,10 +131,30 @@ try {
       await page.locator('.picker input').first().focus();
       for (const goal of ['web', 'deep', 'nothing']) {
         await page.keyboard.press('ArrowRight');
-        await page.waitForTimeout(50);
+        for (let i = 0; i < 20 && String(await shown()) !== goal; i++) await page.waitForTimeout(50); // WebKit can take a few frames
         assert.deepEqual(await shown(), [goal]);
         assert.equal(await height(), before);
       }
+    });
+    await check('Theme: quick clicks all count', async () => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await visit('/');
+      const box = await page.locator('.themetoggle').boundingBox();
+      const click = () => page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, { delay: 60 }); // held as long as a person would
+      for (const gap of [40, 120, 260]) {
+        await click();
+        await page.waitForTimeout(gap);
+        await click();
+        await page.waitForTimeout(600);
+        assert.equal(await page.locator('html').getAttribute('data-theme'), theme, `second click after ${gap}ms`);
+      }
+      await click();
+      await page.waitForTimeout(60);
+      const link = await page.locator('header.site nav a').nth(1).boundingBox();
+      await page.mouse.click(link.x + link.width / 2, link.y + link.height / 2, { delay: 60 });
+      await page.waitForURL('**/reviews/');
+      await page.evaluate(() => localStorage.removeItem('theme'));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
     });
     await check('Theme toggle persists', async () => {
       await visit('/');

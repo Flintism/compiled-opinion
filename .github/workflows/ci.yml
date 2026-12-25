@@ -28,6 +28,13 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run check:browser
+      - run: npx playwright install --with-deps firefox webkit
+      - run: npm run check:browser
+        env:
+          BROWSER: firefox
+      - run: npm run check:browser
+        env:
+          BROWSER: webkit
       - if: github.event_name == 'push'
         run: npm run deploy
         env:

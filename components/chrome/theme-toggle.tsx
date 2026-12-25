@@ -7,17 +7,11 @@ export function ThemeToggle() {
   useEffect(() => setTheme(document.documentElement.dataset.theme), []);
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    const root = document.documentElement;
-    const apply = () => {
-      root.dataset.theme = next;
-      // The static theme-color pair follows the OS, so a manual choice overrides both.
-      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = next === 'dark' ? '#14111f' : '#ffffff'; });
-      setTheme(next);
-    };
+    document.documentElement.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
-    root.classList.add('theming'); // the new theme wipes out from the button instead of the page crossfade
-    document.startViewTransition(apply).finished.finally(() => root.classList.remove('theming'));
+    // The static theme-color pair follows the OS, so a manual choice overrides both.
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = next === 'dark' ? '#14111f' : '#ffffff'; });
+    setTheme(next);
   };
   return (
     <button type="button" className="iconbtn themetoggle" aria-label={theme === 'dark' ? 'Switch to light mode' : theme ? 'Switch to dark mode' : 'Switch colour theme'} onClick={toggle}>

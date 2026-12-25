@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
 import axe from 'axe-core';
 import { loadPages } from './content.mjs';
 import { serveExport } from './serve-export.mjs';
@@ -8,11 +8,12 @@ const routes = ['/', '/coddy-review/', '/disclosure/', '/missing-page'];
 const everyPage = loadPages().map(({ route }) => route).filter((route) => !routes.includes(route));
 const runs = [...[320, 768, 1440].flatMap((width) => ['light', 'dark'].map((theme) => ({ width, theme, list: routes }))), { width: 390, theme: 'light', list: everyPage }];
 
+const engine = process.env.BROWSER ?? 'chrome'; // or firefox, webkit (Safari's engine)
 const { server, origin } = await serveExport();
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await (engine === 'chrome' ? playwright.chromium.launch({ channel: 'chrome' }) : playwright[engine].launch());
 const failures = [];
 await Promise.all(runs.map(async ({ width, theme, list }) => {
-  const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, hasTouch: width <= 1024, isMobile: width <= 1024 });
+  const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, hasTouch: width <= 1024, ...(engine !== 'firefox' && { isMobile: width <= 1024 }) });
   for (const route of list) {
     const page = await context.newPage();
     const fail = (message) => failures.push(`${route} ${width}px ${theme}: ${message}`);

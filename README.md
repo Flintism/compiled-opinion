@@ -17,7 +17,7 @@ Open <http://localhost:3000>. `npm run preview` serves `out/` with Cloudflare's 
 
 ```bash
 npm run check          # types, Worker tests, build, affiliate / export / link checks
-npm run check:browser  # interactions and accessibility in Chrome, against out/
+npm run check:browser  # interactions and accessibility in Chrome, against out/ (BROWSER=firefox or webkit for the others; CI runs all three)
 ```
 
 `check:browser` needs Chrome installed and a fresh `out/` from `check` or `build`. A pass does not prove WCAG 2.2 AA conformance, so still test keyboard, screen reader and touch by hand. `check-links` fails when a link points to a missing page or when a page has fewer than 2 other pages linking to it from their article body (breadcrumbs, contents, changelog, "Continue with" cards, header and footer don't count; several links from one page count once).
