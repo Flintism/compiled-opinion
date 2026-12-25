@@ -6,7 +6,7 @@ import { productName } from './affiliates.ts';
 import { categories } from './courses.ts';
 import { frontmatter, slugOf, urlOf, type Page, labelOf, trailOf } from './pages.ts';
 
-const ARTICLE_TYPES = ['guide', 'review', 'comparison', 'alternatives'];
+const ARTICLE_TYPES = ['guide', 'review', 'comparison', 'alternatives', 'post'];
 export const ogImageUrl = (slug: string) => `${origin}/og/${slug || 'index'}.png`;
 const productUrl = { coddy: 'https://coddy.tech/', scrimba: 'https://scrimba.com/', udemy: 'https://www.udemy.com/' } as const;
 
@@ -73,6 +73,7 @@ export function jsonLd(page: Page, hubPages: Page[]) {
       '@type': 'Article', ...id('#article'), headline: fm.title, description: fm.description, mainEntityOfPage: id('#webpage'),
       image: ogImageUrl(slug), author: authors, publisher: orgId, isPartOf: id('#webpage'),
       datePublished: isoTimestamp(fm.datePublished), dateModified: isoTimestamp(fm.dateModified),
+      ...(fm.sponsor && { sponsor: { '@type': 'Organization', name: fm.sponsor } }),
       about: fm.products?.map((p) => ({ '@type': 'Thing', name: productName[p], url: productUrl[p] })),
     });
   }

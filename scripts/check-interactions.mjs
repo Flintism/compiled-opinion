@@ -37,6 +37,16 @@ try {
         assert.ok(await page.locator(':focus').evaluate((el) => document.querySelector('#content').contains(el)));
       }
     });
+    if (width === 320) await check('Header: the menu stays on one row at every width', async () => {
+      await visit('/blog/');
+      const wrapped = [];
+      for (const w of [...Array(56).keys()].map((i) => 320 + i * 20)) {
+        await page.setViewportSize({ width: w, height: 900 });
+        if (await page.locator('header.site nav a').evaluateAll((els) => new Set(els.map((el) => el.getBoundingClientRect().top)).size) > 1) wrapped.push(w);
+      }
+      await page.setViewportSize({ width, height: 900 });
+      assert.deepEqual(wrapped, []);
+    });
     await check('Header: nothing overlaps or leaves the screen', async () => {
       await visit('/coddy-vs-scrimba/');
       const boxes = await page.locator('header.site > *, header.site nav a').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { name: el.textContent.trim() || el.className, l: r.left, r: r.right, t: r.top, b: r.bottom, nav: !!el.closest('nav') && el.tagName === 'A' }; }));

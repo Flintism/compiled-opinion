@@ -28,6 +28,7 @@
 [data-section=reviews]{--band:light-dark(#cfc4ff,#40305f)}
 [data-section=compare]{--band:light-dark(#ffc2a8,#56291c)}
 [data-section=tools]{--band:light-dark(#aadcff,#123b5c)}
+[data-section=blog]{--band:light-dark(#ffc4dd,#56203c)}
 
 @theme inline{
   --color-background:var(--background); --color-foreground:var(--foreground); --color-card:var(--card); --color-card-foreground:var(--foreground);
@@ -68,13 +69,14 @@
   header.site nav{grid-column:1/-1; grid-row:2; display:flex; flex-wrap:wrap; justify-content:space-between; margin-inline:-.375rem}
   header.site nav a{display:inline-flex; align-items:center; min-height:44px; padding-inline:.375rem; font-size:.875rem; font-weight:600; white-space:nowrap; text-decoration:underline 3px transparent; text-underline-offset:.4em; transition:text-decoration-color .15s}
   header.site nav a[aria-current]{text-decoration-color:currentColor}
+  @media (max-width:24.25em){ header.site nav{margin-inline:-.125rem} header.site nav a{padding-inline:.125rem} }
   @media (max-width:22.4375em){ header.site nav a{font-size:.8125rem} }
   @media (min-width:48em){
     header.site{position:sticky; top:0; z-index:30; display:flex; gap:.75rem; min-height:64px; padding-block:0;}
     header.site nav{gap:0; margin:0 auto 0 .5rem}
-    header.site nav a{padding-inline:.625rem}
+    header.site nav a{padding-inline:.4375rem}
   }
-  @media (min-width:64em){ header.site nav{gap:.75rem; margin-left:1.5rem} header.site nav a{font-size:1rem} }
+  @media (min-width:67em){ header.site nav{gap:.75rem; margin-left:1.5rem} header.site nav a{font-size:1rem} }
   .brand{display:inline-flex; align-items:center; gap:.625rem; min-height:44px; font-family:var(--font-display); font-weight:800; font-size:1rem; letter-spacing:-.02em; white-space:nowrap}
   /* a phone with very large text: the mark alone, its name still read out */
   @media (max-width:17em){ header.site .brand span{font-size:0} .foot-top .brand{white-space:normal} .pagehead h1{font-size:1.5rem} .nobr{white-space:normal} }
@@ -117,6 +119,7 @@
   /* the H1 below names the page, so narrow phones drop it instead of wrapping */
   @media (max-width:29.9375em){ .crumbs [aria-current=page],.crumbs .sep:nth-last-child(2){display:none} }
   .chips{display:flex; flex-wrap:wrap; column-gap:1.25rem; margin-top:1rem; font-size:.875rem}
+  .paid{margin-bottom:1rem; padding:.625rem .875rem; border-radius:8px; background:var(--card); font-size:.9375rem; line-height:1.45}
   .disclosure{min-height:calc(var(--dl,2) * 1.6em); max-width:34rem; font-size:.8125rem; line-height:1.6}
   /* --dl = lines the sentence wraps to at each width, so filling it in moves nothing */
   @media (max-width:37.4375em){ .disclosure{--dl:3} }

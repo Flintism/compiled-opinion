@@ -6,11 +6,11 @@ export const site = {
   tagline: 'Independent guides to learning to code online: apps and courses compared, with dated facts',
   // Chrome lists slugs only. Every visible label comes from the page's own `short` (or title), so one URL has one name everywhere.
   // Hub pages, in header order; `hub` in a page's frontmatter points at one of these slugs.
-  hubs: ['how-to-learn-coding-online', 'reviews', 'coddy-review', 'compare', 'tools'] as string[],
-  nav: ['how-to-learn-coding-online', 'reviews', 'compare', 'tools'],
+  hubs: ['how-to-learn-coding-online', 'reviews', 'coddy-review', 'compare', 'tools', 'blog'] as string[],
+  nav: ['how-to-learn-coding-online', 'reviews', 'compare', 'tools', 'blog'],
   // Footer columns that are not built from page frontmatter.
   footer: [
-    { label: 'About', slugs: ['about', 'contact', 'advertise', 'guides'] },
+    { label: 'About', slugs: ['about', 'contact', 'advertise', 'guides', 'blog'] },
     { label: 'Legal', slugs: ['disclosure', 'privacy', 'terms'] },
   ],
   // Copy for the phone bar, per product. A page's first <CtaCard> for the product overrides label and path.
