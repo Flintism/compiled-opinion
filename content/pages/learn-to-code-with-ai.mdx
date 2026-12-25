@@ -5,8 +5,10 @@ seoTitle: "Learn to code with AI: what the research says"
 short: Learning with AI
 description: "AI can hurt learning when it does the trying for you. What two studies found about AI tutors, and how Coddy's Bugsy behaved in our test."
 datePublished: "2026-11-24"
-dateModified: "2026-12-22"
+dateModified: "2026-12-24"
 changelog:
+  - date: "2026-12-24"
+    text: "Shortened the page. No facts changed."
   - date: "2026-12-22"
     text: "The answer now leads with the risk of letting AI do the trying, and the study sections are shorter."
   - date: "2026-12-22"
@@ -42,7 +44,7 @@ faq:
 ogKicker: "Two studies and one AI tutor test"
 ---
 
-<Answer>AI can hurt learning when it does the trying for you. In a randomised maths trial, students given unrestricted GPT-4 scored 17% worse on an unaided exam; a hint-only version did not cause that drop. So attempt first, ask for a hint rather than code, and rewrite the fix from memory.</Answer>
+<Answer>AI can hurt learning when it does the trying for you. So attempt first, ask for a hint rather than code, and rewrite the fix from memory.</Answer>
 
 <KeyNums>
 <KeyNum value="17% worse">unaided exam score with unrestricted GPT-4 (PNAS 2025)</KeyNum>
@@ -54,49 +56,33 @@ ogKicker: "Two studies and one AI tutor test"
 
 ## Does AI help you learn to code, or hurt?
 
-In a [randomised trial with nearly a thousand high-school students](https://doi.org/10.1073/pnas.2422633122) (Bastani et al., PNAS 2025), some classes got unrestricted GPT-4 during maths practice. Practice scores went up. Then the exam was taken without it.
+In a [randomised trial with nearly a thousand high-school students](https://doi.org/10.1073/pnas.2422633122) (Bastani et al., PNAS 2025), unrestricted GPT-4 in maths practice left students **17% worse** on the unaided exam than peers without it. A hint-only version caused no such harm.
 
-On that exam, the students with unrestricted GPT-4 did **17% worse** than peers who never had it.
+A [University of Maryland trial](https://edworkingpapers.com/ai26-1598) (working paper, October 2026, not peer reviewed) gave 2,379 undergraduates a GPT-4o study assistant in autumn 2025. It found no significant effect on grades in the full sample, but final grades were **4.12 points lower** in matched sections of the same course.
 
-A guarded version that only nudged students towards the next step caused no such harm.
-
-A larger [University of Maryland trial](https://edworkingpapers.com/ai26-1598) (a working paper, October 2026, not peer reviewed) gave 2,379 undergraduates a GPT-4o study assistant in autumn 2025. In the full sample it found no significant effect on grades.
-
-In matched sections of the same course, however, final grades were **4.12 points lower**. Only about 15% of students offered the assistant used it, and just **0.7%** of requests to it asked for feedback on the student's own attempt.
-
-The authors say their findings cover this assistant as they set it up and introduced it, not tutors that guide students step by step. Our reading: an assistant that hands out answers on request makes it easy to skip the thinking an exam later tests.
-
-Code that runs feels correct, and a beginner can't tell a good solution from a plausible one. In [Stack Overflow's 2026 developer survey](https://survey.stackoverflow.co/2026/ai), **48%** of developers said they trust AI when they can easily validate the answers.
-
-You can't check code you can't read yet. So the question for any tutor is whether it holds back.
+Only about 15% of those offered the assistant used it, and the authors say the findings don't cover step-by-step tutors.
 
 ## How is Coddy's AI tutor built? [#how-coddys-ai-tutor-works]
 
-Bugsy sits inside the lesson editor and sees the lesson, your code and your last error. It can explain why a test failed or hint at the next step.
+Bugsy sits in the lesson editor. Opening its SOLUTION tab before you pass costs that challenge's tokens and some XP.
 
-The solution sits behind a SOLUTION tab, and opening it before you pass costs that challenge's tokens and some XP.
+Free and Plus get 3 Bugsy messages a day; Pro gets "Unlimited, up to 200 a day" (help centre, 20 Dec 2026). [Coddy's plans, compared](/coddy-plus-vs-pro/).
 
-The daily limits are low. Free and Plus get 3 Bugsy messages a day, and Pro gets "Unlimited, up to 200 a day" (Coddy's help centre, checked 20 Dec 2026). [Coddy's plans, compared](/coddy-plus-vs-pro/) has the rest.
-
-Coddy's help centre says new accounts get 20 questions on day one (captured 21 Nov 2026). Our fresh free account was blocked after three on 19 Nov 2026 ([that claim, checked](/coddy-claims/)).
+Coddy says new accounts get 20 questions on day one; ours was blocked after three ([that claim, checked](/coddy-claims/)).
 
 ## Does Bugsy keep its own rule?
-
-On 19 Nov 2026 we asked Bugsy about an unsolved Lua challenge.
 
 <Claim says={"\"While a challenge is still unsolved, Bugsy won't write the solution for you.\""} where="Coddy help centre, Bugsy page, captured 21 Nov 2026" saw="Complete working code, twice: an iterative and a recursive version of the same function." tone="bad" label="Did not hold">
 We tested this once, with one free account. AI behaviour varies by prompt, model and day.
 </Claim>
 
-We wouldn't rely on the guardrail.
-
 ## A workflow that keeps the learning
 
-1.  **Attempt for ten minutes before asking anything.** Read the error, add a print statement, run it again.
+1.  **Attempt for ten minutes first.** Read the error, add a print statement, run it again.
 2.  **Ask for a hint, not code.** If it writes code anyway, don't read it.
-3.  **Paste the exact error.** "Why did this fail?" gets an explanation. "Fix my code" gets a replacement.
-4.  **Ask it to quiz you.** After a lesson, ask for three questions on the concept with no answers shown. That's retrieval practice.
-5.  **Close the tab and rewrite the fix from memory.** If you cannot, you have not learned it yet.
+3.  **Paste the exact error** and ask why it failed, not for a fix.
+4.  **Ask it to quiz you:** three questions on the concept, no answers shown.
+5.  **Close the tab and rewrite the fix from memory.**
 
 ## When is AI the wrong teacher?
 
@@ -116,14 +102,14 @@ We wouldn't rely on the guardrail.
 
 ## Which courses teach coding with AI?
 
-Scrimba has two free courses on coding with AI. We read their pages on 22 Dec 2026 but have not taken either.
+Scrimba has two free ones (pages read 22 Dec 2026). We have taken neither.
 
-- <AffiliateLink product="scrimba" placement="learn-to-code-with-ai-scrimba-beginner" href="/learn-to-code-with-ai-c02m">Scrimba's Learn to Code with AI</AffiliateLink>: 4.6 hours, 42 lessons, marked Beginner. Scrimba lists it among its free courses; the course page says "Open".
-- <AffiliateLink product="scrimba" placement="learn-to-code-with-ai-scrimba-agentic" href="/learn-agentic-coding-c0g68l84pg">Scrimba's Learn Agentic Coding</AffiliateLink>: 112 minutes, 31 lessons, marked Intermediate and Free. It suits people who can already code.
+- <AffiliateLink product="scrimba" placement="learn-to-code-with-ai-scrimba-beginner" href="/learn-to-code-with-ai-c02m">Scrimba's Learn to Code with AI</AffiliateLink>: 4.6 hours, 42 lessons, marked Beginner. The course page says "Open".
+- <AffiliateLink product="scrimba" placement="learn-to-code-with-ai-scrimba-agentic" href="/learn-agentic-coding-c0g68l84pg">Scrimba's Learn Agentic Coding</AffiliateLink>: 112 minutes, 31 lessons, marked Intermediate and Free. For people who can code.
 
 ## Do you need to pay for more tutor questions?
 
-Stay on the free plan until its limits block you. Three tutor messages a day are enough to test the workflow above. On the free plan, energy also caps how many challenges you pass in a day ([what the free energy limit means](/is-coddy-free/)). Pro is the only plan that raises the Bugsy cap, at <Price plan="pro" period="monthly" /> a month (US web price, checked 21 Dec 2026; [what Pro adds over Plus](/coddy-plus-vs-pro/)).
+Not until the limits block you. Energy also caps daily challenges ([what the free energy limit means](/is-coddy-free/)). Pro is the only plan that raises the Bugsy cap, at <Price plan="pro" period="monthly" /> a month (US web price, 21 Dec 2026; [what Pro adds over Plus](/coddy-plus-vs-pro/)).
 
 <CtaCard product="coddy" placement="learn-to-code-with-ai-cta" href="/onboard" title="Start Coddy's free plan">
 No card. Free has a daily energy limit.
@@ -136,7 +122,6 @@ No card. Free has a daily energy limit.
 <Receipt rows={[
   ["Tested", "Free Coddy account, 19 Nov 2026"],
   ["Paid", "$0"],
-  ["Saw", "Bugsy blocked after 3 messages; complete working code for an unsolved challenge, twice"],
-  ["Read only", "Plus and Pro limits from Coddy's help centre; the studies cited; Scrimba's two AI course pages, 22 Dec 2026"],
+  ["Read only", "Coddy's help centre, the studies, Scrimba's two course pages"],
   ["Not tested", "Pro and its best AI model; Scrimba's AI courses"],
 ]} />

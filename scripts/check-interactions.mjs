@@ -11,7 +11,7 @@ let tested = 0;
 
 try {
   browser = await chromium.launch({ channel: 'chrome' });
-  for (const width of [320, 768, 1440]) for (const theme of ['light', 'dark']) {
+  await Promise.all([320, 768, 1440].map(async (width) => { for (const theme of ['light', 'dark']) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce', hasTouch: width < 1100, isMobile: width < 1100 });
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
@@ -119,6 +119,21 @@ try {
       await page.getByRole('combobox').press('Enter');
       await page.waitForURL((url) => url.pathname !== '/');
     });
+    await check('Goal picker: one answer at a time, by keyboard, without moving the page', async () => {
+      await visit('/');
+      const shown = () => page.locator('.pick').evaluateAll((els) => els.filter((el) => getComputedStyle(el).visibility === 'visible').map((el) => el.dataset.goal));
+      const height = () => page.locator('.picker').evaluate((el) => el.offsetHeight);
+      assert.deepEqual(await shown(), ['habit']);
+      assert.deepEqual(await page.locator('.picker-out *').evaluateAll((els) => { const box = els[0].parentElement.getBoundingClientRect(); return els.filter((el) => el.getBoundingClientRect().right > box.right + 1).map((el) => el.textContent.slice(0, 20)); }), [], 'cut off by the panel');
+      const before = await height();
+      await page.locator('.picker input').first().focus();
+      for (const goal of ['web', 'deep', 'nothing']) {
+        await page.keyboard.press('ArrowRight');
+        await page.waitForTimeout(50);
+        assert.deepEqual(await shown(), [goal]);
+        assert.equal(await height(), before);
+      }
+    });
     await check('Theme toggle persists', async () => {
       await visit('/');
       await page.locator('.themetoggle').press('Enter');
@@ -150,8 +165,8 @@ try {
     await check('Contents link scrolls to its heading', async () => {
       await visit('/coddy-review/');
       if (width < 1400) await page.locator('.tocbox summary').click();
-      await page.locator('.tocbox a', { hasText: 'Our verdict' }).click();
-      assert.ok(await page.locator('#our-verdict').evaluate((el) => el.getBoundingClientRect().top < 400));
+      await page.locator('.tocbox a', { hasText: 'Refunds and cancelling' }).click();
+      assert.ok(await page.locator('#refunds-and-cancelling').evaluate((el) => el.getBoundingClientRect().top < 400));
     });
     await check('Finish-date calculator: server form, dates after mount, inputs and share URL', async () => {
       const raw = await (await fetch(origin + '/coddy-finish-date-calculator/')).text();
@@ -200,7 +215,7 @@ try {
       await scan(['header.site']);
     });
     await context.close();
-  }
+  } }));
 } finally {
   await browser?.close();
   server.close();

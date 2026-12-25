@@ -3,6 +3,7 @@ node_modules/
 .source/
 .impeccable/
 .agents/skills/
+.claude/skills/
 out/
 next-env.d.ts
 *.tsbuildinfo

@@ -22,13 +22,15 @@ export default function NotFound() {
   return (
     <Shell path="">
       <div className="page-404">
-        <header className="pagehead">
+        <header className="pagehead wrap">
           <h1>That page isn’t here</h1>
-          <p className="lede">The link may be old, or the address has a typo. Search the site, or start from one of these sections.</p>
-          <p className="headcta mt-5"><OpenSearch /><a className="cta cta-ghost" href="/guides/">See every guide</a></p>
+          <div className="head-side">
+            <p className="lede">The link may be old, or the address has a typo.</p>
+            <p className="headcta"><OpenSearch /><a className="cta cta-ghost" href="/guides/">See every guide</a></p>
+          </div>
         </header>
-        <div className="guidecards">
-          {site.nav.map((slug) => <a key={slug} className="guidecard" href={`/${slug}/`}><span className="g-title">{labelOf(slug)}</span><span className="g-meta">{why[slug]}</span></a>)}
+        <div className="rows wrap">
+          {site.nav.map((slug) => <a key={slug} href={`/${slug}/`}><span className="g-title">{labelOf(slug)}</span><span className="g-meta">{why[slug]}</span></a>)}
         </div>
       </div>
     </Shell>
