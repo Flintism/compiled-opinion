@@ -8,13 +8,14 @@ import { Shell } from '@/components/chrome/shell';
 import { Toc } from '@/components/chrome/toc';
 import { AffiliateLink, CtaCard, Source } from '@/components/mdx/affiliate-link';
 import { Answer, Claim, Faq, KeyNum, KeyNums, PickIf, Price, ProsCons, Receipt, Table, Verdict, Versus } from '@/components/mdx/blocks';
+import { BlogList } from '@/components/mdx/blog-list';
 import { CoddyFacts } from '@/components/mdx/coddy-facts';
 import { UdemyPick } from '@/components/mdx/udemy-pick';
 import { CourseIndex } from '@/components/mdx/course-index';
 import { FinishDateCalculator } from '@/components/mdx/finish-date-calculator';
 import { GoalPicker } from '@/components/mdx/goal-picker';
 import { FinishDateExamples } from '@/components/mdx/finish-date-examples';
-import { MERCHANT_HOSTS, goHref, productName } from '@/lib/affiliates';
+import { MERCHANT_HOSTS, SPONSORED_REL, goHref, productName } from '@/lib/affiliates';
 import { formatDate, joinNames } from '@/lib/format';
 import { allPages, frontmatter, labelOf, mainCta, readMinutes, trailOf, slugOf, type Page } from '@/lib/pages';
 import { jsonLd, pageMetadata } from '@/lib/seo';
@@ -109,7 +110,9 @@ export default async function Page({ params }: Props) {
   const components = {
     h2: heading('h2'), h3: heading('h3'), a: Link,
     ...(fm.type === 'hub' && { li: ({ children, ...props }: ComponentProps<'li'>) => <li {...props}>{splitTitle(children)}</li> }),
-    AffiliateLink, CtaCard, Source, Answer, Verdict, KeyNums, KeyNum, Claim, Table, ProsCons, PickIf, Price, CourseIndex, FinishDateCalculator, FinishDateExamples, CoddyFacts, UdemyPick, Versus,
+    AffiliateLink, CtaCard, Source, Answer, Verdict, KeyNums, KeyNum, Claim, Table, ProsCons, PickIf, Price, CourseIndex, FinishDateCalculator, FinishDateExamples, CoddyFacts, UdemyPick, Versus, BlogList,
+    // A sponsor paid for the whole post, so every link out of it is a paid link.
+    ...(fm.sponsor && { a: (props: ComponentProps<'a'>) => (/^https?:/.test(props.href ?? '') ? <a {...props} rel={SPONSORED_REL} /> : <Link {...props} />) }),
     Receipt: (props: Omit<ComponentProps<typeof Receipt>, 'updated'>) => <Receipt {...props} updated={fm.dateModified} />,
     Faq: () => <Faq items={fm.faq ?? []} />,
   };
@@ -131,7 +134,7 @@ export default async function Page({ params }: Props) {
   const main = mobile && mainCta(page, mobile);
   const bar = mobile && { ...site.cta[mobile], ...(main && { path: main.href, label: main.title }) };
   // /guides/ lists every guide; other hubs list their own spokes.
-  const listed = (p: Page) => (slug === 'guides' ? !['home', 'legal'].includes(frontmatter(p).type) && slugOf(p) !== 'guides' && !frontmatter(p).noindex : frontmatter(p).hub === slug);
+  const listed = (p: Page) => (slug === 'guides' ? !['home', 'legal', 'post'].includes(frontmatter(p).type) && !['guides', 'blog'].includes(slugOf(p)) && !frontmatter(p).noindex : frontmatter(p).hub === slug);
   const hubPages = fm.type === 'hub' ? allPages().filter(listed) : [];
 
   return (
@@ -140,6 +143,7 @@ export default async function Page({ params }: Props) {
         <header className="pagehead wrap">
           <div className="head-main">
             {!home && <Breadcrumbs hub={fm.hub} title={fm.short ?? fm.title} />}
+            {fm.sponsor && <p className="paid"><strong>Paid advertisement.</strong> {fm.sponsor} paid for this post. We wrote it, and it is not a review.</p>}
             {/* Hyphenated words ("learn-to-code") stay on one line. */}
             <h1>{fm.title.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span className="nobr" key={i}>{part}</span> : part))}</h1>
           </div>

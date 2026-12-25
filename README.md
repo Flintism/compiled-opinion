@@ -39,6 +39,10 @@ Every page is `content/pages/<slug>.mdx` (`index.mdx` is the home page), URL `/<
 
 The page template (`app/[[...slug]]/page.tsx`) renders the chrome from frontmatter: breadcrumbs, disclosure, the Updated / read time / authors chips, contents, changelog, related guides, the phone CTA bar, JSON-LD and metadata. MDX only holds the body, using the components in `components/mdx/`. Numbers that change (prices) come from dated files in `data/` through `<Price>`, never typed into MDX. Update `checkedAt` and `source` when you refresh a file.
 
+## Blog and paid posts
+
+A blog post is a page with `type: post` and `hub: blog`; `/blog/` lists it by itself. Leave `sponsor` out unless a company paid for the post. When one did, set `sponsor: "Company name"` and start `title`, `seoTitle` and `short` with `Ad: `. The page and the blog list then show "Paid advertisement", every plain outside link gets `rel="sponsored"` (do not use `<Source>` there), and the build fails until the company is named on the disclosure page. Reviews, comparisons and every other page type cannot have a sponsor.
+
 ## Affiliate model
 
 `lib/affiliates.ts` is the only place affiliate parameters exist (Coddy OneLink and code, Scrimba `via`, Udemy tracking links from `data/udemy-courses.json`). In MDX:

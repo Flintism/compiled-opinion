@@ -13,7 +13,7 @@ const pages = loadPages();
 const sitemap = read('sitemap.xml');
 const llms = read('llms.txt');
 const seen = { title: new Map(), description: new Map() };
-const articleTypes = ['guide', 'review', 'comparison', 'alternatives'];
+const articleTypes = ['guide', 'review', 'comparison', 'alternatives', 'post'];
 const plain = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 

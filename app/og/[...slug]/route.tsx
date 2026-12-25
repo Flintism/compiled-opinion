@@ -14,7 +14,7 @@ export const generateStaticParams = () => allPages().map((page) => ({ slug: [`${
 const font = readFileSync('app/fonts/archivo-wide-800.woff');
 
 // The section colours of globals.css (--band, light).
-const band: Record<string, string> = { index: '#ffd84d', 'how-to-learn-coding-online': '#b5ebc4', reviews: '#cfc4ff', compare: '#ffc2a8', tools: '#aadcff' };
+const band: Record<string, string> = { index: '#ffd84d', 'how-to-learn-coding-online': '#b5ebc4', reviews: '#cfc4ff', compare: '#ffc2a8', tools: '#aadcff', blog: '#ffc4dd' };
 
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string[] }> }) {
   const name = (await params).slug[0].replace(/\.png$/, '');

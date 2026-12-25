@@ -7,7 +7,7 @@ import { labelOf } from '@/lib/pages';
 // Next adds <meta name="robots" content="noindex"> to the not-found page itself, so no robots field here.
 export const metadata: Metadata = {
   title: 'Page not found',
-  description: 'The page you asked for does not exist or has moved. Search the site, or start from Learn to code, Reviews, Compare or Tools.',
+  description: 'The page you asked for does not exist or has moved. Search the site, or start from Learn to code, Reviews, Compare, Tools or the Blog.',
 };
 
 // One reason per header section (site.nav), so the cards match the nav labels.
@@ -16,6 +16,7 @@ const why: Record<string, string> = {
   reviews: 'Coddy, Scrimba and Udemy: who each one suits',
   compare: 'Apps and courses side by side, with dated prices',
   tools: 'Finish-date calculator, course search and facts',
+  blog: 'What we tested, counted and found out',
 };
 
 export default function NotFound() {

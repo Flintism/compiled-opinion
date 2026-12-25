@@ -13,7 +13,7 @@ const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 
 // The header labels are fixed (specs: labels-and-titles).
-const NAV = { 'how-to-learn-coding-online': 'Learn to code', reviews: 'Reviews', compare: 'Compare', tools: 'Tools' };
+const NAV = { 'how-to-learn-coding-online': 'Learn to code', reviews: 'Reviews', compare: 'Compare', tools: 'Tools', blog: 'Blog' };
 const trail = (hub) => { const up = []; for (let at = hub; at && !up.includes(at); at = bySlug.get(at)?.fm.hub) up.unshift(at); return up; };
 for (const [slug, label] of Object.entries(NAV)) {
   if (!site.nav.includes(slug)) errors.push(`site.nav is missing ${slug}`);
@@ -51,6 +51,16 @@ for (const { fm, slug, file, body } of pages) {
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   for (const [, id] of main.matchAll(/\sid="([^"]*-(?:39|x27|amp)-[^"]*)"/g)) fail(`heading id "${id}" carries an escaped character; give it a clean [#id]`);
   for (const [, text] of main.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) if (BANNED_LINK.test(decode(text))) fail(`link text "${decode(text)}" says nothing about its target`);
+
+  // Paid posts: labelled above the headline and in the blog list, links marked, sponsor named on the disclosure page.
+  if (fm.sponsor) {
+    if (!(main.indexOf('Paid advertisement') < main.indexOf('<h1') && main.includes('Paid advertisement'))) fail('needs "Paid advertisement" above the H1');
+    for (const [tag] of main.matchAll(/<a\b[^>]*href="https?:[^>]*>/g)) if (!/rel="sponsored nofollow noopener"/.test(tag)) fail(`paid link without rel="sponsored": ${tag}`);
+    const list = readFileSync('out/blog/index.html', 'utf8');
+    if (!list.slice(list.indexOf(`href="/${slug}/"`)).split('</a>')[0].includes('Paid advertisement')) fail('not labelled in the blog list');
+    const disclosure = bySlug.get('disclosure').body;
+    if (!disclosure.includes(fm.sponsor) || /No page is sponsored/.test(disclosure)) fail(`name ${fm.sponsor} on the disclosure page, and drop "No page is sponsored" there and on About`);
+  }
 
   // Breadcrumb: visible trail = BreadcrumbList names = Home / hub short / page short.
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
